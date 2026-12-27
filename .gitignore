@@ -8,6 +8,12 @@
 !/.github/workflows/
 /.github/workflows/*
 !/.github/workflows/pages.yml
+!/.github/guide/
+/.github/guide/*
+!/.github/guide/cover.webp
+!/.github/guide/pythagoras.gif
+!/.github/guide/path.webp
+!/.github/guide/mobile.png
 !/README.md
 !/LICENSE.txt
 !/NOTICE.txt
