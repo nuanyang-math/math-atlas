@@ -82,6 +82,7 @@
 .has-graph-handles .atlas-drag-handle,svg.is-panning {cursor:grab;}
 @media (pointer:coarse) {
   .has-graph-handles circle.atlas-drag-handle {r:26px;}
+  .interactive-figure svg.has-graph-handles {touch-action:pinch-zoom;}
 }
 .has-graph-picks:not(.has-graph-handles) .atlas-drag-handle {cursor:pointer;}
 svg.dragging,svg.dragging .atlas-drag-handle {cursor:grabbing;}
@@ -231,6 +232,11 @@ svg.dragging,svg.dragging .atlas-drag-handle {cursor:grabbing;}
   .graph-bar-utility {margin-left:auto;}
 }
 @media(max-width:385px){.graph-number-grid {grid-template-columns:1fr;}}
+@media (pointer:coarse) {
+  .graph-controls :is(.graph-play,.graph-util-btn,.tex-options label > span) {min-height:40px;}
+  .graph-controls .tex-options label > span {white-space:normal;overflow-wrap:anywhere;}
+  .graph-controls :is(input[type="number"], select) {font-size:16px;min-height:40px;}
+}
 .notes-export { position: relative; font-size: .85rem; color: var(--brand-blue); }
 .notes-export summary { cursor: pointer; font-weight: 550; }
 .notes-export-options {

@@ -148,6 +148,13 @@
     },"收藏主线","已收藏主线");
     get("trail-summary").textContent=path.summary;
     trailButtons.forEach((item,i)=>item.setAttribute("aria-pressed",String(i===trailIndex)));
+    if (trailList.scrollWidth > trailList.clientWidth) {
+      const button = trailButtons[index].getBoundingClientRect();
+      const list = trailList.getBoundingClientRect();
+      if (button.left < list.left || button.right > list.right) {
+        trailList.scrollLeft += button.left - list.left - 3;
+      }
+    }
     trailRoute.replaceChildren(...path.ids.map((route,i)=>{
       const item=el("li"),node=nodes.get(route);
       const choose=button(node.title,()=>setNode(route,true));

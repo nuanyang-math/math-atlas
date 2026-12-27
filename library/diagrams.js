@@ -136,12 +136,30 @@
     caption.append(label,readout);
     return {figure,svg,caption,label,readout};
   }
+  // Keep small SVG grips reachable within 22 CSS pixels of the fingertip,
+  // independent of the model's coordinate system or zoom.
+  function nearestTouchGrip(svg,event,screen) {
+    if (event.pointerType !== "touch") return null;
+    let nearest = 22, result = null;
+    for (const grip of svg.querySelectorAll("circle.atlas-drag-handle")) {
+      const point = new DOMPoint(grip.cx.baseVal.value,grip.cy.baseVal.value).matrixTransform(screen);
+      const distance = Math.hypot(point.x-event.clientX,point.y-event.clientY);
+      if (distance <= nearest) { result=grip; nearest=distance; }
+    }
+    return result;
+  }
+  function fitFigure(svg,model,state) {
+    const compact = model.compactFrame && state.viewport.every((v,i)=>v===originalView[i])
+      && matchMedia("(max-width: 600px)").matches;
+    const frame = compact ? model.compactFrame(state) : state.viewport;
+    svg.setAttribute("viewBox",frame.join(" "));
+  }
   function paint(picture,model,state,interactive=true) {
     const scene=document.createDocumentFragment();
     const feedback=model.draw(drawing(scene,interactive),state.n,state.choice,state.values);
     picture.readout.replaceChildren(feedbackText(plotText(feedback)));
     picture.svg.replaceChildren(scene);
-    picture.svg.setAttribute("viewBox",state.viewport.join(" "));
+    fitFigure(picture.svg,model,state);
   }
   function illustration(model,state=defaults(model)) {
     const picture=makeFigure(model);
@@ -449,6 +467,9 @@
       syncTools();
       layout.dispatchEvent(new CustomEvent("atlas-parameter",{detail:state}));
     }
+    if (model.compactFrame) {
+      matchMedia("(max-width: 600px)").addEventListener("change", () => fitFigure(svg,model,state));
+    }
     function commit(patch) {
       const n=normalise(range,patch.n,state.n);
       const choice=caseInputs.has(patch.choice)?patch.choice:state.choice;
@@ -505,7 +526,7 @@
       const h=w*240/520;
       const viewport=[clamp(x,left,left+worldWidth-w),clamp(y,top,top+worldHeight-h),w,h];
       state={...state,viewport};
-      svg.setAttribute("viewBox",viewport.join(" "));
+      fitFigure(svg,model,state);
       syncTools();
     }
     function zoom(multiplier,pivot) {
@@ -594,6 +615,9 @@
       const inverse=screen.inverse(),start=at(event,inverse);
       let handle=panIntent?null:event.target.closest(".atlas-drag-handle");
       let direct=false;
+      if (!panIntent && !handle && (model.drag || autoMarkers.size > 1)) {
+        handle=nearestTouchGrip(svg,event,screen);
+      }
       if(!panIntent&&!handle) {
         const nativeCircles=model.drag?[...svg.querySelectorAll("circle.atlas-drag-handle")]:[];
         if(!model.drag&&autoMarkers.size===1) {
@@ -710,5 +734,5 @@
   function read(model,n,choice=model.defaultCase??model.cases?.[0]?.value,values=defaults(model,choice).values) {
     return plotText(model.draw(silent,n,choice,values));
   }
-  window.AtlasModels={byBook:{},illustration,explore,read,feedbackText,drawing,svgNode};
+  window.AtlasModels={byBook:{},illustration,explore,read,feedbackText,drawing,svgNode,nearestTouchGrip};
 })();

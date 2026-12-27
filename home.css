@@ -130,6 +130,8 @@
   letter-spacing: 0.01em;
 }
 
+.hero-meta-line span + span::before { content: " · "; }
+
 /* ---------- De-shelled Minimalist Workbench Card ---------- */
 .hero-workbench {
   border-radius: var(--radius-md);
@@ -244,6 +246,9 @@
 }
 #sandbox-canvas:active {
   cursor: grabbing;
+}
+#sandbox-canvas:is([data-stage="primary"], [data-stage="junior"]) {
+  touch-action: pan-y pinch-zoom;
 }
 
 .wb-footer {
@@ -496,38 +501,58 @@
 }
 
 @media (max-width: 640px) {
+  .hero-section { padding-top: 22px; }
+  .hero-grid { gap: 20px; }
+  .hero-copy h1 { font-size: clamp(30px, 8.5vw, 38px); }
+  .hero-lead { margin: 10px 0 16px; font-size: 15px; }
+  .home-search { margin-bottom: 12px; }
+  .home-search input { min-height: 44px; font-size: 16px; padding-inline: 10px; }
+  .hero-cta-row { margin-bottom: 14px; }
+  .hero-cta-row a { min-height: 44px; flex: 1; padding-inline: 6px; }
+  .hero-meta-line { padding-top: 10px; font-size: 12.5px; }
+  .hero-meta-line span { display: block; }
+  .hero-meta-line span + span::before { content: none; }
   .stage-grid {
     grid-template-columns: 1fr;
   }
   .wb-tabs-bar {
-    padding-inline: 14px;
+    padding-inline: 10px;
+    gap: 6px;
   }
   .wb-tabs {
-    gap: 12px;
+    gap: 0;
+    flex: 1;
+    max-width: 240px;
   }
+  .wb-tab { min-height: 44px; flex: 1; }
+  .wb-link { padding-block: 12px; white-space: nowrap; }
   .wb-title-row {
-    padding-inline: 14px;
+    padding-inline: 12px;
   }
+  .wb-title-row h2, .wb-eq, .sb-control span { white-space: normal; overflow-wrap: anywhere; }
+  .sb-control input[type="range"] { height: 30px; }
+  .sb-quick button { min-width: 46px; min-height: 40px; }
   .wb-footer {
     padding: 10px 14px 12px;
   }
   .wb-controls {
     grid-template-columns: 1fr;
     align-content: center;
-    height: 78px;
+    height: auto;
     gap: 8px;
   }
   .wb-controls[data-layout="triple"] {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     align-content: center;
-    height: 78px;
+    height: auto;
     gap: 8px;
   }
   .sb-quick {
     justify-content: flex-start;
+    flex-wrap: wrap;
   }
   .wb-canvas-wrap {
-    height: 224px;
+    height: clamp(236px, 70vw, 296px);
   }
   .starmap-viewport {
     min-height: 280px;

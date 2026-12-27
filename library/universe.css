@@ -71,7 +71,7 @@
   position: relative;
   width: 100%;
   height: calc(100svh - var(--sky-header-h));
-  min-height: 460px;
+  height: calc(var(--sky-visible-h, 100dvh) - var(--sky-header-h));
   overflow: hidden;
   isolation: isolate;
 }
@@ -868,46 +868,113 @@
 }
 .universe-noscript { padding: 24px; color: var(--sky-ink); }
 
-/* ==========================================================================
-   Responsive Mobile & Tablet Layout (Zero Horizontal Overflow at 390px)
-   ========================================================================== */
+/* Touch layouts reserve space in the actual projection for the inspector.
+   Resizing the surface also keeps touch picking and rendered labels aligned. */
+.universe-tour-menu, .universe-legend-pop {
+  max-height: calc(100dvh - var(--sky-header-h) - 80px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.universe-context-bar strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.universe-context-bar span { flex-shrink: 5; }
+.universe-map-pager, #universe-context-clear { flex: none; }
+@media (max-width: 960px), (prefers-reduced-motion: reduce) {
+  .universe-inspector { animation: none; }
+}
 @media (max-width: 960px) {
+  .universe-stage {
+    --hud-side: 10px;
+    --hud-bottom: max(10px, env(safe-area-inset-bottom));
+    background: var(--sky-bg);
+  }
+  .universe-surface { background: transparent; }
+  .universe-hud-tl { top: 8px; left: var(--hud-side); right: var(--hud-side); max-width: none; }
+  .hud-bar { width: 100%; height: 44px; padding: 0 3px; }
+  .universe-search { flex: 1; min-width: 0; }
+  .hud-action, .hud-inline-icon { height: 42px; min-width: 42px; padding: 0 6px; }
+  .hud-select { max-width: 104px; height: 42px; padding-inline: 2px; }
+  .universe-search input { height: 42px; padding-inline: 4px; }
+  .universe-search input, .universe-control input { font-size: 16px; }
+  .universe-suggest { left: -4px; width: calc(100vw - 20px); max-width: 480px; }
+  .universe-suggest, .universe-results {
+    max-height: min(380px, calc(var(--sky-visible-h, 100dvh) - var(--sky-header-h) - 70px));
+    overscroll-behavior: contain;
+  }
   .universe-context-bar {
-    top: 64px;
-    left: 16px;
-    right: 16px;
-    transform: none;
+    top: 58px;
+    left: var(--hud-side);
+    right: var(--hud-side);
     max-width: none;
     border-radius: 10px;
+    padding: 3px 6px;
+    gap: 6px;
+  }
+  .universe-hud-bl { bottom: var(--hud-bottom); left: var(--hud-side); }
+  .universe-hud-br { bottom: var(--hud-bottom); right: var(--hud-side); }
+  .hud-pill-btn { height: 42px; padding: 0 10px; font-size: 12px; }
+  .hud-strip { height: 42px; padding: 0 2px; }
+  .hud-strip-btn { height: 40px; min-width: 38px; padding: 0 6px; }
+  .hud-mini-btn, .inspector-tab { min-height: 36px; padding-inline: 8px; }
+  .inspector-head, .drawer-head { padding: 6px 12px; }
+  .inspector-scroll, .drawer-scroll {
+    overscroll-behavior: contain;
+    padding: 12px 14px max(20px, env(safe-area-inset-bottom));
+    overflow-wrap: anywhere;
+  }
+  .universe-tree-line { grid-template-columns: 38px minmax(0, 1fr); }
+  .universe-tree-toggle { width: 38px; height: 40px; font-size: 16px; }
+  .universe-tree-pick { min-height: 40px; font-size: 14px; }
+  .universe-tour-card { width: min(390px, calc(100vw - 20px)); max-height: 52dvh; overflow-y: auto; }
+  .universe-stage:has(.universe-inspector:not([hidden])) :is(.universe-hud-bl,.universe-hud-br) {
+    display: none;
+  }
+  .universe-drawer-left { top: 8px; bottom: var(--hud-bottom); left: var(--hud-side); }
+  .universe-node.label-full .universe-star-name {
+    max-width: min(200px, 36vw);
+    white-space: nowrap;
   }
 }
 
-@media (max-width: 640px) {
-  .universe-hud-tl { top: 10px; left: 10px; right: 10px; max-width: none; }
-  .hud-bar { width: 100%; height: 38px; padding: 0 4px; }
-  .universe-search { flex: 1 1 120px; width: auto; }
-  .hud-select { max-width: 102px; font-size: 12px; padding: 0 4px; }
-  .hud-action { padding: 0 7px; font-size: 12px; }
-  .universe-context-bar { top: 56px; left: 10px; right: 10px; font-size: 11.5px; padding: 5px 10px; }
-  .universe-hud-bl { bottom: 12px; left: 10px; }
-  .universe-hud-br { bottom: 12px; right: 10px; }
-  .hud-pill-btn { height: 34px; padding: 0 11px; font-size: 12px; }
-  .hud-strip { height: 34px; padding: 0 3px; }
-  .hud-strip-btn { padding: 0 6px; font-size: 11.5px; }
-  .universe-tour-card { width: calc(100vw - 20px); }
+@media (max-width: 960px) and (orientation: portrait), (max-width: 540px) {
+  .universe-stage { --inspector-height: min(48%, 500px); }
+  .universe-stage:has(.universe-inspector:not([hidden])) .universe-surface {
+    top: 56px;
+    bottom: var(--inspector-height);
+  }
+  .universe-stage:has(.universe-inspector:not([hidden])):has(.universe-context-bar:not([hidden])) .universe-surface {
+    top: 104px;
+  }
   .universe-inspector {
     top: auto;
     bottom: 0;
     left: 0;
     right: 0;
     width: 100%;
-    height: min(66svh, 540px);
+    height: var(--inspector-height);
     border-radius: 14px 14px 0 0;
   }
-  .universe-drawer-left {
-    top: 10px;
-    bottom: 10px;
-    left: 10px;
-    width: calc(100vw - 20px);
+  .universe-drawer-left { width: calc(100vw - 20px); }
+}
+@media (max-width: 960px) and (min-width: 541px) and (orientation: landscape) {
+  .universe-stage:not(:has(.universe-inspector:not([hidden]))) .universe-surface {
+    top: 52px;
+    bottom: 26px;
   }
+  .universe-inspector { right: 0; top: 0; bottom: 0; border-radius: 0; width: 42%; }
+  .universe-stage:has(.universe-inspector:not([hidden])) .universe-surface { top: 56px; right: 42%; }
+  .universe-stage:has(.universe-inspector:not([hidden])):has(.universe-context-bar:not([hidden])) .universe-surface {
+    top: 104px;
+  }
+  .universe-stage:has(.universe-inspector:not([hidden])) :is(.universe-hud-tl,.universe-context-bar) {
+    right: calc(42% + 10px);
+  }
+  .universe-stage:has(.universe-inspector:not([hidden])) .universe-suggest { width: calc(58vw - 20px); }
+}
+@media (max-width: 370px) {
+  .hud-select { max-width: 88px; }
+  .hud-strip .hud-divider { display: none; }
+  .hud-strip-btn { min-width: 34px; padding: 0 3px; }
+  .hud-pill-btn { padding-inline: 6px; }
+  .universe-context-bar .hud-mini-btn { padding-inline: 5px; }
+  .universe-context-bar:has(.universe-map-pager:not([hidden])) span { display: none; }
 }

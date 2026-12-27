@@ -8,20 +8,29 @@
   const cache = new Map();
   const labels = new WeakMap();
   const formulaSizes = new ResizeObserver(items => {
+    const changes = [];
     for (const {target,contentRect} of items) {
       if (!contentRect.width) continue;
       const svg = target.querySelector("svg");
       if (!svg) continue;
       const wide = svg.width.baseVal.value > contentRect.width + 2;
-      target.classList.toggle("tex-scroll", wide);
-      if (wide) {
-        target.tabIndex = 0;
-        target.title = "左右滑动或用方向键查看完整公式";
-      } else {
-        target.removeAttribute("tabindex");
-        target.removeAttribute("title");
-      }
+      if (target.classList.contains("tex-scroll") !== wide) changes.push({target, wide});
     }
+    // A scrollbar changes the reported formula height in WebKit. Finish the
+    // current measurement pass before updating anything that affects layout.
+    if (changes.length) requestAnimationFrame(() => {
+      for (const {target, wide} of changes) {
+        if (!target.isConnected) continue;
+        target.classList.toggle("tex-scroll", wide);
+        if (wide) {
+          target.tabIndex = 0;
+          target.title = "左右滑动或用方向键查看完整公式";
+        } else {
+          target.removeAttribute("tabindex");
+          target.removeAttribute("title");
+        }
+      }
+    });
   });
 
   function compiled(source, display = false) {

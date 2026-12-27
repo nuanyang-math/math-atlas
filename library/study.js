@@ -73,6 +73,7 @@
   }
   function workspace(key,entry) {
     const node=el("div",null,"study-workspace");
+    node.dataset.lab=key;
     const presentBar=el("div",null,"study-present-bar");
     const presentTitle=txt("strong",entry.title+" · 课堂投屏演示");
     const exitPresent=button("退出全屏演示 (Esc)",()=>setPresenting(false),"study-button study-present-exit");
@@ -89,6 +90,7 @@
     function setPresenting(active) {
       presenting=Boolean(active);
       node.classList.toggle("is-presenting",presenting);
+      if (presenting) node.scrollTop=0;
       document.documentElement.classList.toggle("atlas-lab-presenting",presenting);
       presentBtn.setAttribute("aria-pressed",String(presenting));
       presentBtn.textContent=presenting?"退出全屏演示":"全屏演示";

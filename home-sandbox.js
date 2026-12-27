@@ -233,7 +233,7 @@
     }
 
     function drawPrimary(w, h) {
-      const padX = Math.max(24, w * 0.08);
+      const padX = fractionInset(w);
       const barW = w - padX * 2;
       const barH = Math.min(48, h * 0.21);
       const y1 = h * 0.24;
@@ -329,11 +329,11 @@
       const diff = c2 - (a2 + b2);
       const isRight = state.angleDeg === 90;
 
-      const scale = Math.min(w / 13.4, h / 10.4);
-      const cx = w * 0.45;
-      const cy = h * 0.56;
-
-      const C = [cx - 0.8 * scale, cy + 0.5 * scale];
+      // Keep C fixed through the full 45°–135° gesture. The far corners
+      // of the three squares span [-a√2,b+a] × [-(b+a√2),b].
+      const diagonal = a * Math.SQRT2;
+      const scale = Math.min((w - 24) / (b + a + diagonal), (h - 20) / (2 * b + diagonal));
+      const C = [(w - (b + a - diagonal) * scale) / 2, (h + diagonal * scale) / 2];
       const B = [C[0] + b * scale, C[1]];
       const A = [C[0] + a * Math.cos(rad) * scale, C[1] - a * Math.sin(rad) * scale];
 
@@ -412,7 +412,7 @@
       ctx.font = `600 12px ${SANS_FONT}`;
       ctx.textBaseline = "alphabetic";
       ctx.textAlign = "left";
-      ctx.fillText(`∠C = ${state.angleDeg}°`, C[0] + 17, C[1] - 5);
+      ctx.fillText(`∠C = ${state.angleDeg}°`, 12, h - 16);
 
       if (isRight) {
         eqEl.textContent = `a² + b² = 25，c² = 25.0（直角时恰好相等）`;
@@ -432,9 +432,9 @@
       const beta = (coneSlopeDeg * Math.PI) / 180;
       const e = Math.sin(alpha) / Math.sin(beta);
 
-      const leftCx = w * 0.31;
-      const cy = h * 0.52;
-      const halfH = Math.min(h * 0.37, 102);
+      const leftCx = w * 0.25;
+      const cy = (h - 22) / 2;
+      const halfH = Math.min((cy - 8) / 1.46, w * 0.23 * Math.tan(beta), 102);
       const halfW = halfH / Math.tan(beta);
 
       ctx.save();
@@ -459,8 +459,8 @@
       ctx.stroke();
 
       // Cutting plane with pinpoint yellow focus
-      const planeY = cy + halfH * 0.45;
-      const planeLen = halfW * 1.4;
+      const planeY = cy + halfH * 0.32;
+      const planeLen = Math.min(halfW * 1.38, (leftCx - 8) / Math.cos(alpha));
       const dx = Math.cos(alpha) * planeLen;
       const dy = Math.sin(alpha) * planeLen;
       ctx.beginPath();
@@ -475,9 +475,9 @@
       ctx.textAlign = "center";
       ctx.fillText("圆锥与截平面", leftCx, h - 12);
 
-      const rx = w * 0.72;
-      const ry = h * 0.5;
-      const rBox = Math.min(w * 0.21, h * 0.33);
+      const rx = w * 0.75;
+      const ry = cy;
+      const rBox = Math.min(w * 0.25 - 14, h * 0.33);
 
       ctx.strokeStyle = "rgba(16, 30, 58, 0.16)";
       ctx.lineWidth = 1;
@@ -594,7 +594,7 @@
       const sy = Math.sin(state.yaw);
       const cp = Math.cos(state.pitch);
       const sp = Math.sin(state.pitch);
-      const scale = Math.min(w, h) * 0.35;
+      const scale = Math.min(w, h) * 0.295;
       const ox = w * 0.5;
       const oy = h * 0.51;
 
@@ -671,6 +671,7 @@
     function setStage(stage) {
       if (!STAGE_META[stage]) return;
       state.stage = stage;
+      canvas.dataset.stage = stage;
       const meta = STAGE_META[stage];
       titleEl.textContent = meta.title;
       exploreLink.href = meta.linkHref;
@@ -687,14 +688,16 @@
       btn.addEventListener("click", () => setStage(btn.dataset.heroStage));
     });
 
+    function fractionInset(width) { return Math.max(24, width * 0.08); }
     canvas.addEventListener("pointerdown", e => {
+      if (!e.isPrimary) return;
       dragging = true;
       dragStart = { x: e.clientX, y: e.clientY, angle: state.angleDeg, cut: state.cutDeg, yaw: state.yaw, pitch: state.pitch };
       canvas.setPointerCapture(e.pointerId);
     });
 
     canvas.addEventListener("pointermove", e => {
-      if (!dragging || !dragStart) return;
+      if (!e.isPrimary || !dragging || !dragStart) return;
       const dx = e.clientX - dragStart.x;
       const dy = e.clientY - dragStart.y;
       if (state.stage === "junior") {
@@ -724,7 +727,8 @@
         draw();
       } else if (state.stage === "primary") {
         const rect = canvas.getBoundingClientRect();
-        const frac = Math.max(0.08, Math.min(1, (e.clientX - rect.left) / rect.width));
+        const inset = fractionInset(rect.width);
+        const frac = Math.max(0, Math.min(1, (e.clientX - rect.left - inset) / (rect.width - 2 * inset)));
         const nextNum = Math.max(1, Math.min(state.den, Math.round(frac * state.den)));
         if (nextNum !== state.num) {
           state.num = nextNum;
@@ -738,7 +742,8 @@
       }
     });
 
-    const endDrag = () => {
+    const endDrag = e => {
+      if (!e.isPrimary) return;
       dragging = false;
       dragStart = null;
     };

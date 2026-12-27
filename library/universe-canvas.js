@@ -489,13 +489,14 @@
           (threshold>=2&&(item.big||item.near))||(threshold>=3&&item.r>1.65)));
       candidates.sort((a,b)=>priority(b)-priority(a)||b.r-a.r||hash(a.id)-hash(b.id));
       const boxes=[],show=new Set();
-      // L0 guarantees all 10 domains + focus/evolution labels remain legible.
+      // In a compact viewport prioritize selection over colliding labels.
+      const compact=W<540||H<380;
       const max=hasRoles||scene.evolutionSet?.size ? (W<540?18:32) :
         threshold===0?(W<460?10:13):lite?20:threshold===1?26:threshold===2?40:54;
       for(const item of candidates) {
         if(show.size>=max)break;
         const caption=(item.onSubject&&item.node.subjectLabel)||item.node.name||item.id,font=item.special?12.5:11;
-        const estimated=Math.min(ratio>=3.2?260:item.special?130:158,caption.length*font*.9+16);
+        const estimated=Math.min(ratio>=3.2?260:item.special?130:158,caption.length*font*(compact?1.12:.9)+16);
         const branchNeighbor=item.onSubject||item.isEvo||item.role||item.node.nodeType==="domain"||(focusedBranch&&item.near);
         const halfHeight=branchNeighbor?9:10;
         let left=item.x+estimated+item.r+18>W;
@@ -505,8 +506,8 @@
         };
         const overlaps=box=>boxes.some(other=>box[0]<other[2]+4&&box[2]+4>other[0]&&box[1]<other[3]+2&&box[3]+2>other[1]);
         let box=bounds(left);
-        const force=item.chosen||item.isEvo||item.node.nodeType==="domain";
-        if(overlaps(box)) {
+        const force=item.id===active||(!compact&&(item.chosen||item.isEvo||item.node.nodeType==="domain"));
+        if(overlaps(box)||(compact&&(box[0]<0||box[2]>W))) {
           const opposite=bounds(!left);
           if(opposite[0]>=0&&opposite[2]<=W&&!overlaps(opposite)) {
             left=!left;box=opposite;
@@ -520,6 +521,8 @@
           entry.element.setAttribute("aria-label",plain(caption));entry.caption=caption;
         }
         const {element}=entry;
+        if(compact)entry.copy.style.maxWidth=Math.max(24,(left?item.x:W-item.x)-item.r-13)+"px";
+        else entry.copy.style.removeProperty("max-width");
         element.style.transform="translate3d("+item.x.toFixed(1)+"px,"+item.y.toFixed(1)+"px,0)";
         element.style.setProperty("--star-radius",item.r.toFixed(1)+"px");
         element.classList.toggle("label-left",left);

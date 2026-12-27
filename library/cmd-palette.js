@@ -100,6 +100,26 @@
         color: var(--ink-soft, #5B6B88);
         font-size: 12px;
       }
+      .atlas-cmd-close { display: none; }
+      @media (max-width: 860px), (pointer: coarse) {
+        .atlas-cmd-backdrop {
+          top: var(--cmd-top, 0px);
+          height: var(--cmd-height, 100dvh);
+          padding: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom));
+        }
+        .atlas-cmd-dialog { max-height: min(100%, 620px); }
+        .atlas-cmd-head { padding: 4px 6px 4px 14px; }
+        .atlas-cmd-input { font-size: 16px; min-height: 42px; }
+        .atlas-cmd-kbd, .atlas-cmd-foot span:last-child { display: none; }
+        .atlas-cmd-close {
+          display: block; flex: none; border: 0; color: var(--brand-blue);
+          padding-inline: 8px; min-height: 44px; background: transparent; font-size: 14px;
+        }
+        .atlas-cmd-list { overscroll-behavior: contain; }
+        .atlas-cmd-item { min-height: 44px; align-items: center; }
+        .atlas-cmd-item strong { white-space: normal; overflow-wrap: anywhere; }
+      }
+      @media (max-height: 460px) { .atlas-cmd-foot { display: none; } }
     `;
     document.head.appendChild(style);
   }
@@ -174,6 +194,7 @@
         <div class="atlas-cmd-head">
           <input type="search" class="atlas-cmd-input" placeholder="搜索课页、定理、实验室或思想主线，如 勾股定理、柯西列、圆锥曲线…" autocomplete="off" spellcheck="false" aria-label="输入搜索关键词">
           <span class="atlas-cmd-kbd">ESC</span>
+          <button class="atlas-cmd-close" type="button" aria-label="关闭搜索">取消</button>
         </div>
         <div class="atlas-cmd-list" role="listbox"></div>
         <div class="atlas-cmd-foot">
@@ -187,6 +208,10 @@
     inputEl = wrap.querySelector(".atlas-cmd-input");
     listEl = wrap.querySelector(".atlas-cmd-list");
     metaEl = wrap.querySelector("[data-cmd-meta]");
+    wrap.querySelector(".atlas-cmd-close").addEventListener("click", close);
+    // The on-screen keyboard can shrink only the visual viewport.
+    window.visualViewport?.addEventListener("resize", fitViewport);
+    window.visualViewport?.addEventListener("scroll", fitViewport);
 
     wrap.addEventListener("click", e => {
       if (e.target === wrap) close();
@@ -312,6 +337,7 @@
       lastFocused = document.activeElement;
       opened = true;
       root.hidden = false;
+      fitViewport();
     }
     if (prefill) inputEl.value = prefill;
     inputEl.focus();
@@ -329,11 +355,18 @@
     }
   }
 
+  function fitViewport() {
+    if (!opened || !window.visualViewport) return;
+    root.style.setProperty("--cmd-height", window.visualViewport.height + "px");
+    root.style.setProperty("--cmd-top", window.visualViewport.offsetTop + "px");
+  }
+
   function close() {
     if (!opened || !root) return;
     opened = false;
     root.hidden = true;
-    lastFocused?.focus?.();
+    const target = lastFocused?.getClientRects?.().length ? lastFocused : document.querySelector("[data-site-menu-toggle]");
+    target?.focus({preventScroll:true});
   }
 
   function toggle() {

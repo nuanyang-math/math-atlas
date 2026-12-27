@@ -134,6 +134,12 @@
   function revealStart() {
     // Keep the tabs plus the first line of the new lesson in view, even when
     // the last action was at the bottom of a long example.
+    if (matchMedia("(max-width: 860px), (max-height: 500px)").matches && route.offsetHeight) {
+      const header=document.querySelector("[data-site-header]")?.offsetHeight || 0;
+      const offset=stage.getBoundingClientRect().top - route.offsetHeight - header - 12;
+      window.scrollBy({top:offset,behavior:"instant"});
+      return;
+    }
     const top = main.getBoundingClientRect().top + window.scrollY;
     if (window.scrollY > top) window.scrollTo({top:Math.max(0, top - 12), behavior:"instant"});
   }

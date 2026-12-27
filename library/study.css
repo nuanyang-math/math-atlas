@@ -296,3 +296,100 @@ html.atlas-lab-presenting {
   .limit-parameters .study-fields .study-field:last-child { grid-column:1/-1; }
   .study-figure svg text { font-size:19px; }
 }
+
+/* Wide boards remain operable in landscape, including on portrait-locked phones. */
+.senior-board-open { display: none; }
+@media (max-width: 960px) {
+  .study-workspace .senior-board-open {
+    display: block;
+    float: right;
+    min-height: 40px;
+    margin: 6px 0 4px 8px;
+  }
+}
+html:has(.senior-board[open]) { overflow: hidden; }
+.senior-board {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  overflow: hidden;
+  background: var(--surface-card);
+  color: var(--ink-deep);
+}
+.senior-board-area {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  place-items: center;
+  gap: 6px;
+  padding: 8px;
+}
+.senior-board-area .study-button { min-height: 44px; align-self: start; }
+.study-workspace .senior-board-area canvas.senior-lab-canvas {
+  width: min(100%, calc((100vmin - 16px) * var(--board-ratio)));
+  height: auto;
+  max-height: none;
+}
+@media (orientation: portrait) {
+  .senior-board-area {
+    inset: 50% auto auto 50%;
+    width: 100vh;
+    width: 100dvh;
+    height: 100vw;
+    transform: translate(-50%,-50%) rotate(90deg);
+  }
+}
+
+/* On phones, put the live drawing within reach of its first controls. */
+@media (max-width: 720px) {
+  .study-workspace .study-matrix :is(th, td) { min-inline-size: clamp(34px, 11vw, 44px); }
+  .study-workspace { min-width: 0; }
+  .study-workspace .k9-lab,
+  .study-workspace .senior-lab { grid-template-columns: minmax(0, 1fr); }
+  .study-workspace .k9-lab > .study-figure,
+  .study-workspace .senior-lab > .study-figure,
+  .study-workspace[data-lab="cube-nets"] .k9-split > .study-figure { order: -1; }
+  .study-workspace[data-lab="cube-nets"] .k9-split { display: contents; }
+  .study-workspace[data-lab="cube-nets"] .k9-bar:first-child {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    padding-block: 3px;
+  }
+  .study-workspace[data-lab="cube-nets"] .k9-bar:first-child button {
+    flex: none;
+    scroll-snap-align: start;
+  }
+  .study-workspace[data-lab="cube-nets"] .k9-bar:first-child::before {
+    content: "左右滑动选图";
+    flex: none;
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+  .study-workspace .study-button, .study-modes .study-button, .study-adjustments .study-button {
+    min-height: 40px;
+  }
+  .study-workspace :is(select, input[type="number"], input[type="text"], textarea) { font-size: 16px; }
+  .study-workspace .study-figure :is(svg.k9-drag-surface, canvas.senior-lab-canvas),
+  .study-workspace .limit-lab .study-figure svg { touch-action: pinch-zoom; }
+  .study-workspace.is-presenting {
+    padding: 0 12px max(16px, env(safe-area-inset-bottom));
+    overscroll-behavior: contain;
+  }
+  .study-workspace.is-presenting .study-present-bar {
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    background: var(--surface-card);
+    padding-block: 6px;
+  }
+  .study-workspace.is-presenting .study-present-bar strong { display: none; }
+  .study-present-exit { margin-inline-start: auto; }
+}

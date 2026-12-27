@@ -258,6 +258,18 @@
   cursor: pointer;
 }
 
+.site-compact-select {
+  display: none;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+  background: var(--surface-card);
+  color: var(--brand-blue);
+  font: 600 16px/1.4 var(--sans, system-ui, sans-serif);
+}
 @media (max-width: 960px) {
   .site-brand-text small {
     display: none;
@@ -268,17 +280,40 @@
 }
 
 @media (max-width: 860px) {
+  :root { --site-header-h: 55px; }
+  .site-header {
+    height: var(--site-header-h);
+  }
   .site-header-inner {
-    flex-wrap: wrap;
-    padding-block: 9px;
-    min-height: 54px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: 44px;
+    gap: 10px;
+    padding-block: 5px;
+    min-height: calc(var(--site-header-h) - 1px);
   }
   .site-menu-toggle {
     display: inline-flex;
-    margin-left: auto;
+    grid-area: 1 / 2;
+    width: 44px;
+    height: 42px;
+    padding: 0;
+    line-height: 1;
+  }
+  .site-header.is-menu-open .site-header-inner {
+    width: 100%;
+    padding-inline: clamp(12px, 2.5vw, 36px);
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+    background: var(--bg-cotton);
+    border-bottom: 1px solid var(--border-medium);
+    max-height: 100vh;
+    max-height: 100dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
   .site-nav,
   .site-header-tools {
+    grid-column: 1 / -1;
     display: none;
     width: 100%;
   }
@@ -301,13 +336,18 @@
   }
   .site-header.is-menu-open .site-header-tools {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
     padding-bottom: 4px;
   }
-  .site-header.is-menu-open .site-cmd-btn {
+  .site-header.is-menu-open :is(.site-header-tools > *, .site-nav a) {
     justify-content: center;
+    min-height: 44px;
+    padding-inline: 4px;
   }
+  .site-header .site-cmd-btn kbd { display: none; }
+  .site-footer-bar .site-footer-links { gap: 2px 20px; }
+  .site-footer-bar .site-footer-links a { display: inline-flex; align-items: center; min-height: 42px; }
   .site-header.is-menu-open .site-header-tools .site-btn-primary {
     grid-column: 1 / -1;
   }

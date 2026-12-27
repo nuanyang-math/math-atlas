@@ -234,16 +234,20 @@
       errors.hidden=true;invalidate();
     }
     svg.addEventListener("pointerdown",event=>{
-      const handle=event.target.closest("[data-handle]");
-      if(!handle||event.button!==0||grab)return;
+      if(event.button!==0||grab)return;
       const matrix=svg.getScreenCTM();if(!matrix)return;
-      grab={key:handle.dataset.handle,id:event.pointerId,inverse:matrix.inverse()};
+      const handle=AtlasModels.nearestTouchGrip(svg,event,matrix)||event.target.closest("[data-handle]");
+      if(!handle)return;
+      const inverse=matrix.inverse();
+      const p=new DOMPoint(event.clientX,event.clientY).matrixTransform(inverse);
+      grab={key:handle.dataset.handle,id:event.pointerId,inverse,
+        dx:handle.cx.baseVal.value-p.x,dy:handle.cy.baseVal.value-p.y};
       svg.setPointerCapture(event.pointerId);event.preventDefault();pause();
     });
     svg.addEventListener("pointermove",event=>{
       if(grab?.id!==event.pointerId)return;
       const p=new DOMPoint(event.clientX,event.clientY).matrixTransform(grab.inverse);
-      const x=(p.x-260)*windowScale.x/214,y=(119-p.y)*windowScale.y/84;
+      const x=(p.x+grab.dx-260)*windowScale.x/214,y=(119-p.y-grab.dy)*windowScale.y/84;
       const v=grab.key==="epsilon"?Math.max(windowScale.y/128,Math.min(windowScale.y,y)):
         grab.key==="delta"?Math.max(windowScale.x/128,Math.min(windowScale.x,x)):clamp(x,-windowScale.x,windowScale.x);
       const display=Number(v.toPrecision(4));

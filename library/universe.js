@@ -6,7 +6,7 @@
   const graph = AtlasUniverseLayout.create(model, window.AtlasSkyCatalog);
   const normalize = AtlasUniverseModel.normalize;
   const $ = id => document.getElementById("universe-" + id);
-  const compact = matchMedia("(max-width: 640px)");
+  const compact = matchMedia("(max-width: 960px)");
   const branchPageSize = 12;
 
   const STAGE_RANK = {primary: 0, junior: 1, senior: 2, university: 3, graduate_research: 4};
@@ -438,7 +438,7 @@
   $("path-toggle").onclick = () => {
     const currentlyPath = !$("inspector").hidden && !$("path-pane").hidden;
     setInspector(!currentlyPath, "path");
-    if (!currentlyPath) $("from").focus({preventScroll: true});
+    if (!currentlyPath && !compact.matches) $("from").focus({preventScroll: true});
   };
   $("legend-toggle").onclick = () => {
     const open = $("legend-pop").hidden;
@@ -1385,6 +1385,23 @@
   // Live Instant Search Autocomplete + Full Search Sheet
   // =========================================================================
   const query = $("query");
+  const adjustSearch = () => {
+    query.placeholder = compact.matches ? "搜知识点" : "搜索知识点，如 勾股定理、导数";
+  };
+  adjustSearch();
+  compact.addEventListener("change", adjustSearch);
+  query.addEventListener("focus", () => {
+    if (compact.matches) setInspector(false);
+  });
+  // Fit the work area above the virtual keyboard without fighting pinch zoom.
+  const viewport = window.visualViewport;
+  const fitKeyboard = () => {
+    const style = $("main").style;
+    if (compact.matches && viewport.scale === 1 && viewport.height < innerHeight - 80) {
+      style.setProperty("--sky-visible-h", viewport.height + "px");
+    } else style.removeProperty("--sky-visible-h");
+  };
+  viewport?.addEventListener("resize", fitKeyboard);
   const suggest = $("suggest");
   let suggestTimer = 0;
 
@@ -1405,6 +1422,7 @@
         );
         b.onclick = () => {
           suggest.hidden = true;
+          query.blur();
           openNode(node.id);
         };
         li.append(b);
@@ -1457,7 +1475,12 @@
       report(error, "搜索未完成。");
     }
   }
-  $("search").addEventListener("submit", event => { event.preventDefault(); search(); });
+  $("search").addEventListener("submit", event => {
+    event.preventDefault();
+    clearTimeout(suggestTimer);
+    if (compact.matches) query.blur();
+    search();
+  });
   $("results-close").onclick = () => { searchVersion++; $("results").hidden = true; };
   $("more-results").onclick = () => { resultCount += 12; renderResults(); };
 

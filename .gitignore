@@ -57,6 +57,7 @@
 !/.atlas-book-check/remaining-batches-browser.py
 !/.atlas-book-check/chapter-theorems-browser.py
 !/.atlas-book-check/public-site-browser.py
+!/.atlas-book-check/mobile-browser.py
 !/.atlas-book-check/public-site.cjs
 **/.env*
 **/node_modules/

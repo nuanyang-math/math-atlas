@@ -143,7 +143,29 @@
     canvas.setAttribute("aria-label", ariaLabel);
     canvas.style.aspectRatio = `${w} / ${h}`;
     const caption = el("figcaption");
-    fig.append(canvas, caption);
+    const slot = el("div");
+    slot.style.aspectRatio = canvas.style.aspectRatio;
+    slot.append(canvas);
+    fig.append(slot, caption);
+    // Move the live board into the top layer. The empty slot keeps the page
+    // in place and the existing handlers and experiment state stay attached.
+    const dialog = el("dialog", null, "senior-board");
+    if (typeof dialog.showModal === "function") {
+      dialog.setAttribute("aria-label", ariaLabel);
+      dialog.style.setProperty("--board-ratio", String(w / h));
+      const area = el("div", null, "senior-board-area");
+      const close = btn("收起", () => dialog.close());
+      const enlarge = btn("横屏放大", () => {
+        area.prepend(canvas);
+        dialog.showModal();
+      });
+      enlarge.classList.add("senior-board-open");
+      enlarge.setAttribute("aria-haspopup", "dialog");
+      area.append(close);
+      dialog.append(area);
+      dialog.addEventListener("close", () => slot.append(canvas));
+      caption.before(enlarge, dialog);
+    }
 
     function getCtx() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
@@ -160,16 +182,20 @@
 
     function toLogical(event) {
       const rect = canvas.getBoundingClientRect();
+      const sideways = dialog.open && matchMedia("(orientation: portrait)").matches;
+      const u = (event.clientX - rect.left) / (rect.width || 1);
+      const v = (event.clientY - rect.top) / (rect.height || 1);
       return {
-        x: ((event.clientX - rect.left) / (rect.width || 1)) * w,
-        y: ((event.clientY - rect.top) / (rect.height || 1)) * h
+        x: (sideways ? v : u) * w,
+        y: (sideways ? 1-u : v) * h,
+        radius: event.pointerType === "touch" ? 22*w/(sideways ? rect.height : rect.width) : 0
       };
     }
 
     function bindDrag({ onDown, onMove, onUp, onHover }) {
       let activeId = null;
       canvas.addEventListener("pointerdown", e => {
-        if (e.button !== 0 || activeId !== null) return;
+        if (!e.isPrimary || e.button !== 0 || activeId !== null) return;
         const pt = toLogical(e);
         if (onDown && onDown(pt, e) === false) return;
         activeId = e.pointerId;
@@ -533,21 +559,18 @@
 
     bindDrag({
       onDown(pt) {
-        // Check x handle on curve or number line first
+        // When the visible number line is short, several finger targets overlap.
         const pxX = toPx(xVal);
-        if (Math.hypot(pt.x - pxX, pt.y - 286) < 16 || pt.y < 245) {
-          dragTarget = { type: "x" };
-          xVal = Number(toWorldX(pt.x).toFixed(2));
-          xSlider.set(xVal);
-          draw();
-          return true;
-        }
-        // Check anchor handles on number line
-        for (let i = 0; i < anchors.length; i++) {
-          if (Math.hypot(pt.x - toPx(anchors[i]), pt.y - 286) < 15) {
-            dragTarget = { type: "anchor", index: i };
-            return true;
+        if (pt.y >= 245) {
+          let nearest = Math.min(Math.max(15,pt.radius), Math.hypot(pt.x-pxX, pt.y-286));
+          for (let i = 0; i < anchors.length; i++) {
+            const d = Math.hypot(pt.x - toPx(anchors[i]), pt.y - 286);
+            if (d < nearest) {
+              nearest = d;
+              dragTarget = { type: "anchor", index: i };
+            }
           }
+          if (dragTarget) return true;
         }
         dragTarget = { type: "x" };
         xVal = Number(toWorldX(pt.x).toFixed(2));
@@ -859,7 +882,7 @@
       onDown(pt) {
         pause();
         const { O2, C: P_C } = computePoints();
-        if (broken && Math.hypot(pt.x - O2.x, pt.y - O2.y) < 16) {
+        if (broken && Math.hypot(pt.x - O2.x, pt.y - O2.y) < Math.max(16, pt.radius)) {
           dragMode = "origin";
           return true;
         }
@@ -2512,11 +2535,15 @@
     bindDrag({
       onDown(pt) {
         const ctrl2D = [0, 1, 2].map(i => project3D(edgePoint(edges[i], ts[i])));
+        let nearest = Math.max(16, pt.radius);
+        let index = -1;
         for (let i = 0; i < 3; i++) {
-          if (Math.hypot(pt.x - ctrl2D[i].x, pt.y - ctrl2D[i].y) < 16) {
-            dragState = { type: "point", index: i };
-            return true;
-          }
+          const d = Math.hypot(pt.x - ctrl2D[i].x, pt.y - ctrl2D[i].y);
+          if (d < nearest) { index = i; nearest = d; }
+        }
+        if (index !== -1) {
+          dragState = { type: "point", index };
+          return true;
         }
         dragState = { type: "orbit", sx: pt.x, sy: pt.y, syaw: yaw, spitch: pitch };
         return true;
@@ -3348,8 +3375,8 @@
     const meanX=()=>w/2+(nRows*prob-nRows/2)*binSpacing();
     let grabOffset=0;
     bindDrag({
-      onDown({x,y}) {
-        if(Math.hypot(x-meanX(),y-meanY)<=18) {grabOffset=meanX()-x;return true;}
+      onDown({x,y,radius}) {
+        if(Math.hypot(x-meanX(),y-meanY)<=Math.max(18,radius)) {grabOffset=meanX()-x;return true;}
         if(x>28 && x<w-28 && y>12 && y<meanY-18)spawnBalls(1,true);
         return false;
       },

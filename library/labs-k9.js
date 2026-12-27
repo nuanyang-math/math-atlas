@@ -1495,13 +1495,17 @@
     }
 
     const presetBar = el("div", null, "study-controls k9-bar");
-    for (const [id, info] of Object.entries(PRESETS)) {
-      presetBar.append(makeButton(info.label, () => {
+    // Keep the default net in view even when only one preset fits on a phone.
+    const presets = ["141-a","231-a","222","33","bad-tian","bad-ao","bad-line"].map(id => {
+      const info = PRESETS[id];
+      const button = makeButton(info.label, () => {
         pause();
         state.grid = cellsToGrid(info.cells);
         render();
-      }));
-    }
+      });
+      presetBar.append(button);
+      return {button, cells:info.cells};
+    });
 
     const foldSlider = makeSlider("3D 折叠进度", 0, 100, 1, state.fold, v => {
       pause(); state.fold = v; render();
@@ -1723,6 +1727,10 @@
       const idxMap = new Map();
       for (const f of info.faces) idxMap.set(`${f.r},${f.c}`, f.idx);
 
+      for (const {button, cells} of presets) {
+        const match = info.active.length === cells.length && cells.every(([r,c]) => state.grid[r][c]);
+        if (button.getAttribute("aria-pressed") !== String(match)) button.setAttribute("aria-pressed",String(match));
+      }
       for (const { r, c, btn } of cellButtons) {
         const k = `${r},${c}`;
         const on = state.grid[r][c];
@@ -1734,7 +1742,7 @@
 
       const frag = document.createDocumentFragment();
       if (!info.faces.length) {
-        frag.append(svgEl("text", { x: 180, y: 138, "text-anchor": "middle", fill: PALETTE.muted, "font-size": 13.5 }, "请在左侧网格点击至少 1 格，或选用上方预设"));
+        frag.append(svgEl("text", { x: 180, y: 138, "text-anchor": "middle", fill: PALETTE.muted, "font-size": 13.5 }, "请选择展开图，或在网格里点选方格"));
       } else {
         // Compute centroid of current 3D folded shape for smooth framing
         let cx = 0, cy = 0, cz = 0;
@@ -1805,7 +1813,7 @@
         metrics.items.verdict.set("面数不等于 6", "warn");
         formula.textContent = `当前选中 \\(${n}\\) 个小正方形，正方体必须恰好由 \\(6\\) 个连通正方形组成。`;
         feedback.dataset.outcome = "fail";
-        feedback.textContent = n < 6 ? `还差 ${6 - n} 个面，点击左侧空白格补全到 6 格。` : `多出了 ${n - 6} 个面，点击已选格去掉多余方块。`;
+        feedback.textContent = n < 6 ? `还差 ${6 - n} 个面，点击空白格补全到 6 格。` : `多出了 ${n - 6} 个面，点击已选格去掉多余方块。`;
       } else if (!info.connected) {
         metrics.items.verdict.set("未连通", "warn");
         formula.textContent = "6 个面没有通过公共棱连成一整片，无法沿棱一次折叠成完整正方体。";
@@ -1818,7 +1826,7 @@
         feedback.dataset.outcome = "fail";
         feedback.textContent = `无效展开图！朱红高亮的面（编号 ${conflictIds.join("、")}）在折到 90° 时撞到同一位置，留下 ${6 - info.covered} 个空面无法封口。`;
       }
-      fig.caption.textContent = "在右侧 3D 图上拖动可自由旋转视角；黄色描边格为折叠基准底面，朱红高亮表示折叠撞面重叠。";
+      fig.caption.textContent = "拖动立体图可旋转视角。黄边格是底面，红色表示折叠时重叠的面。";
     }
 
     function restore(saved = {}) {
@@ -3638,7 +3646,7 @@
       title: "正方体 11 种展开图 3D 折叠器",
       ask: "同样把 6 个小正方形连在一起，为什么有些能折成正方体，而“田”字和“凹”字却会撞面？",
       intuition: "展开图能否封闭成正方体，关键看沿公共棱逐个折起 90° 后，6 个正方形是否恰好分别占领上、下、左、右、前、后六个不同朝向而不重叠。",
-      explore: "依次点击上方的 1-4-1、2-3-1、2-2-2、3-3 四类有效预设并拖动 3D 折叠滑块；再点击「田字格」和「凹字型」反例，观察朱红高亮面如何在折合时撞到同一位置。",
+      explore: "试着折起 1-4-1、2-3-1、2-2-2 和 3-3 四种展开图，再换成「田字格」或「凹字型」。哪些面会撞到一起？",
       formal: "由 6 个边长相等的正方形沿公共边连通组成的平面六连块，能折叠成封闭正方体当且仅当折合后 6 个面的外法向量遍历 «\\{\\pm e_1,\\pm e_2,\\pm e_3\\}» 且互不重合。除去旋转与翻转等价，恰有 11 种有效展开图（1-4-1 六种、2-3-1 三种、2-2-2 一种、3-3 一种）。",
       terms: [
         ["相对面判定", "折合后法向量互为相反数的两面成为相对面，在展开图里常呈“隔一格（一字型）”或“Z 字两端”。", "在有效预设下，底栏会自动列出三组相对面编号。"],

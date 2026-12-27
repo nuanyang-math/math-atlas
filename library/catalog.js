@@ -137,6 +137,7 @@
       if (id === key) a.setAttribute("aria-current","page");
       nav.append(a);
     }
+    window.AtlasSite?.compactNavigation(nav, "切换教材与课程");
     if (nav.scrollWidth > nav.clientWidth || nav.scrollHeight > nav.clientHeight) {
       const visible = nav.getBoundingClientRect();
       const selected = nav.querySelector('[aria-current="page"]').getBoundingClientRect();

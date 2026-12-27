@@ -72,7 +72,7 @@
     const xs=vertices.map(v=>v[0]),ys=vertices.map(v=>v[1]);
     const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
     const unit=Math.min(400/(x1-x0),184/(y1-y0));
-    return {unit,x:260-unit*(x0+x1)/2,y:120+unit*(y0+y1)/2};
+    return {unit,x:260-unit*(x0+x1)/2,y:120+unit*(y0+y1)/2,width:unit*(x1-x0)};
   }
   function outsideSquare(from,to) {
     const [x,y]=from,[u,v]=to;
@@ -110,6 +110,12 @@
   }
   const pythagoras={
     title:"三边正方形与面积拼图",caseLabel:"约束与拼法",
+    compactFrame({n,choice,values,viewport}) {
+      if (choice==="one"||choice==="two") return [110,0,360,240];
+      const {width}=rightTransform(n,values.height,choice==="free"?values.offset:0);
+      const w=Math.max(260,Math.ceil(width)+44);
+      return [260-w/2,0,w,viewport[3]];
+    },
     cases:cases([["right","保持直角"],["free","解除直角"],["one","拼图 · 一个余方"],["two","拼图 · 两个余方"]]),
     parameter:"底边长度",min:1,max:6,step:.25,start:4,primaryGroup:"三角形坐标",
     parameters:[item("height","顶点高度",1,6,.25,3,"三角形坐标"),

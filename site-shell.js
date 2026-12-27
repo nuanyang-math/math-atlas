@@ -171,6 +171,8 @@
     const header = document.querySelector("[data-site-header]");
     const toggle = document.querySelector("[data-site-menu-toggle]");
     if (!header || !toggle) return;
+    // Mobile keyboard navigation follows the visible toggle into the expanded links.
+    header.querySelector(".site-nav")?.before(toggle);
 
     const setMenu = open => {
       header.classList.toggle("is-menu-open", open);
@@ -181,6 +183,10 @@
 
     toggle.addEventListener("click", () => {
       setMenu(!header.classList.contains("is-menu-open"));
+    });
+
+    document.addEventListener("pointerdown", event => {
+      if (header.classList.contains("is-menu-open") && !header.contains(event.target)) setMenu(false);
     });
 
     header.addEventListener("click", event => {
@@ -196,6 +202,7 @@
     document.addEventListener("keydown", event => {
       if (event.key === "Escape" && header.classList.contains("is-menu-open")) {
         setMenu(false);
+        toggle.focus({preventScroll: true});
       }
     });
 
@@ -225,7 +232,25 @@
     });
   }
 
-  window.AtlasSite = {toast, openCommandPalette};
+  // Keep the desktop links authoritative, including edition parameters and hashes.
+  function compactNavigation(nav, label) {
+    const select = document.createElement("select");
+    select.className = "site-compact-select";
+    select.setAttribute("aria-label", label);
+    for (const a of nav.querySelectorAll("a[href]")) {
+      const current = a.getAttribute("aria-current") === "page";
+      select.add(new Option(a.textContent, a.getAttribute("href"), current, current));
+    }
+    select.addEventListener("change", () => {
+      const url = select.value;
+      // History restores form values when navigating back to a previous book.
+      select.selectedIndex = [...select.options].findIndex(option => option.defaultSelected);
+      if (url) location.assign(url);
+    });
+    nav.before(select);
+  }
+
+  window.AtlasSite = {toast, openCommandPalette, compactNavigation};
 
   function boot() {
     enhanceHeader();
