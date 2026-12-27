@@ -1,27 +1,28 @@
 [![数学图志 · Math Atlas｜从小学到本科的互动数学图册，点击进入网站](.github/guide/cover.webp)](https://nuanyang-math.github.io/math-atlas/)
 
 <p align="center">
-  <strong><a href="https://nuanyang-math.github.io/math-atlas/">在线使用</a></strong>　·　<a href="https://nuanyang-math.github.io/math-atlas/courses.html">课程</a>　·　<a href="https://nuanyang-math.github.io/math-atlas/labs.html">实验室</a>　·　<a href="https://nuanyang-math.github.io/math-atlas/universe.html">三维星图</a>　·　<a href="https://nuanyang-math.github.io/math-atlas/explore.html">探索</a>　·　<a href="https://nuanyang-math.github.io/math-atlas/app.html">我的书架</a>
+  <strong><a href="https://nuanyang-math.github.io/math-atlas/">在线版</a></strong>　<a href="https://nuanyang-math.github.io/math-atlas/#levels">选课</a>　<a href="https://nuanyang-math.github.io/math-atlas/labs.html">实验室</a>　<a href="https://nuanyang-math.github.io/math-atlas/universe.html">星图</a>　<a href="https://nuanyang-math.github.io/math-atlas/explore.html">探索</a>　<a href="https://nuanyang-math.github.io/math-atlas/app.html">书架</a>
 </p>
 
 <p align="center">
-  <strong>5,544</strong> 节课　 ·　 <strong>27</strong> 个实验　 ·　 <strong>10</strong> 节精讲　 ·　 <strong>21</strong> 条思想主线　 ·　 <strong>12,149</strong> 个星图节点
+  <strong>5,544</strong> 节课　·　<strong>27</strong> 个实验　·　<strong>10</strong> 节精讲<br>
+  <strong>21</strong> 条思想主线　·　<strong>12,149</strong> 个星图节点
 </p>
 
 # 数学图志使用手册
 
 把三角形的直角拖歪，勾股等式会怎样？在数学图志，你可以拖动顶点看面积怎样变，用四块三角形拼出证明，再沿星图从勾股定理走到希尔伯特空间。
 
-**无需安装或注册。** 学习记录保存在当前浏览器。源码公开，[原版和修改版均限非商业使用](#许可与反馈)。
+**无需注册。** 学习记录保存在当前浏览器。源码公开，[原版和修改版均限非商业使用](#许可与反馈)。
 
 | 想做什么 | 从这里开始 |
 | --- | --- |
-| 跟着教材学，考前查公式 | [按学段找课](#按学段找课) · [课页与练习](#课页与练习) |
-| 动手试一道题，找出条件的作用 | [第一次实验](#第一次实验) · [全部实验与精讲](#实验室与精讲) |
-| 弄清两个概念之间的联系 | [数学星图](#数学星图) · [思想主线与反例](#思想主线与反例) |
-| 继续上次的学习，或准备一堂课 | [我的书架](#我的书架) · [备课与分享](#备课与分享) |
-| 在手机上用，或解决操作问题 | [手机与快捷键](#手机与快捷键) · [常见问题](#常见问题) |
-| 运行和改进这个项目 | [本地运行与开发](#本地运行与开发) · [许可与反馈](#许可与反馈) |
+| 跟着教材学 | [按学段找课](#按学段找课) · [课页练习](#课页与练习) |
+| 动手做实验 | [快速上手](#第一次实验) · [实验目录](#实验室与精讲) |
+| 查知识联系 | [数学星图](#数学星图) · [主线与反例](#思想主线与反例) |
+| 整理与备课 | [我的书架](#我的书架) · [投屏分享](#备课与分享) |
+| 操作与排错 | [手机操作](#手机与快捷键) · [常见问题](#常见问题) |
+| 运行与改进 | [本地开发](#本地运行与开发) · [许可反馈](#许可与反馈) |
 
 ## 第一次实验
 
