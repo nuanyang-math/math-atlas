@@ -9,14 +9,14 @@ const files = fs.readdirSync("dist",{recursive:true}).filter(p=>fs.statSync(path
 const all=new Set(files);
 const read=file=>fs.readFileSync(path.join("dist",file),"utf8");
 let pages=0, references=0;
-for(const required of ["index.html","app.html","site-shell.js","LICENSE.txt","NOTICE.txt","vendor/mathjax/LICENSE","sitemap-index.xml"]){
+for(const required of ["index.html","app.html","site-shell.js","mark.png","manifest.webmanifest","LICENSE.txt","NOTICE.txt","vendor/mathjax/LICENSE","sitemap-index.xml"]){
   assert(all.has(required),required);
 }
 assert(read("LICENSE.txt").includes("修改版"));
 assert(read("robots.txt").includes(site.href+"sitemap-index.xml"));
 assert(read("404.html").includes('<base href="'+site.pathname+'">'));
 for(const file of files){
-  assert(!/(^|\/)\.|(\/|^)(?:scripts|node_modules|预览)\/|\.(?:md|zip|rar|pdf|csv|env|py|cjs|mjs|log|bak)$/i.test(file),file);
+  assert(!/(^|\/)\.|(\/|^)(?:src|scripts|node_modules|预览)\/|\.(?:md|zip|rar|pdf|csv|env|py|cjs|mjs|log|bak)$/i.test(file),file);
   if(file.startsWith("vendor/")||/\.(png|webp)$/i.test(file))continue;
   const text=read(file);
   assert(!/data-auth-trigger|\.authTrigger\b|AtlasSaaS|saas-shell|\/api\/(?:me|auth|onboarding|labs)|免费注册|登录保存|模拟同步|绑定云端/.test(text),file);

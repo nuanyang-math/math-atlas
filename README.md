@@ -302,10 +302,14 @@ python serve_preview.py
 
 | 要改什么 | 从哪里看 |
 | --- | --- |
+| 网页与交互 | [页面](src/pages/) · [样式](src/styles/) · [浏览器脚本](src/js/) |
+| 图标与视觉素材 | [站点图标和清单](src/static/) · [插画与纹理](assets/) |
 | 知识内容与解析 | [教材条目](library/textbooks/) · [数据解析](library/books.js) |
 | 找课与阅读 | [课程目录](library/catalog.js) · [本章定理](library/chapter-theorems.js) · [课页](library/topic.js) |
 | 实验、笔记与导出 | [实验入口](library/study-data.js) · [学习交互](library/study.js) · [本地记录](library/study-state.js) · [讲义导出](library/export-notes.js) |
 | 关联与星图 | [思想主线与局部关系](library/discovery.js) · [星图模型](library/universe-model.js) · [三维渲染](library/universe-canvas.js) |
+
+本地预览和发布构建共用[路径映射](scripts/site-layout.json)。例如，编辑 `src/pages/courses.html` 后，在预览服务中打开 `/courses.html` 即可。站内链接和资源引用继续使用发布后的相对路径。
 
 使用 Node.js 24，无需另装前端依赖。知识节点或关系有变动时，先运行 `npm run build:sky`。课程、实验或路径变动后，运行 `npm run build:data` 更新搜索和引用索引。随后执行校验与构建。
 

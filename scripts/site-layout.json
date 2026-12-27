@@ -1,0 +1,7 @@
+{
+  ".html": "src/pages",
+  ".css": "src/styles",
+  ".js": "src/js",
+  "manifest.webmanifest": "src/static",
+  "mark.png": "src/static"
+}

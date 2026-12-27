@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
+import layout from "./site-layout.json" with { type: "json" };
 
 const root = process.cwd();
 const distDir = path.join(root, "dist");
@@ -9,17 +10,35 @@ const distDir = path.join(root, "dist");
 // Local teaching notes, PDF archives and QA screenshots live next to the site.
 // Only the static runtime belongs in Pages, even when building outside Git.
 const runtimeDirs = new Set(["assets","library","vendor"]);
-const rootFiles = new Set(["mark.png","manifest.webmanifest","LICENSE.txt","NOTICE.txt"]);
+const rootFiles = new Set(["LICENSE.txt","NOTICE.txt"]);
 const webExtensions = new Set([".js",".css",".html",".json",".svg",".webp",".png"]);
 
 function hashOf(buf) {
   return crypto.createHash("sha256").update(buf).digest("hex").slice(0, 8);
 }
 
+function publicEntries(dir) {
+  return fs.readdirSync(dir, { withFileTypes: true }).filter(entry =>
+    !entry.name.startsWith(".") && !entry.isSymbolicLink() && !/\.(?:private|local)\./i.test(entry.name));
+}
+
+// Organize the source by type, keeping the original flat URLs in the published site.
+function copyRootSources() {
+  for (const folder of new Set(Object.values(layout))) {
+    const dir = path.join(root, folder);
+    if (fs.lstatSync(dir).isSymbolicLink()) throw new Error("Unsafe source link: " + folder);
+    for (const entry of publicEntries(dir)) {
+      const name = entry.name;
+      if (entry.isFile() && (layout[name] ?? layout[path.extname(name)]) === folder) {
+        fs.copyFileSync(path.join(dir, name), path.join(distDir, name));
+      }
+    }
+  }
+}
+
 function copyTree(srcDir, dstDir) {
   fs.mkdirSync(dstDir, { recursive: true });
-  for (const entry of fs.readdirSync(srcDir, { withFileTypes: true })) {
-    if (entry.name.startsWith(".") || entry.isSymbolicLink() || /\.(?:private|local)\./i.test(entry.name)) continue;
+  for (const entry of publicEntries(srcDir)) {
     const src = path.join(srcDir, entry.name);
     const dst = path.join(dstDir, entry.name);
     if (entry.isDirectory()) {
@@ -27,7 +46,7 @@ function copyTree(srcDir, dstDir) {
     } else if (entry.isFile()) {
       const ext = path.extname(entry.name).toLowerCase();
       if (srcDir === root) {
-        if (!rootFiles.has(entry.name) && ![".css",".js",".html"].includes(ext)) continue;
+        if (!rootFiles.has(entry.name)) continue;
       } else if (!webExtensions.has(ext) && entry.name !== "LICENSE") continue;
       fs.copyFileSync(src, dst);
     }
@@ -64,6 +83,7 @@ async function main() {
   // 2. Clean & copy runtime static tree into dist/
   fs.rmSync(distDir, { recursive: true, force: true });
   copyTree(root, distDir);
+  copyRootSources();
 
   // 3. Optional esbuild minification (falls back cleanly when offline/uninstalled) + Content-Hash manifest
   const esbuild = await tryLoadEsbuild();

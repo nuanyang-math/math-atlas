@@ -111,7 +111,8 @@ assert.deepEqual(M.group([[0,1],[1,2]]).outside,[1,1]);
 const run=path=>vm.runInThisContext(fs.readFileSync(path,"utf8"),{filename:path});
 global.window=global;global.AtlasLabMath=M;
 global.document={documentElement:{},createElement:()=>({}),head:{append(script){run(script.src);script.onload();}}};
-const folio=fs.readFileSync("folio.css","utf8");
+const layout=require("../scripts/site-layout.json");
+const folio=fs.readFileSync(layout[".css"]+"/folio.css","utf8");
 global.getComputedStyle=()=>({getPropertyValue:name=>folio.match(new RegExp(name+":\\s*(#[0-9a-fA-F]{6})"))?.[1]||""});
 for(const name of ["books","editions","school-editions","palette","diagrams","lab-models","study-data","study-network"])
   run("library/"+name+".js");

@@ -1,6 +1,7 @@
 "use strict";
 const fs = require("node:fs");
 const vm = require("node:vm");
+const layout = require("../scripts/site-layout.json");
 const {compile:collectCitations}=require("./universe-citations.cjs");
 const {compile:compileGeometry}=require("./universe-geometry.cjs");
 const read = path => fs.readFileSync(path, "utf8");
@@ -37,13 +38,13 @@ function blocks(body) {
 }
 
 function scriptRecord(file,name) {
-  const declaration=read(file).match(new RegExp("const "+name+" = (\\{[\\s\\S]*?\\n\\s*\\});"));
+  const declaration=read(layout[".js"]+"/"+file).match(new RegExp("const "+name+" = (\\{[\\s\\S]*?\\n\\s*\\});"));
   return vm.runInNewContext("("+declaration[1]+")");
 }
 
 function pageRecords() {
   return standaloneSources.map(([href,id,kind,formal,example,counter,parent])=>{
-    const source=read(href);
+    const source=read(layout[".html"]+"/"+href);
     const raw=new Map([...source.matchAll(/<section\b[^>]*?\bid="([\w-]+)"[^>]*>([\s\S]*?)<\/section>/gi)]
       .map(([,key,body])=>[key,body]));
     const title=htmlText(source.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)[1]);
