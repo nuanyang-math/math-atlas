@@ -42,6 +42,8 @@ npm run check:public
 
 ## 发布与反馈
 
-`main` 为发布分支。推送到该分支后，[GitHub Actions](.github/workflows/pages.yml) 校验教材、实验和星图，生成并检查静态页面，再将 `dist/` 部署至 GitHub Pages。生成目录和本地教学资料不提交到仓库。自建站点时请将 `SITE_ORIGIN` 设为包含项目子路径的完整网址，构建与校验使用同一地址。
+`main` 为发布分支。建议从最新的 `main` 创建主题分支，在拉取请求中说明修改和验证结果。[GitHub Actions](.github/workflows/pages.yml) 会在拉取请求中校验教材、实验、星图和静态页面。只有 `main` 通过校验后才会发布到 GitHub Pages。
+
+`dist/` 为构建产物，本地教学资料和测试截图不提交到仓库。自建站点时请将 `SITE_ORIGIN` 设为包含项目子路径的完整网址，构建与校验使用同一地址。
 
 发现公式、条件或交互错误时，欢迎[提交问题](https://github.com/nuanyang-math/math-atlas/issues)，附上课页链接、复现步骤、预期结论和反例。请仅提交有权公开分享的内容。
