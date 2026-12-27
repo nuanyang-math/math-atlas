@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F1F7F0">
+  <meta name="description" content="从数列尾部的距离出发，按六步理解柯西列，亲自选择误差和起点，练习证明或反驳一个判断。">
+  <title>柯西列 · 数学图志</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" href="assets/folio-seal.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="base.css?v=site-v3">
+  <link rel="stylesheet" href="site-shell.css?v=site-v3"><link rel="stylesheet" href="lesson.css?v=cotton-gallery"><link rel="stylesheet" href="definitions.css?v=cotton-gallery">
+  <link rel="stylesheet" href="course-menu.css?v=cotton-gallery">
+  <link rel="stylesheet" href="lesson-reader.css?v=cotton-gallery">
+  <link rel="stylesheet" href="cauchy-visuals.css?v=cotton-gallery">
+  <script src="course-menu.js" defer></script>
+  <script src="lesson-reader.js" defer></script>
+  <script src="library/palette.js?v=cotton-gallery" defer></script>
+  <script src="definitions.js?v=cotton-gallery" defer></script>
+  <script src="cauchy-visuals.js?v=cotton-gallery" defer></script>
+  <link rel="stylesheet" href="site-math.css">
+  <script src="site-math.js" defer></script>
+  <script src="vendor/mathjax/tex-svg.js" defer></script>
+  <link rel="stylesheet" href="print.css">
+  <script src="site-shell.js?v=site-v3" defer></script>
+</head>
+<body class="lesson-page" data-concept="cauchy-sequence">
+  <a class="lesson-skip" href="#main">跳到正文</a>
+  <header class="site-header" data-site-header>
+    <div class="site-header-inner">
+      <a class="site-brand" href="index.html">
+        <span class="site-brand-mark" aria-hidden="true">数</span>
+        <span class="site-brand-text"><strong>数学图志</strong><small>Math Atlas</small></span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="courses.html" aria-current="location">课程</a>
+        <a href="universe.html">数学星图</a>
+        <a href="labs.html">实验室</a>
+        <a href="explore.html">探索</a>
+      </nav>
+      <div class="site-header-tools"></div>
+      <button type="button" class="site-menu-toggle" aria-label="打开菜单" aria-expanded="false" data-site-menu-toggle>☰</button>
+    </div>
+  </header>
+  <main class="shell lesson-main" id="main">
+    <header class="reader-heading">
+      <p class="lesson-crumb"><a href="courses.html">本科课程</a><span aria-hidden="true">/</span>数学分析<span aria-hidden="true">/</span>概念定义</p>
+      <h1>柯西列</h1>
+    </header>
+    <nav class="step-tabs" aria-label="本课学习顺序"><ol>
+      <li><a href="#question"><span aria-hidden="true">1</span>问题引入</a></li>
+      <li><a href="#experiment"><span aria-hidden="true">2</span>猜想与实验</a></li>
+      <li><a href="#definition"><span aria-hidden="true">3</span>正式定义</a></li>
+      <li><a href="#reason"><span aria-hidden="true">4</span>示范推理</a></li>
+      <li><a href="#boundary"><span aria-hidden="true">5</span>反例辨析</a></li>
+      <li><a href="#transfer"><span aria-hidden="true">6</span>独立迁移</a></li>
+    </ol></nav>
+    <section class="reader-question" id="question">
+      <span class="step-label">第 1 步 · 问题引入</span>
+      <h2>后面的两项，能靠得多近？</h2>
+      <p class="lesson-lead">假设你还不知道一串数会靠近哪个值。只比较这些数彼此的距离，能说清楚它们在往一起聚吗？</p>
+      <p>前几项可以相距很远。我们关心的是：给定一个误差，能否划出一条起跑线，让它后面的<strong>任意两项</strong>都足够接近？</p>
+    </section>
+    <section class="lesson-lab" id="experiment" aria-labelledby="lab-title">
+      <div class="lab-head"><div><span class="step-label">第 2 步 · 猜想与实验</span><h2 id="lab-title">把起点放在哪里，后面的项才足够近？</h2></div></div>
+      <form class="concept-check">
+        <fieldset><legend>先看 \(1, \frac{1}{2}, \frac{1}{3}, \ldots\)。从第 \(4\) 项开始，任意两项的距离都严格小于 \(\frac{1}{4}\) 吗？</legend>
+          <label><input type="radio" name="prediction" data-correct data-feedback="可以。任意尾项都在 \((0, \frac{1}{4}]\) 里。要让两项刚好相差 \(\frac{1}{4}\)，就得同时取到 \(\frac{1}{4}\) 与 \(0\)，而没有一项等于 \(0\)。"><span>可以，任意两个尾项都能通过检查。</span></label>
+          <label><input type="radio" name="prediction" data-feedback="第 \(4\) 项的值等于 \(\frac{1}{4}\)。题目比较的是两项之差。试着找另一项，让它与第 \(4\) 项恰好相差 \(\frac{1}{4}\)。"><span>不可以，第 \(4\) 项本身就等于 \(\frac{1}{4}\)。</span></label>
+        </fieldset>
+        <button type="submit">核对猜想</button><p class="check-result" role="status"></p>
+      </form>
+      <div class="lab-workspace">
+        <div class="lab-plot">
+          <div class="lab-plot-head"><span class="set-formula" id="set-formula">\(a_{n} = \frac{1}{n}\)，\(\varepsilon = \frac{1}{4}\)</span></div>
+          <canvas class="definition-figure" role="img" aria-label="横轴是项号，纵轴是数值，深色点标出第 N 项及以后的项。"></canvas>
+          <p class="plot-caption" id="plot-description">深色点组成数列的尾部。先把起点从 \(3\) 改到 \(4\)，再把误差从 \(\frac{1}{4}\) 收紧到 \(\frac{1}{8}\)。</p>
+        </div>
+        <div class="lab-readout">
+          <div class="adjust-box">
+            <label class="tolerance-label" for="tolerance"><span>允许的距离 \(\varepsilon\)</span>
+              <select id="tolerance"><option value="2">\(\frac{1}{2}\)</option><option value="4" selected>\(\frac{1}{4}\)</option><option value="8">\(\frac{1}{8}\)</option></select>
+            </label>
+            <label class="slider-label" for="adjust"><span>尾部起点 \(N\)</span> <output id="current" for="adjust">\(3\)</output></label>
+            <input id="adjust" type="range" min="1" max="12" step="1" value="3">
+            <div class="range-ends" aria-hidden="true"><span>\(1\)</span><span>\(12\)</span></div>
+          </div>
+          <p class="lab-decision" id="feedback" role="status">改变误差或起点，检查整个尾部是否符合要求。</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="reading-layout">
+      <article class="lesson-article">
+        <section id="definition"><span class="step-label">第 3 步 · 正式定义</span><h2>谁先选，谁后选？</h2>
+          <p class="theorem">实数列 \((a_{n})\) 称为<strong>柯西列</strong>，如果对任意 \(\varepsilon &gt; 0\)，都存在正整数 \(N\)，使得对所有 \(m, n \geq N\)，都有 \(\lvert a_{m} - a_{n} \rvert &lt; \varepsilon\)。</p>
+          <ol class="logic-order">
+            <li><strong>先给误差 \(\varepsilon\)。</strong>检验的人可以指定任意正数，例如 \(0.01\)，也可以再小。</li>
+            <li><strong>你再报起点 \(N\)。</strong>你已经知道 \(\varepsilon\)，可以据此选择 \(N\)。误差变了，起点也可以变。</li>
+            <li><strong>最后任选 \(m\)、\(n\)。</strong>只要两项都在起点之后或正好在起点，你报的同一个 \(N\) 就要对这一整段尾部负责。</li>
+          </ol>
+          <p>所以在实验里，通过 \(\varepsilon = \frac{1}{4}\) 可以说明这个精度下的判断成立。要给整列数冠上“柯西列”的名字，还要能应对<strong>每一个正误差</strong>。</p>
+        </section>
+        <section id="reason"><span class="step-label">第 4 步 · 示范推理</span><h2>一列来回摆动的数，怎样证明？</h2>
+          <p>取 \(a_{n} = \frac{(-1)^{n}}{n}\)。它一项为负，下一项为正。给定误差后，我们要找一个起点，让分居两侧的两项也足够近。</p>
+          <ol class="logic-order">
+            <li><strong>先估计最不利的距离。</strong>若 \(m, n \geq N\)，三角不等式给出 <span class="proof-line">\(\lvert a_{m} - a_{n} \rvert \leq \frac{1}{m} + \frac{1}{n} \leq \frac{2}{N}\)。</span></li>
+            <li><strong>从目标倒推起点。</strong>要使右边小于 \(\varepsilon\)，只需 \(N &gt; \frac{2}{\varepsilon}\)。例如 \(\varepsilon = 0.1\) 时，\(N = 21\) 就够，因为 \(\frac{2}{21} &lt; 0.1\)。</li>
+            <li><strong>把一次选择推广到任意误差。</strong>任给 \(\varepsilon &gt; 0\)，取一个大于 \(\frac{2}{\varepsilon}\) 的整数 \(N\)。此后任意两个尾项都满足同一个估计，定义的要求全部成立。</li>
+          </ol>
+          <p>证明只需要一个够用的起点。若第 \(21\) 项开始已经合格，改从第 \(30\) 项开始也可以。</p>
+        </section>
+        <section id="boundary"><span class="step-label">第 5 步 · 反例辨析</span><h2>只拿掉分母 \(n\)，还能成立吗？</h2>
+          <p>把上例改成 \(b_{n} = (-1)^{n}\)。正负号照旧交替，摆动的幅度却一直是 \(1\)。试选一个固定的 \(\varepsilon\)，让对方无论把 \(N\) 设多大都无法通过。</p>
+          <details><summary>核对反例怎样击中定义</summary>
+            <p>固定 \(\varepsilon = 1\)。无论给出哪个 \(N\)，直接挑 \(m = N\)、\(n = N + 1\)。这两项一正一负，距离总是 \(2\)，违反“严格小于 \(1\)”。一个固定误差就能让<strong>所有起点</strong>失效，因此这列数不是柯西列。</p>
+          </details>
+        </section>
+        <section id="transfer"><span class="step-label">第 6 步 · 独立迁移</span><h2>你能自己给出起点，也指出漏洞吗？</h2>
+          <div class="practice-chooser" role="group" aria-label="选择练习题">
+            <button type="button" aria-controls="start-practice">题 1 · 给出起点</button>
+            <button type="button" aria-controls="argument-practice">题 2 · 检查论证</button>
+          </div>
+          <div class="practice-question" id="start-practice">
+          <form class="concept-check" id="construct-start" novalidate>
+            <fieldset><legend>① 对 \(b_{n} = 7 - \frac{2}{n}\)，误差取 \(0.1\)。请给出一个正整数 \(N\)，使任意两个尾项都相距小于 \(0.1\)。</legend>
+              <label class="number-answer" for="answer-n"><span>我的起点 \(N\)</span> <input type="text" id="answer-n" name="answer-n" inputmode="numeric" autocomplete="off" placeholder="输入正整数"></label>
+            </fieldset>
+            <button type="submit">检验这个起点</button><p class="check-result" role="status"></p>
+          </form>
+          <details><summary>核对自己的推理</summary><p>所有尾项都在 \([7 - \frac{2}{N}, 7)\) 里。任意两项之差的绝对值严格小于 \(\frac{2}{N}\)，因为右端点 \(7\) 永远取不到。所以 \(N = 20\) 已经够用，一切更大的整数也都成立。</p></details>
+          <button class="advance-exercise" type="button" aria-controls="argument-practice">下一题 · 检查论证</button>
+          </div>
+          <div class="practice-question" id="argument-practice">
+          <form class="concept-check">
+            <fieldset><legend>② 有人说“相邻两项越来越近，数列就是柯西列”。用 \(a_{n} = \sqrt{n}\) 检验这句话，哪一步能作出判断？</legend>
+              <label><input type="radio" name="transfer" data-feedback="这只能控制相邻的一对。定义允许把项号隔得很远，试试第 \(n\) 项和第 \(4n\) 项。"><span>算出相邻项的距离趋近 \(0\)，就可以断定它是柯西列。</span></label>
+              <label><input type="radio" name="transfer" data-correct data-feedback="正确。固定 \(\varepsilon = 1\)。对任何 \(N\)，选第 \(N\) 项和第 \(4N\) 项，距离为 \(\sqrt{N} \geq 1\)。这一对就在尾部，足以推翻候选起点。"><span>无论起点在哪里，都能选第 \(N\) 项和第 \(4N\) 项作反例。</span></label>
+              <label><input type="radio" name="transfer" data-feedback="有限段里看起来接近，无法保证从某个起点往后的所有项。请写出一个能针对任意 \(N\) 的选择。"><span>检查前一百项，后面相邻的几对靠得近就行。</span></label>
+            </fieldset>
+            <button type="submit">核对判断</button><p class="check-result" role="status"></p>
+          </form>
+          </div>
+        <nav class="definition-links" aria-label="相关学习页"><a href="cauchy.html">后续定理 · 柯西收敛准则</a></nav>
+        </section>
+
+        <a class="lesson-back" href="courses.html">返回本科课程目录</a>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="site-footer-bar">
+        <a class="site-footer-brand-inline" href="index.html">
+          <strong>数学图志</strong>
+          <span lang="en">Math Atlas</span>
+        </a>
+        <nav class="site-footer-links" aria-label="页脚导航">
+          <a href="courses.html">课程</a>
+          <a href="universe.html">数学星图</a>
+          <a href="labs.html">实验室</a>
+          <a href="explore.html">探索</a>
+        </nav>
+        <a class="site-footer-note" href="LICENSE.txt">仅限非商业使用 · 许可条款</a>
+      </div>
+    </div>
+  </footer>
+</body></html>

@@ -1,0 +1,63 @@
+.cv-figure {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0,1.2fr) minmax(0,.8fr);
+  align-items: center;
+  column-gap: clamp(14px, 3vw, 34px);
+  row-gap: 5px;
+  margin: 16px 0 20px;
+  padding: 15px clamp(12px, 2vw, 21px);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: var(--surface);
+  color: var(--ink);
+}
+.cv-figure .cv-title {
+  grid-column: 1/-1;
+  font-size: .92rem;
+  line-height: 1.55;
+  font-weight: 650;
+}
+.cv-figure .cv-drawing { min-width: 0; }
+.cv-figure .cv-drawing > svg { display: block; width: 100%; max-width: 530px; height: auto; overflow: visible; }
+.cv-drawing > svg > text { fill: var(--muted); font: 15px Georgia, "Cambria Math", "Microsoft YaHei", sans-serif; }
+.cv-figure figcaption { color: var(--muted); font-size: .86rem; line-height: 1.75; overflow-wrap: anywhere; }
+.cv-figure .cv-axis { stroke: var(--plot-axis); stroke-width: 1.3; }
+.cv-figure .cv-dot { fill: var(--ink); }
+.cv-figure .cv-muted-dot { fill: var(--plot-faded); }
+.cv-figure .cv-bad-dot { fill: var(--accent); stroke: var(--ink); stroke-width: 1.3; }
+.cv-figure .cv-open { stroke: var(--ink); stroke-width: 2; fill: var(--surface); }
+.cv-figure .cv-guide { stroke: var(--plot-axis); stroke-width: 1.3; stroke-dasharray: 3 3; }
+.cv-figure .cv-envelope-line { stroke: var(--plot-secondary); stroke-width: 1.5; stroke-dasharray: 3 3; fill: none; }
+.cv-figure .cv-stem { stroke: var(--plot-faded); stroke-width: 1.2; }
+.cv-figure .cv-band { fill: var(--pale); }
+.cv-figure .cv-threshold { stroke: var(--plot-axis); stroke-width: 2; }
+.cv-figure .cv-failure { stroke: var(--plot-amber); stroke-width: 4; }
+.cv-figure .cv-success { stroke: var(--plot-secondary); stroke-width: 4; }
+.cv-flow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+  padding: 11px 0;
+}
+.cv-flow > div { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 3px; }
+.cv-flow > div + div::before { content: "→"; position: absolute; left: -12px; top: .25em; color: var(--plot-axis); font-size: 14px; }
+.cv-flow strong { color: var(--ink); font: 600 clamp(.88rem, 2.2vw, 1.1rem)/1.5 Georgia, "Cambria Math", serif; }
+.cv-flow span { font-size: .8rem; line-height: 1.6; color: var(--muted); }
+[data-concept="cauchy-sequence"] .lesson-intro > .lesson-lead + p { max-width: 52em; margin: 8px 0 2px; color: var(--muted); }
+[data-concept="cauchy-sequence"] #cv-gathering { max-width: 860px; }
+[data-concept="cauchy-sequence"] #cv-comparison { grid-column: 1/-1; margin: 0; border-width: 1px 0 0; border-radius: 0; }
+@media (min-width: 880px) {
+  [data-concept="cauchy-sequence"] #experiment > .concept-check { grid-column: 1; grid-row: 2; }
+  [data-concept="cauchy-sequence"] #experiment > .lab-workspace { grid-column: 2; grid-row: 2 / 4; }
+  [data-concept="cauchy-sequence"] #cv-comparison { grid-column: 1; grid-row: 3; grid-template-columns: 1fr; align-content: start; padding: 12px clamp(16px,2vw,28px); }
+  #cv-comparison .cv-drawing > svg { max-width: 440px; }
+}
+@media (max-width: 600px) {
+  .cv-figure { padding: 12px; grid-template-columns: 1fr; }
+  .cv-figure .cv-drawing > svg { max-width: 460px; }
+  .cv-drawing > svg > text { font-size: 16px; }
+}
+@media (max-width: 380px) {
+  .cv-flow { grid-template-columns: 1fr .9fr 1.2fr; }
+}

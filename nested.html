@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F1F7F0">
+  <title>闭区间套定理 · 数学图志</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" href="assets/folio-seal.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="base.css?v=site-v3">
+  <link rel="stylesheet" href="site-shell.css?v=site-v3">
+  <link rel="stylesheet" href="lesson.css?v=cotton-gallery">
+  <link rel="stylesheet" href="course-menu.css?v=cotton-gallery">
+  <link rel="stylesheet" href="lesson-reader.css?v=cotton-gallery">
+  <script src="course-menu.js" defer></script>
+  <script src="lesson-reader.js" defer></script>
+  <script src="nested.js?v=cotton-gallery" defer></script>
+  <link rel="stylesheet" href="site-math.css">
+  <script src="site-math.js" defer></script>
+  <script src="vendor/mathjax/tex-svg.js" defer></script>
+  <link rel="stylesheet" href="print.css">
+  <script src="site-shell.js?v=site-v3" defer></script>
+</head>
+<body class="lesson-page">
+  <a class="lesson-skip" href="#main">跳到正文</a>
+  <header class="site-header" data-site-header>
+    <div class="site-header-inner">
+      <a class="site-brand" href="index.html">
+        <span class="site-brand-mark" aria-hidden="true">数</span>
+        <span class="site-brand-text"><strong>数学图志</strong><small>Math Atlas</small></span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="courses.html" aria-current="location">课程</a>
+        <a href="universe.html">数学星图</a>
+        <a href="labs.html">实验室</a>
+        <a href="explore.html">探索</a>
+      </nav>
+      <div class="site-header-tools"></div>
+      <button type="button" class="site-menu-toggle" aria-label="打开菜单" aria-expanded="false" data-site-menu-toggle>☰</button>
+    </div>
+  </header>
+  <main id="main" class="shell lesson-main">
+    <div class="lesson-intro">
+      <p class="lesson-crumb"><a href="index.html#levels">学段选择</a><span aria-hidden="true">/</span><a href="courses.html">本科课程</a><span aria-hidden="true">/</span>数学分析</p>
+      <h1>闭区间套定理</h1>
+      <p class="lesson-lead">一个区间不断缩短，最后一定能找到一个数吗？从 \(1\) 和 \(2\) 出发，每次只留下包含 <span class="math">\(\sqrt{2}\)</span> 的半段。</p>
+    </div>
+
+    <nav class="step-tabs" aria-label="本课学习顺序"><ol>
+      <li><a href="#experiment"><span aria-hidden="true">1</span>二分实验</a></li>
+      <li><a href="#principle"><span aria-hidden="true">2</span>定理与条件</a></li>
+      <li><a href="#domains"><span aria-hidden="true">3</span>有理数的缺口</a></li>
+      <li><a href="#check"><span aria-hidden="true">4</span>检查理解</a></li>
+    </ol></nav>
+    <section id="experiment" class="lesson-lab" aria-labelledby="lab-title">
+      <div class="lab-head"><h2 id="lab-title">用二分法夹住 <span class="math">\(\sqrt{2}\)</span></h2><span class="round-label">第 <b id="round-number">\(0\)</b> 轮</span></div>
+      <div class="lab-workspace">
+        <div class="lab-plot">
+          <div class="lab-plot-head"><span>区间数轴</span><div class="view-switch" role="group" aria-label="数轴显示范围"><button type="button" id="zoom-total" aria-pressed="true">全程</button><button type="button" id="zoom-current" aria-pressed="false">当前区间</button></div></div>
+          <svg id="axis" viewBox="0 0 600 162" role="img" aria-label="从 1 到 2 的数轴，中点是 1.5" preserveAspectRatio="xMidYMid meet">
+            <line x1="24" y1="94" x2="574" y2="94" stroke="var(--plot-axis)" stroke-width="1.5"/>
+            <path d="M574 94l-7 -4v8z" fill="var(--plot-axis)"/>
+            <g id="ticks" stroke="var(--plot-axis)"></g>
+            <g id="previous-intervals" fill="none" aria-hidden="true"></g>
+            <line id="active-line" x1="60" x2="540" y1="86" y2="86" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/>
+            <g id="left-pin"><circle cx="60" cy="86" r="6" fill="var(--ink)"/></g>
+            <g id="right-pin"><circle cx="540" cy="86" r="6" fill="var(--ink)"/></g>
+            <g id="middle-pin"><path d="M300 48v29" stroke="var(--ink)" stroke-width="1.3" stroke-dasharray="3 3"/><circle cx="300" cy="86" r="6" fill="var(--surface)" stroke="var(--ink)" stroke-width="2.5"/></g>
+            <text id="axis-middle" x="300" y="37" text-anchor="middle">\(m=1.5\)</text>
+            <text id="axis-left" x="60" y="126" text-anchor="start">\(1\)</text>
+            <text id="axis-right" x="540" y="126" text-anchor="end">\(2\)</text>
+          </svg>
+          <p class="plot-caption" id="plot-caption">数轴固定在 \([1,2]\)。蓝色线段是当前区间，空心点是中点。</p>
+        </div>
+        <div class="lab-readout">
+          <dl><div><dt>当前区间</dt><dd id="bounds">\([1,2]\)</dd></div><div><dt>区间长度</dt><dd id="interval-width">\(1\)</dd></div></dl>
+          <p class="lab-decision" id="decision" role="status">中点 \(\frac{3}{2}\) 的平方大于 \(2\)，下一轮保留左半段。</p>
+          <div class="lab-actions"><button type="button" id="next" class="lesson-primary">二分一次 <span aria-hidden="true">→</span></button><button type="button" id="undo" disabled>上一步</button><button type="button" id="reset" disabled>重置</button></div>
+        </div>
+      </div>
+      <noscript><p>启用 JavaScript 即可操作数轴。第一轮的中点为 \(\frac{3}{2}\)，它的平方是 \(\frac{9}{4}\)，因此保留区间 \(\left[1,\frac{3}{2}\right]\)。</p></noscript>
+    </section>
+
+    <div class="reading-layout">
+
+      <article class="lesson-article">
+        <section id="principle" aria-labelledby="principle-title">
+          <h2 id="principle-title">什么样的区间能夹住唯一一点？</h2>
+          <p class="theorem">设非空闭有界实区间 <span class="math">\(I_n=[a_n,b_n]\)</span> 满足 <span class="math">\(I_{n+1}\subseteq I_n\)</span>。如果 <span class="math">\(b_n-a_n\to 0\)</span>，就存在唯一的实数同时属于全部区间。</p>
+          <p>“嵌套”要求每一个新区间都完整地落在上一区间里。二分时，舍去一半后仍然保留目标点，长度每轮减半。</p>
+          <dl class="term-list"><div><dt>闭区间</dt><dd>要把端点算进去。例如开区间 <span class="math">\(\left(0,\frac{1}{n}\right)\)</span> 逐层嵌套且长度趋零，却没有公共点。</dd></div><div><dt>长度趋零</dt><dd>这保证了唯一性。如果每轮都取 <span class="math">\([0,1]\)</span>，区间仍然嵌套，但有无穷多个公共点。</dd></div></dl>
+        </section>
+        <section id="domains" aria-labelledby="domains-title">
+          <h2 id="domains-title">有理数的缺口</h2>
+          <p>二分实验的每个端点都是有理数。不断二分后，究竟有没有一个数同时落在所有闭区间里？试着改变允许选择的数。</p>
+          <fieldset class="domain-switch"><legend>在哪个数域内寻找公共点？</legend><label><input type="radio" name="domain" value="real" checked><span>实数 <span class="math">\(\mathbb{R}\)</span></span></label><label><input type="radio" name="domain" value="rational"><span>有理数 <span class="math">\(\mathbb{Q}\)</span></span></label></fieldset>
+          <div class="domain-result" role="status"><h3 id="domain-title">在实数中，恰有一个公共点。</h3><p id="domain-text">每个闭区间都包含 \(\sqrt{2}\)。第 \(n\) 轮区间的长度是 \(\frac{1}{2^{n}}\)，趋于零，因此两个不同的实数不可能同时留在全部区间内。</p></div>
+          <details><summary>怎样证明这些区间有且仅有一个公共点？</summary>
+            <p>记每个闭区间为 <span class="math">\([a_n,b_n]\)</span>。固定一个右端点 <span class="math">\(b_n\)</span>。在它之前的左端点都不超过 <span class="math">\(a_n\)</span>，之后的左端点都落在第 <span class="math">\(n\)</span> 个区间里。因此每个右端点都是全体左端点的上界。</p>
+            <p>由<a href="lesson.html">确界原理</a>，全体左端点有上确界 <span class="math">\(s\)</span>。对每个 <span class="math">\(n\)</span> 都有 <span class="math">\(a_n\le s\le b_n\)</span>，所以 <span class="math">\(s\)</span> 属于所有闭区间。如果还有另一个公共点 <span class="math">\(t\)</span>，两点的距离总满足 <span class="math">\(\lvert s-t\rvert\le b_n-a_n\)</span>。右边趋于零，只能有 <span class="math">\(s=t\)</span>。</p>
+          </details>
+        </section>
+        <section id="check" aria-labelledby="check-title">
+          <h2 id="check-title">检查理解</h2>
+          <p>对于嵌套闭区间 <span class="math">\(\left[0,1+\frac{1}{n}\right]\)</span>（<span class="math">\(n\ge 1\)</span>），所有区间的交集是什么？</p>
+          <fieldset class="quiz-options"><legend class="lesson-sr-only">选择一个答案，即可查看解释</legend>
+            <label><input type="radio" name="quiz" value="both"><span>只有点 \(0\)。</span></label>
+            <label><input type="radio" name="quiz" value="correct"><span>整个闭区间 \([0,1]\)。</span></label>
+            <label><input type="radio" name="quiz" value="unchanged"><span>开区间 \((0,1)\)。</span></label>
+          </fieldset>
+          <p id="quiz-feedback" class="quiz-feedback" role="status"></p>
+        </section>
+        <a class="lesson-back" href="courses.html">← 返回本科课程目录</a>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="site-footer-bar">
+        <a class="site-footer-brand-inline" href="index.html">
+          <strong>数学图志</strong>
+          <span lang="en">Math Atlas</span>
+        </a>
+        <nav class="site-footer-links" aria-label="页脚导航">
+          <a href="courses.html">课程</a>
+          <a href="universe.html">数学星图</a>
+          <a href="labs.html">实验室</a>
+          <a href="explore.html">探索</a>
+        </nav>
+        <a class="site-footer-note" href="LICENSE.txt">仅限非商业使用 · 许可条款</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

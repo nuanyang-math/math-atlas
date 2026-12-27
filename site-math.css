@@ -1,0 +1,71 @@
+mjx-container[jax="SVG"] {
+  display: inline-block;
+  max-width: 100%;
+}
+mjx-container[jax="SVG"] > svg {
+  max-width: 100%;
+  overflow: visible;
+}
+/* Keep the accessible MathML in the reading order without reserving the
+   natural width of long equations in a narrow viewport. */
+:root mjx-assistive-mml[display] {
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  clip-path: inset(50%);
+}
+mjx-container.tex-scroll[jax="SVG"] {
+  overflow-x: auto;
+  overflow-y: hidden;
+  vertical-align: middle;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule-strong) var(--surface);
+}
+mjx-container.tex-scroll[jax="SVG"] > svg {
+  display: block;
+  max-width: none;
+  margin-block: 3px;
+}
+svg text[data-tex-anchor] { display: none; }
+.tex-option-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-bottom: 8px;
+}
+.tex-option-row .tolerance-label { display: block; margin: 0; }
+.tex-options {
+  display: inline-flex;
+  width: fit-content;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 6px;
+  background: var(--surface);
+}
+.tex-options label { position: relative; cursor: pointer; }
+.tex-options input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.tex-options label > span {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  min-height: 36px;
+  padding: 3px 7px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: var(--muted);
+}
+.tex-options input:checked + span {
+  border-color: var(--action);
+  color: var(--ink);
+  background: var(--pale);
+}
+.tex-options input:focus-visible + span { outline: 2px solid var(--action); outline-offset: 1px; }

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#F1F7F0">
+  <title>上确界 · 数学图志</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" href="assets/folio-seal.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="base.css?v=site-v3">
+  <link rel="stylesheet" href="site-shell.css?v=site-v3">
+  <link rel="stylesheet" href="lesson.css?v=cotton-gallery">
+  <link rel="stylesheet" href="definitions.css?v=cotton-gallery">
+  <link rel="stylesheet" href="course-menu.css?v=cotton-gallery">
+  <link rel="stylesheet" href="lesson-reader.css?v=cotton-gallery">
+  <link rel="stylesheet" href="set-visuals.css?v=cotton-gallery">
+  <script src="course-menu.js" defer></script>
+  <script src="lesson-reader.js" defer></script>
+  <script src="library/palette.js?v=cotton-gallery" defer></script>
+  <script src="definitions.js?v=cotton-gallery" defer></script>
+  <script src="set-visuals.js" defer></script>
+  <link rel="stylesheet" href="site-math.css">
+  <script src="site-math.js" defer></script>
+  <script src="vendor/mathjax/tex-svg.js" defer></script>
+  <link rel="stylesheet" href="print.css">
+  <script src="site-shell.js?v=site-v3" defer></script>
+</head>
+<body class="lesson-page" data-concept="supremum">
+  <a class="lesson-skip" href="#main">跳到正文</a>
+  <header class="site-header" data-site-header>
+    <div class="site-header-inner">
+      <a class="site-brand" href="index.html">
+        <span class="site-brand-mark" aria-hidden="true">数</span>
+        <span class="site-brand-text"><strong>数学图志</strong><small>Math Atlas</small></span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="courses.html" aria-current="location">课程</a>
+        <a href="universe.html">数学星图</a>
+        <a href="labs.html">实验室</a>
+        <a href="explore.html">探索</a>
+      </nav>
+      <div class="site-header-tools"></div>
+      <button type="button" class="site-menu-toggle" aria-label="打开菜单" aria-expanded="false" data-site-menu-toggle>☰</button>
+    </div>
+  </header>
+  <main class="shell lesson-main" id="main">
+    <header class="reader-heading">
+      <p class="lesson-crumb"><a href="courses.html">本科课程</a><span aria-hidden="true">/</span>数学分析<span aria-hidden="true">/</span>概念定义</p>
+      <h1>上确界</h1>
+    </header>
+    <nav class="step-tabs" aria-label="本课学习顺序"><ol>
+      <li><a href="#question"><span aria-hidden="true">1</span>问题引入</a></li>
+      <li><a href="#experiment"><span aria-hidden="true">2</span>猜想与实验</a></li>
+      <li><a href="#definition"><span aria-hidden="true">3</span>正式定义</a></li>
+      <li><a href="#reason"><span aria-hidden="true">4</span>示范推理</a></li>
+      <li><a href="#boundary"><span aria-hidden="true">5</span>反例辨析</a></li>
+      <li><a href="#transfer"><span aria-hidden="true">6</span>独立迁移</a></li>
+    </ol></nav>
+    <section class="reader-question" id="question">
+      <span class="step-label">第 1 步 · 问题引入</span>
+      <h2>竖线最靠左能放在哪里？</h2>
+      <p class="lesson-lead">把一把尺子竖在数轴上，要求集合 <span class="math">\(A = [0, 2)\)</span> 的每个点都在尺子上或它的左侧。尺子立在 \(3\) 可以，立在 \(1\) 不行。它最靠左能立在哪里？</p>
+      <p>集合包含 \(1.9\)、\(1.99\)、\(1.999\)，却不包含 \(2\)。这些点自身没有最右的一个。我们要找的是满足要求的尺子位置中最小的一个。</p>
+    </section>
+    <section class="lesson-lab" id="experiment" aria-labelledby="lab-title">
+      <div class="lab-head"><div><span class="step-label">第 2 步 · 猜想与实验</span><h2 id="lab-title">先猜竖线应停在哪里</h2></div></div>
+      <form class="concept-check">
+        <fieldset><legend>移动竖线前，先为 <span class="math">\([0, 2)\)</span> 选一个位置。哪个判断能同时解释“挡住”和“最靠左”？</legend>
+          <label><input type="radio" name="sup-predict" data-feedback="\(1.99\) 的右侧还有集合里的点，例如 \(1.995\)。把候选值移到 \(2\) 左侧试试看。"><span>可以停在一个足够接近 \(2\) 的数，例如 \(1.99\)。</span></label>
+          <label><input type="radio" name="sup-predict" data-correct data-feedback="\(2\) 能挡住全部元素。移到 \(2\) 左侧会漏掉点，移到 \(2\) 右侧又能继续向左移动。"><span>恰好停在 \(2\)，即使 \(2\) 自己不属于集合。</span></label>
+          <label><input type="radio" name="sup-predict" data-feedback="上界是与集合元素作比较的位置。试着把竖线放在空心端点 \(2\)，检查它右侧是否还有集合元素。"><span>集合不包含 \(2\)，所以所有可行的位置都必须严格大于 \(2\)。</span></label>
+        </fieldset>
+        <button type="submit">核对判断</button><p class="check-result" role="status"></p>
+      </form>
+      <div class="lab-workspace">
+        <div class="lab-plot">
+          <div class="lab-plot-head"><span class="set-formula" id="set-formula">\(A = [0, 2)\)</span></div>
+          <canvas class="definition-figure" role="img" aria-label="蓝色线段是集合 A，空心端点表示 2 不属于 A。竖线标出候选值 s。"></canvas>
+          <p class="plot-caption">空心端点表示 \(2\) 不属于集合。依次试试 \(1.75\)、\(2\)、\(2.25\)，比较竖线右侧有没有漏掉的点，以及竖线还能不能向左移。</p>
+        </div>
+        <div class="lab-readout">
+          <div class="adjust-box"><label class="slider-label" for="adjust"><span>候选值 \(s\)</span> <output id="current" for="adjust">\(2.5\)</output></label>
+            <input id="adjust" type="range" min="1" max="3" step="0.25" value="2.5">
+            <div class="range-ends" aria-hidden="true"><span>\(1\)</span><span>\(3\)</span></div></div>
+          <p class="lab-decision" id="feedback" role="status" aria-live="polite">\(2.5\) 是上界，\(2.25\) 也是上界，并且比 \(2.5\) 更小。</p>
+        </div>
+      </div>
+    </section>
+    <div class="reading-layout">
+      <article class="lesson-article">
+        <section id="definition">
+          <span class="step-label">第 3 步 · 正式定义</span><h2>从“最小的上界”读出两个条件</h2>
+          <p class="theorem">设 <span class="math">\(A \subseteq \mathbb{R}\)</span> 非空。若实数 <span class="math">\(s\)</span> 是 <span class="math">\(A\)</span> 的一个上界，并且对 <span class="math">\(A\)</span> 的每个上界 <span class="math">\(M\)</span> 都有 <span class="math">\(s \leq M\)</span>，就称 <span class="math">\(s\)</span> 为 <span class="math">\(A\)</span> 的上确界，记作 <span class="math">\(s = \sup A\)</span>。</p>
+          <p><strong>第一条比较元素与候选值。</strong> 对每个 <span class="math">\(x \in A\)</span>，都要有 <span class="math">\(x \leq s\)</span>。一个超过 <span class="math">\(s\)</span> 的元素，就足以否决这个候选值。</p>
+          <p><strong>第二条比较候选值与其他上界。</strong> 每个 <span class="math">\(t &lt; s\)</span> 都得失去上界资格。因此对每个这样的 <span class="math">\(t\)</span>，都要找到一个 <span class="math">\(x \in A\)</span> 满足 <span class="math">\(t &lt; x\)</span>。</p>
+          <p>把 <span class="math">\(t\)</span> 写成 <span class="math">\(s - \varepsilon\)</span>。当 <span class="math">\(\varepsilon\)</span> 取遍正数时，<span class="math">\(s - \varepsilon\)</span> 恰好取遍所有小于 <span class="math">\(s\)</span> 的实数。由此得到常用的精度刻画。</p>
+          <p class="theorem">在 <span class="math">\(s\)</span> 已是上界的前提下，<span class="math">\(s = \sup A\)</span> 当且仅当对任意 <span class="math">\(\varepsilon &gt; 0\)</span>，存在 <span class="math">\(x \in A\)</span> 使 <span class="math">\(s - \varepsilon &lt; x \leq s\)</span>。</p>
+          <p>先给精度 <span class="math">\(\varepsilon\)</span>，再选元素 <span class="math">\(x\)</span>。不同精度可以用不同的元素来作证。右端允许等号，因此集合也可以包含自己的上确界。</p>
+        </section>
+        <section id="reason">
+          <span class="step-label">第 4 步 · 示范推理</span><h2>证明 <span class="math">\(\sup [0, 2) = 2\)</span></h2>
+          <p><strong>先验上界。</strong> 任取 <span class="math">\(x \in [0, 2)\)</span>，按区间的定义，<span class="math">\(0 \leq x &lt; 2\)</span>。因此 \(2\) 是上界。</p>
+          <p><strong>再造出一个足够靠右的点。</strong> 例如给定 <span class="math">\(\varepsilon = 0.02\)</span>，可以选 \(1.99\)，它落在 \(1.98\) 与 \(2\) 之间。若一律使用 <span class="math">\(2 - \frac{\varepsilon}{2}\)</span>，很大的 <span class="math">\(\varepsilon\)</span> 会把点推到 \(0\) 左侧。我们可以让向左走的距离最多为 \(1\)。</p>
+          <p>现在任给 <span class="math">\(\varepsilon &gt; 0\)</span>，令 <span class="math">\(d = \min\{\frac{\varepsilon}{2}, 1\}\)</span> 并取 <span class="math">\(x = 2 - d\)</span>。因为 <span class="math">\(0 &lt; d \leq 1\)</span>，所以 <span class="math">\(1 \leq x &lt; 2\)</span>，确有 <span class="math">\(x \in A\)</span>。又因 <span class="math">\(d \leq \frac{\varepsilon}{2} &lt; \varepsilon\)</span>，得到 <span class="math">\(x &gt; 2 - \varepsilon\)</span>。</p>
+          <p>这同一个选取规则应付了每个正的 <span class="math">\(\varepsilon\)</span>。具体说，若有人提出更小的上界 <span class="math">\(M &lt; 2\)</span>，就令 <span class="math">\(\varepsilon = 2 - M\)</span>。刚构造的 <span class="math">\(x\)</span> 属于集合且超过 <span class="math">\(M\)</span>，这个候选上界便被排除。</p>
+        </section>
+        <section id="boundary">
+          <span class="step-label">第 5 步 · 反例辨析</span><h2>各少查一条，会误判谁？</h2>
+          <p>固定同一个集合 <span class="math">\(A = [0, 2)\)</span>。有人提议 \(2.5\)，有人提议 \(1.5\)。请分别说明两人各验证了哪一条、漏掉了哪一条。</p>
+          <details><summary>核对两个候选值</summary>
+          <dl class="term-list"><div><dt class="math">\(s = 2.5\)</dt><dd>它挡住了所有元素，但取 <span class="math">\(\varepsilon = 0.25\)</span> 时，需要一个大于 \(2.25\) 的集合元素，根本找不到。这说明只验证“是上界”还不够。</dd></div>
+            <div><dt class="math">\(s = 1.5\)</dt><dd>任给 <span class="math">\(\varepsilon &gt; 0\)</span>，取 <span class="math">\(x = 1.5\)</span>，总有 <span class="math">\(s - \varepsilon &lt; x \leq s\)</span>。它通过了靠近程度的检查，但集合中还有 \(1.75\)，超过了它。这说明精度刻画必须搭配上界条件。</dd></div>
+          </dl></details>
+        </section>
+        <section id="transfer">
+          <span class="step-label">第 6 步 · 独立迁移</span><h2>当集合只保留离散的点</h2>
+          <p>令 <span class="math">\(B = \{\frac{3n}{n+1} \mid n = 1, 2, 3, \ldots \}\)</span>。先算出前三个元素，再试着证明 <span class="math">\(\sup B = 3\)</span>。这次选出的见证必须能写成集合给出的分式。</p>
+          <form class="concept-check">
+            <fieldset><legend>已由 <span class="math">\(\frac{3n}{n+1} = 3 - \frac{3}{n+1} &lt; 3\)</span> 验证了上界。哪一步足以验证它最小？</legend>
+              <label><input type="radio" name="sup-transfer" data-feedback="要先验证这个数属于 \(B\)。例如 \(\varepsilon = 4\) 时会选出 \(1\)，而 \(B\) 的最小元素是 \(\frac{3}{2}\)。"><span>任给 \(\varepsilon &gt; 0\)，直接用实数 \(3 - \frac{\varepsilon}{2}\) 作为集合元素。</span></label>
+              <label><input type="radio" name="sup-transfer" data-correct data-feedback="给定 \(\varepsilon\) 后，取整数 \(n &gt; \frac{3}{\varepsilon}\)，便有 \(\frac{3}{n+1} &lt; \varepsilon\)。按通项取出的数属于 \(B\)，又严格大于 \(3 - \varepsilon\)。"><span>任给 \(\varepsilon &gt; 0\)，取正整数 \(n &gt; \frac{3}{\varepsilon}\)，用第 \(n\) 个分式作证。</span></label>
+              <label><input type="radio" name="sup-transfer" data-feedback="任意固定项到 \(3\) 都有正距离。若把 \(\varepsilon\) 取成该距离的一半，它就达不到所需精度。"><span>固定一个很大的 \(n\)，同一个分式就能满足每一种正精度。</span></label>
+            </fieldset>
+            <button type="submit">核对判断</button><p class="check-result" role="status"></p>
+          </form>
+          <details><summary>写完后对照完整证明</summary><p>前三项为 <span class="math">\(\frac{3}{2}, 2, \frac{9}{4}\)</span>。对每个正整数 <span class="math">\(n\)</span>，都有 <span class="math">\(\frac{3n}{n+1} &lt; 3\)</span>，故 \(3\) 是上界。给定任意 <span class="math">\(\varepsilon &gt; 0\)</span>，选正整数 <span class="math">\(n &gt; \frac{3}{\varepsilon}\)</span>，则 <span class="math">\(0 &lt; \frac{3}{n+1} &lt; \varepsilon\)</span>。因此 <span class="math">\(3 - \varepsilon &lt; \frac{3n}{n+1} &lt; 3\)</span>。由定义得 <span class="math">\(\sup B = 3\)</span>。所有项又都严格小于 \(3\)，所以这个集合没有最大元。</p></details>
+        <nav class="definition-links" aria-label="相关学习页"><a href="upper-bound.html">先修定义 · 上界</a><a href="lesson.html">后续定理 · 确界原理</a></nav>
+        </section>
+
+        <a class="lesson-back" href="courses.html">← 返回本科课程</a>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="site-footer-bar">
+        <a class="site-footer-brand-inline" href="index.html">
+          <strong>数学图志</strong>
+          <span lang="en">Math Atlas</span>
+        </a>
+        <nav class="site-footer-links" aria-label="页脚导航">
+          <a href="courses.html">课程</a>
+          <a href="universe.html">数学星图</a>
+          <a href="labs.html">实验室</a>
+          <a href="explore.html">探索</a>
+        </nav>
+        <a class="site-footer-note" href="LICENSE.txt">仅限非商业使用 · 许可条款</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

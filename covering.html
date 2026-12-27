@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F1F7F0">
+  <title>有限覆盖定理 · 数学图志</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" href="assets/folio-seal.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="base.css?v=site-v3">
+  <link rel="stylesheet" href="site-shell.css?v=site-v3">
+  <link rel="stylesheet" href="lesson.css?v=cotton-gallery">
+  <link rel="stylesheet" href="theorems.css?v=cotton-gallery">
+  <link rel="stylesheet" href="course-menu.css?v=cotton-gallery">
+  <link rel="stylesheet" href="lesson-reader.css?v=cotton-gallery">
+  <script src="course-menu.js" defer></script>
+  <script src="lesson-reader.js" defer></script>
+  <script src="theorems.js?v=cotton-gallery" defer></script>
+  <link rel="stylesheet" href="site-math.css">
+  <script src="site-math.js" defer></script>
+  <script src="vendor/mathjax/tex-svg.js" defer></script>
+  <link rel="stylesheet" href="print.css">
+  <script src="site-shell.js?v=site-v3" defer></script>
+</head>
+<body class="lesson-page">
+  <a class="lesson-skip" href="#main">跳到正文</a>
+  <header class="site-header" data-site-header>
+    <div class="site-header-inner">
+      <a class="site-brand" href="index.html">
+        <span class="site-brand-mark" aria-hidden="true">数</span>
+        <span class="site-brand-text"><strong>数学图志</strong><small>Math Atlas</small></span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="courses.html" aria-current="location">课程</a>
+        <a href="universe.html">数学星图</a>
+        <a href="labs.html">实验室</a>
+        <a href="explore.html">探索</a>
+      </nav>
+      <div class="site-header-tools"></div>
+      <button type="button" class="site-menu-toggle" aria-label="打开菜单" aria-expanded="false" data-site-menu-toggle>☰</button>
+    </div>
+  </header>
+  <main id="main" class="shell lesson-main">
+    <div class="lesson-intro"><p class="lesson-crumb"><a href="index.html#levels">学段选择</a><span aria-hidden="true">/</span><a href="courses.html">本科课程</a><span aria-hidden="true">/</span>数学分析</p>
+      <h1>有限覆盖定理</h1><p class="lesson-lead">即使给出了无穷多个开区间，只要它们合起来覆盖一个闭有界区间，总能从中留下有限个，把整个区间盖住。</p>
+    </div>
+    <nav class="step-tabs" aria-label="本课学习顺序"><ol>
+      <li><a href="#experiment"><span aria-hidden="true">1</span>交互实验</a></li>
+      <li><a href="#principle"><span aria-hidden="true">2</span>定理与解释</a></li>
+      <li><a href="#check"><span aria-hidden="true">3</span>检查理解</a></li>
+    </ol></nav>
+    <section id="experiment" class="lesson-lab" aria-labelledby="lab-title">
+      <div class="lab-head"><h2 id="lab-title">两个开区间能否盖住 \([0,1]\)？</h2></div>
+      <div class="lab-workspace theorem-workspace">
+        <div class="lab-plot"><svg id="figure" data-figure="covering" viewBox="0 0 560 190" role="img" aria-label="两个开区间能否盖住 [0, 1]？"></svg><p class="plot-caption">两条上方线段表示开区间，空心端点不属于开区间。底部实线是需要覆盖的 \([0,1]\)。</p></div>
+        <div class="lab-readout"><p>固定 \(A=\left(-\frac{1}{4},\frac{1}{2}\right)\)，再从 \(B_n=\left(\frac{1}{n},\frac{5}{4}\right)\) 中选一个。试着移动 \(B_n\) 的左端点，把所有缝隙盖住。</p><div class="theorem-controls"><label for="cover-index">选择 \(B_n\) 的项号 <output id="cover-value" for="cover-index">\(2\)</output></label><input id="cover-index" type="range" min="1" max="8" value="2" step="1"></div><p class="theorem-result" id="result" role="status">选 \(B_2\) 时，在 \(\frac{1}{2}\) 处留下一个点。改选 \(B_3\) 就能盖住整个区间。</p></div>
+      </div>
+      <noscript><p>启用 JavaScript 即可操作图形。</p></noscript>
+    </section>
+    <div class="reading-layout">
+      <article class="lesson-article">
+        <section id="principle"><h2>什么时候可以只留下有限个开集？</h2><p class="theorem">设 \([a,b]\) 是实数轴上的闭有界区间。若一族开集的并集包含 \([a,b]\)，则其中存在有限个开集，它们的并集仍包含 \([a,b]\)。</p><p>“覆盖”要求区间里的每一点都属于至少一个选定的开集。实验给出 <span class="math">\(A\)</span> 与所有 <span class="math">\(B_n\)</span> 组成的无穷开覆盖。保留 <span class="math">\(A\)</span> 和 <span class="math">\(B_3\)</span>，就得到一个只有两个成员的子覆盖。</p><p>当两个开区间只在图上碰到端点时，这个点可能恰好被两者排除。判断覆盖时，一个点的空隙也不能忽略。</p><details><summary>反过来假设无法有限覆盖会发生什么？</summary><p>将闭区间等分成两半。若左右两半各自都能用有限个开集盖住，合起来就能覆盖原区间。因此至少有一半仍无法有限覆盖。不断选择这样的半段，可得到一列长度趋零的嵌套闭区间。</p><p>它们的公共点属于原覆盖中的某个开集。这个开集在公共点两侧留有余量，因此足够短的一整段都会落在这一个开集里。这与那一段无法有限覆盖矛盾。</p></details></section>
+        <section id="check"><h2>检查理解</h2><p>把被覆盖的区间换成 \((0,1)\)，结论还总成立吗？</p><details><summary>查看解释</summary><p>不总成立。开区间 \(\left(\frac{1}{n},1\right)\)（\(n\ge 2\)）合起来覆盖了 \((0,1)\)。从中选有限个，最靠左的端点仍是某个正数，\(0\) 附近总会露出一段。</p></details></section>
+        <a class="lesson-back" href="courses.html">← 返回本科课程目录</a>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="site-footer-bar">
+        <a class="site-footer-brand-inline" href="index.html">
+          <strong>数学图志</strong>
+          <span lang="en">Math Atlas</span>
+        </a>
+        <nav class="site-footer-links" aria-label="页脚导航">
+          <a href="courses.html">课程</a>
+          <a href="universe.html">数学星图</a>
+          <a href="labs.html">实验室</a>
+          <a href="explore.html">探索</a>
+        </nav>
+        <a class="site-footer-note" href="LICENSE.txt">仅限非商业使用 · 许可条款</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

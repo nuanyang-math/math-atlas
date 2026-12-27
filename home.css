@@ -1,0 +1,535 @@
+/* ==========================================================================
+   Math Atlas · Minimalist Homepage (Linear / Apple / Swiss Editorial)
+   4 Clean Sections · Hairline Borders · Generous Whitespace · Zero Clutter
+   ========================================================================== */
+
+.atlas-home main {
+  overflow-x: clip;
+}
+
+.home-section {
+  padding-block: clamp(36px, 4.8vw, 60px);
+}
+
+.section-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px 20px;
+  margin-bottom: 22px;
+}
+
+.section-bar h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(22px, 2.3vw, 28px);
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  color: var(--ink-deep);
+}
+
+.section-bar a {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--brand-blue);
+  text-decoration: none;
+}
+.section-bar a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ---------- 1. Minimalist Double-Column Hero ---------- */
+.hero-section {
+  padding-block: clamp(32px, 4.5vw, 56px) clamp(24px, 3vw, 38px);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+  align-items: center;
+  gap: clamp(28px, 4.5vw, 64px);
+}
+
+.hero-copy h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(34px, 3.8vw, 50px);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+  color: var(--ink-deep);
+}
+
+.hero-lead {
+  margin: 16px 0 24px;
+  font-size: 15.5px;
+  line-height: 1.75;
+  color: var(--ink-muted);
+  max-width: 44ch;
+}
+
+.home-search {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  max-width: 440px;
+  margin-bottom: 18px;
+}
+
+.home-search input {
+  min-width: 0;
+  min-height: 42px;
+  padding: 8px 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(26, 66, 154, 0.18);
+  background: var(--surface-card);
+  color: var(--ink-deep);
+  font-size: 14px;
+}
+.home-search input:focus {
+  outline: none;
+  border-color: var(--brand-blue);
+  background: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(26, 66, 154, 0.08);
+}
+
+.home-search button {
+  min-height: 42px;
+  padding-inline: 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(26, 66, 154, 0.18);
+  background: var(--surface-card);
+  color: var(--ink-deep);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+}
+.home-search button:hover {
+  border-color: var(--brand-blue);
+  color: var(--brand-blue);
+  background: #FFFFFF;
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.hero-meta-line {
+  margin: 0;
+  padding-top: 16px;
+  border-top: 1px solid rgba(26, 66, 154, 0.10);
+  font-size: 13px;
+  color: var(--ink-soft);
+  letter-spacing: 0.01em;
+}
+
+/* ---------- De-shelled Minimalist Workbench Card ---------- */
+.hero-workbench {
+  border-radius: var(--radius-md);
+  background: var(--surface-card);
+  border: 1px solid rgba(26, 66, 154, 0.12);
+  overflow: hidden;
+}
+
+.wb-tabs-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 18px;
+  border-bottom: 1px solid rgba(26, 66, 154, 0.09);
+}
+
+.wb-tabs {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.wb-tab {
+  position: relative;
+  border: 0;
+  background: transparent;
+  padding: 13px 2px;
+  font-size: 13.5px;
+  font-weight: 550;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: color 140ms ease;
+}
+.wb-tab:hover {
+  color: var(--ink-deep);
+}
+.wb-tab[aria-selected="true"] {
+  color: var(--brand-blue);
+  font-weight: 700;
+}
+.wb-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--brand-blue);
+}
+
+.wb-link {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.wb-link:hover {
+  color: var(--brand-blue);
+}
+
+.wb-title-row {
+  display: grid;
+  gap: 3px;
+  align-content: center;
+  min-height: 64px;
+  padding: 10px 18px;
+}
+
+.wb-title-row h2 {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.35;
+  font-weight: 650;
+  color: var(--ink-deep);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wb-eq {
+  font-family: var(--math);
+  font-size: 13px;
+  line-height: 1.35;
+  font-weight: 600;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wb-eq[data-state="ok"] {
+  color: var(--semantic-ok);
+}
+.wb-eq[data-state="warn"] {
+  color: var(--semantic-warn);
+}
+
+.wb-canvas-wrap {
+  height: 248px;
+  border-block: 1px solid rgba(26, 66, 154, 0.08);
+  background: var(--surface-card);
+}
+
+#sandbox-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+#sandbox-canvas:active {
+  cursor: grabbing;
+}
+
+.wb-footer {
+  padding: 12px 18px 14px;
+  display: grid;
+  gap: 8px;
+}
+
+.wb-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 14px;
+  height: 46px;
+}
+
+.wb-controls[data-layout="triple"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.sb-control {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  font-size: 12.5px;
+  line-height: 1.25;
+  color: var(--ink-muted);
+}
+.sb-control span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sb-control b {
+  color: var(--ink-deep);
+  font-variant-numeric: tabular-nums;
+}
+.sb-control input[type="range"] {
+  width: 100%;
+  height: 18px;
+  margin: 0;
+  cursor: pointer;
+}
+
+.sb-quick {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+  gap: 5px;
+}
+.sb-quick button {
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(26, 66, 154, 0.14);
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 12px;
+  line-height: 1.3;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.sb-quick button:hover {
+  border-color: var(--brand-blue);
+  color: var(--brand-blue);
+}
+
+.wb-note {
+  margin: 0;
+  min-height: 20px;
+  line-height: 20px;
+  font-size: 12px;
+  color: var(--ink-soft);
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+/* ---------- 2. Minimalist 4-Stage Cards (#levels) ---------- */
+.stage-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.stage-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-md);
+  background: var(--surface-card);
+  border: 1px solid rgba(26, 66, 154, 0.10);
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--ink-deep);
+  transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.stage-card:hover {
+  border-color: rgba(26, 66, 154, 0.36);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(16, 30, 58, 0.05);
+}
+
+.stage-art {
+  padding: 18px 16px;
+  background: var(--brand-blue-deep);
+  display: grid;
+  place-items: center;
+}
+
+.stage-art canvas {
+  display: block;
+  width: min(150px, 100%);
+  height: auto;
+  aspect-ratio: 12 / 7;
+}
+
+.stage-copy {
+  padding: 16px 18px 18px;
+}
+
+.stage-copy h3 {
+  margin: 0 0 4px;
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 750;
+  color: var(--ink-deep);
+}
+
+.stage-copy p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+/* ---------- 3. Pure Deep-Space 3D Star-Map Showcase (#0E2356) ---------- */
+.starmap-banner {
+  border-radius: var(--radius-lg);
+  background: var(--brand-blue-deep);
+  color: #FAFDF9;
+  overflow: hidden;
+}
+
+.starmap-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  align-items: stretch;
+  gap: clamp(20px, 3vw, 40px);
+  padding: clamp(24px, 3.6vw, 42px);
+}
+
+.starmap-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.starmap-copy h2 {
+  margin: 0 0 8px;
+  font-family: var(--serif);
+  font-size: clamp(24px, 2.6vw, 32px);
+  font-weight: 750;
+  line-height: 1.24;
+  color: #FFFFFF;
+}
+
+.starmap-lead {
+  margin: 0 0 20px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: rgba(241, 247, 240, 0.76);
+}
+
+.starmap-chains {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 16px;
+}
+
+.chain-link {
+  position: relative;
+  border: 0;
+  border-left: 2px solid rgba(241, 247, 240, 0.16);
+  background: transparent;
+  padding: 8px 12px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 550;
+  color: rgba(241, 247, 240, 0.72);
+  cursor: pointer;
+  transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
+}
+
+.chain-link:hover {
+  color: #FFFFFF;
+  border-left-color: rgba(241, 247, 240, 0.5);
+}
+
+.chain-link[aria-pressed="true"] {
+  color: #FFFFFF;
+  font-weight: 650;
+  border-left-color: var(--accent-yellow);
+  background: rgba(241, 247, 240, 0.06);
+}
+
+.starmap-summary {
+  margin: 0 0 22px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: rgba(241, 247, 240, 0.72);
+  min-height: 3.3em;
+}
+
+.starmap-viewport {
+  position: relative;
+  min-height: 340px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid rgba(241, 247, 240, 0.12);
+  background: #0B1B44;
+}
+
+#home-starmap-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+#home-starmap-canvas:active {
+  cursor: grabbing;
+}
+
+/* ---------- 4. Minimalist Closing Strip ---------- */
+
+
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1020px) {
+  .hero-grid,
+  .starmap-grid {
+    grid-template-columns: 1fr;
+  }
+  .stage-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .stage-grid {
+    grid-template-columns: 1fr;
+  }
+  .wb-tabs-bar {
+    padding-inline: 14px;
+  }
+  .wb-tabs {
+    gap: 12px;
+  }
+  .wb-title-row {
+    padding-inline: 14px;
+  }
+  .wb-footer {
+    padding: 10px 14px 12px;
+  }
+  .wb-controls {
+    grid-template-columns: 1fr;
+    align-content: center;
+    height: 78px;
+    gap: 8px;
+  }
+  .wb-controls[data-layout="triple"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-content: center;
+    height: 78px;
+    gap: 8px;
+  }
+  .sb-quick {
+    justify-content: flex-start;
+  }
+  .wb-canvas-wrap {
+    height: 224px;
+  }
+  .starmap-viewport {
+    min-height: 280px;
+  }
+}

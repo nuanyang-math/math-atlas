@@ -1,0 +1,123 @@
+/* ==========================================================================
+   Math Atlas · Single Source of Truth Design Tokens
+   Brand triad: Cotton #F1F7F0 · Ultramarine #1A429A · Pinpoint Gold #F6C324
+   WCAG 2.1 AA verified across all text/surface pairs.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Core brand triad (6-digit hex preserved for library/palette.js) */
+  --folio-paper: #F1F7F0;
+  --folio-blue: #1A429A;
+  --folio-yellow: #F6C324;
+  --folio-ok: #15805B;
+  --folio-warn: #C83E37;
+
+  /* Surface & Canvas */
+  --bg-cotton: #F1F7F0;
+  --surface-card: #FAFDF9;
+  --surface-subtle: #E8F0E7;
+
+  /* Ink & Brand (AA / AAA verified) */
+  --ink-deep: #101E3A;       /* 15.2:1 on cotton, 16.1:1 on card (AAA) */
+  --ink-muted: #4A5A78;      /* 6.4:1 on cotton (AA+) */
+  --ink-soft: #5B6B88;       /* 5.05:1 on cotton, 5.36:1 on card (AA) */
+  --brand-blue: #1A429A;     /* 8.4:1 on cotton (AAA) */
+  --brand-blue-hover: #14347D;
+  --brand-blue-deep: #0E2356;
+  --brand-blue-soft: rgba(26, 66, 154, 0.08);
+
+  /* Pinpoint Accent & Semantic States */
+  --accent-yellow: #F6C324;  /* Pinpoint accent only (9.15:1 on deep navy) */
+  --accent-yellow-soft: rgba(246, 195, 36, 0.14);
+  --accent-yellow-ink: #7A5600;
+  --semantic-ok: var(--folio-ok);    /* 4.8:1 on card (AA) */
+  --semantic-ok-soft: rgba(21, 128, 91, 0.10);
+  --semantic-warn: var(--folio-warn);  /* 4.88:1 on card (AA) */
+  --semantic-warn-soft: rgba(200, 62, 55, 0.10);
+
+  /* Standard 4-Tier Radii */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* Hairline Borders & 4-Tier Shadows */
+  --border-hairline: rgba(26, 66, 154, 0.10);
+  --border-medium: rgba(26, 66, 154, 0.20);
+  --shadow-xs: 0 1px 2px rgba(16, 30, 58, 0.03);
+  --shadow-sm: 0 2px 6px rgba(16, 30, 58, 0.04);
+  --shadow-md: 0 6px 20px rgba(16, 30, 58, 0.06);
+  --shadow-lg: 0 16px 40px rgba(14, 35, 86, 0.12);
+  --shadow-card: var(--shadow-xs);
+  --shadow-hover: var(--shadow-md);
+
+  /* Typography */
+  --sans: "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Noto Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STZhongsong", "FZShuSong-Z01", Georgia, serif;
+  --math: "Cambria Math", Georgia, "Times New Roman", serif;
+
+  /* Layout */
+  --header-row-height: 58px;
+  --header-ribbon-height: 0px;
+  --site-header-h: 58px;
+
+  /* Backward-compatible semantic aliases */
+  --paper: var(--bg-cotton);
+  --ink: var(--ink-deep);
+  --accent: var(--accent-yellow);
+  --page: var(--bg-cotton);
+  --surface: var(--surface-card);
+  --wash: var(--surface-subtle);
+  --pale: var(--brand-blue-soft);
+  --action: var(--brand-blue);
+  --indigo: var(--brand-blue);
+  --muted: var(--ink-muted);
+  --rule: var(--border-hairline);
+  --rule-strong: var(--border-medium);
+  --on-ink: #F1F7F0;
+  --on-ink-muted: rgba(241, 247, 240, 0.74);
+  --on-ink-rule: rgba(241, 247, 240, 0.16);
+  --cotton: url("assets/gallery-cotton.webp");
+  --impasto: url("assets/ultramarine-impasto.webp");
+  --folio-rule: var(--brand-blue);
+  --paper-grid: rgba(26, 66, 154, 0.065);
+  --plot-axis: rgba(16, 30, 58, 0.45);
+  --plot-secondary: var(--semantic-ok);
+  --plot-faded: rgba(16, 30, 58, 0.32);
+  --plot-amber: var(--semantic-warn);
+}
+
+/* Reading colours apply to the screen only. The star map owns its own theme. */
+@media screen {
+:root[data-theme="dark"],
+body[data-theme="dark"]:not(.universe-page) {
+  color-scheme: dark;
+  --bg-cotton: #0B152C;
+  --surface-card: #112042;
+  --surface-subtle: #172B57;
+  --ink-deep: #EDF3FB;
+  --ink-muted: #A7BBD9;
+  --ink-soft: #A5BBDC;
+  --brand-blue: #93BCFF;
+  --brand-blue-hover: #C0D7FF;
+  --brand-blue-deep: #071024;
+  --brand-blue-soft: rgba(111, 163, 255, 0.14);
+  --accent-yellow-ink: #F6D36B;
+  --semantic-ok: #38D39F;
+  --semantic-ok-soft: rgba(56, 211, 159, 0.14);
+  --semantic-warn: #FF7B74;
+  --semantic-warn-soft: rgba(255, 123, 116, 0.14);
+  --border-hairline: rgba(180, 208, 255, 0.14);
+  --border-medium: rgba(180, 208, 255, 0.28);
+  --paper-grid: rgba(180, 208, 255, 0.07);
+  --plot-axis: rgba(237, 243, 251, 0.48);
+  --plot-faded: rgba(237, 243, 251, 0.30);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.34);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.42);
+  --shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.56);
+}
+}

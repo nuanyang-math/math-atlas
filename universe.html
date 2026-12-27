@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0E2356">
+  <title>数学星图 · 数学图志</title>
+  <meta name="description" content="探索覆盖小学、初中、高中、大学与前沿研究的 12,149 节点 3D 数学星图。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="数学图志 · Math Atlas">
+  <meta property="og:title" content="三维数学星图 · 数学图志">
+  <meta property="og:description" content="探索覆盖小学、初中、高中、大学与前沿研究的 12,149 节点三维数学星图，一键追踪跨学段知识进化链。">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" href="assets/folio-seal.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="base.css?v=cotton-gallery">
+  <link rel="stylesheet" href="site-shell.css">
+  <link rel="stylesheet" href="library/universe.css?v=k12-v5">
+  <link rel="stylesheet" href="site-math.css">
+  <link rel="stylesheet" href="print.css" media="print">
+  <script src="site-shell.js" defer></script>
+  <script src="library/study-state.js" defer></script>
+  <script src="library/books.js" defer></script><script src="library/editions.js" defer></script><script src="library/school-editions.js?v=k12-v3" defer></script>
+  <script src="library/course-branches.js" defer></script><script src="library/study-data.js" defer></script>
+  <script src="library/study-network.js?v=k12-v3" defer></script><script src="library/universe-semantics.js?v=20261204.12" defer></script>
+  <script src="library/universe-content.js?v=chapter-results" defer></script><script src="library/universe-sky-data.js?v=chapter-results" defer></script>
+  <script src="library/universe-network-data.js?v=chapter-results" defer></script>
+  <script src="library/universe-subjects.js?v=chapter-results" defer></script>
+  <script src="library/universe-model.js?v=subject-network-2" defer></script><script src="library/universe-layout.js?v=subject-network-2" defer></script>
+  <script src="library/universe-camera.js?v=site-sky-2" defer></script><script src="library/universe-webgl.js?v=k12-v5" defer></script>
+  <script src="library/universe-canvas.js?v=k12-v5" defer></script><script src="library/universe-detail.js?v=site-sky-2" defer></script>
+  <script src="library/universe.js?v=chapter-results" defer></script>
+  <script src="site-math.js?v=lazy-v1" defer></script>
+</head>
+<body class="universe-page" data-theme="dark">
+  <a class="skip" href="#universe-canvas">跳到数学星图</a>
+  <header class="site-header" data-site-header>
+    <div class="site-header-inner">
+      <a class="site-brand" href="index.html">
+        <span class="site-brand-mark" aria-hidden="true">数</span>
+        <span class="site-brand-text"><strong>数学图志</strong><small>Math Atlas</small></span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="courses.html">课程</a>
+        <a href="universe.html" aria-current="page">数学星图</a>
+        <a href="labs.html">实验室</a>
+        <a href="explore.html">探索</a>
+      </nav>
+      <div class="site-header-tools"></div>
+      <button type="button" class="site-menu-toggle" aria-label="打开菜单" aria-expanded="false" data-site-menu-toggle>菜单</button>
+    </div>
+  </header>
+
+  <main id="universe-main" class="universe-stage">
+    <!-- Full-viewport 3D canvas stage -->
+    <div class="universe-surface" id="universe-surface">
+      <canvas id="universe-webgl" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;" hidden></canvas>
+      <canvas id="universe-canvas" tabindex="0" aria-label="三维数学星图画布" aria-describedby="universe-canvas-help"></canvas>
+      <div id="universe-stars" role="group" aria-label="图上当前可访问的星点"></div>
+      <div id="universe-tooltip" class="universe-tooltip" role="tooltip" hidden></div>
+    </div>
+
+    <!-- 1. Top-Left Slender Search & Filter Bar -->
+    <div class="universe-hud-tl" role="region" aria-label="搜索与筛选">
+      <div class="hud-bar">
+        <form class="universe-search" id="universe-search" method="get" autocomplete="off">
+          <button type="button" class="hud-inline-icon" id="universe-tree-toggle" aria-expanded="false" aria-controls="universe-left-drawer" title="学科目录与高级筛选">目录</button>
+          <span class="hud-divider" aria-hidden="true"></span>
+          <label class="sr-only" for="universe-query">搜索数学知识点</label>
+          <input id="universe-query" name="q" type="search" placeholder="搜索知识点，如 勾股定理、导数" maxlength="100" autocomplete="off">
+          <ul id="universe-suggest" class="universe-suggest" role="listbox" hidden></ul>
+        </form>
+        <span class="hud-divider" aria-hidden="true"></span>
+        <label class="sr-only" for="universe-grade">按学段与年级筛选</label>
+        <select id="universe-grade" class="hud-select" title="按学段与年级聚焦星图">
+          <option value="">学段 / 年级</option>
+        </select>
+        <span class="hud-divider" aria-hidden="true"></span>
+        <button type="button" class="hud-action" id="universe-path-toggle" aria-expanded="false">路径</button>
+      </div>
+
+      <!-- Full Search Results Dropdown Sheet -->
+      <div class="universe-results" id="universe-results" hidden>
+        <div class="universe-results-head">
+          <h2>搜索结果</h2>
+          <button type="button" id="universe-results-close" class="hud-mini-btn">关闭</button>
+        </div>
+        <p id="universe-search-status" role="status"></p>
+        <ul id="universe-matches"></ul>
+        <button type="button" class="hud-mini-btn" id="universe-more-results" hidden>加载更多</button>
+      </div>
+    </div>
+
+    <!-- Top-Center Subtle Single-Line Context Pill (shown only when grade/evolution/filter is active) -->
+    <div class="universe-context-bar" id="universe-context-bar" hidden>
+      <strong id="universe-map-title">数学全景</strong>
+      <span id="universe-map-context"></span>
+      <div class="universe-map-pager" id="universe-map-pager" hidden>
+        <button type="button" id="universe-prev" class="hud-mini-btn">上一组</button>
+        <button type="button" id="universe-next" class="hud-mini-btn">下一组</button>
+      </div>
+      <button type="button" class="hud-mini-btn" id="universe-context-clear">返回全景</button>
+    </div>
+
+    <!-- Left Floating Collapsible Catalog & Filters Drawer (closed by default) -->
+    <aside class="universe-drawer-left" id="universe-left-drawer" aria-label="学科目录与高级筛选" hidden>
+      <div class="drawer-head">
+        <h2>目录与筛选</h2>
+        <button type="button" class="hud-mini-btn" id="universe-left-close" aria-label="关闭目录">关闭</button>
+      </div>
+      <div class="drawer-scroll">
+        <details id="universe-tree-details" open>
+          <summary>学科分类目录</summary>
+          <div id="universe-tree" class="universe-tree"></div>
+        </details>
+        <details class="universe-filters">
+          <summary>更多筛选</summary>
+          <div class="filter-grid">
+            <label class="universe-control">学段 <select id="universe-stage"><option value="">全部学段</option></select></label>
+            <label class="universe-control">数学领域 <select id="universe-domain"><option value="">全部领域</option></select></label>
+            <label class="universe-control">节点类型 <select id="universe-type"><option value="">全部类型</option></select></label>
+            <label class="universe-control">研究属性 <select id="universe-attribute"><option value="">全部属性</option></select></label>
+            <label class="universe-control">关系类型 <select id="universe-relation"><option value="">全部知识关联</option></select></label>
+            <label class="universe-check"><input id="universe-research" type="checkbox" checked>显示前沿研究星系</label>
+            <label class="universe-check"><input id="universe-performance" type="checkbox">轻量省电模式</label>
+            <button type="button" class="hud-mini-btn" id="universe-filter-reset">重置筛选</button>
+          </div>
+        </details>
+      </div>
+    </aside>
+
+    <!-- Gallery-Minimalist Right Inspector & Path Drawer (closed by default) -->
+    <aside class="universe-inspector" id="universe-inspector" aria-label="节点详情与路径规划" hidden>
+      <div class="inspector-head">
+        <div class="inspector-tabs" role="tablist" aria-label="抽屉视图">
+          <button type="button" role="tab" id="universe-tab-detail" aria-selected="true" class="inspector-tab">详情</button>
+          <button type="button" role="tab" id="universe-tab-path" aria-selected="false" class="inspector-tab">路径</button>
+        </div>
+        <button type="button" class="hud-mini-btn" id="universe-drawer-close" aria-label="关闭抽屉">关闭</button>
+      </div>
+      <div class="inspector-scroll">
+        <div id="universe-detail-pane">
+          <section id="universe-evolution-box" class="universe-evolution-box" hidden></section>
+          <section id="universe-detail" aria-labelledby="universe-detail-title"></section>
+        </div>
+        <div id="universe-path-pane" hidden>
+          <section class="universe-path" id="universe-path">
+            <div class="path-intro">
+              <h3>知识路径规划</h3>
+              <p>选择起点与终点，在星图中点亮可解释的跨学段衔接路线。</p>
+            </div>
+            <div class="path-presets" id="universe-path-presets" aria-label="精选路径"></div>
+            <form id="universe-path-form">
+              <label class="universe-control">起点 <input id="universe-from" type="search" autocomplete="off" list="universe-path-options" placeholder="如：勾股定理、分数单位"></label>
+              <label class="universe-control">终点 <input id="universe-to" type="search" autocomplete="off" list="universe-path-options" placeholder="如：希尔伯特空间、复数"></label>
+              <datalist id="universe-path-options"></datalist>
+              <button type="submit" class="drawer-primary-btn">查找并点亮路径</button>
+            </form>
+            <p id="universe-path-status" role="status"></p>
+            <div id="universe-path-results"></div>
+          </section>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 2. Bottom-Left Single Minimalist Tour Trigger + Popover Menu + Active Subtitle Bar -->
+    <div class="universe-hud-bl" role="region" aria-label="星图漫游导览">
+      <div class="universe-tour-card" id="universe-tour-card" hidden>
+        <div class="tour-card-top">
+          <span class="tour-step" id="universe-tour-step">1 / 6</span>
+          <strong id="universe-tour-title"></strong>
+          <button type="button" class="hud-mini-btn" id="universe-tour-exit">退出</button>
+        </div>
+        <p id="universe-tour-caption"></p>
+        <div class="tour-card-actions">
+          <button type="button" class="hud-mini-btn" id="universe-tour-prev">上一站</button>
+          <button type="button" class="hud-mini-btn" id="universe-tour-play">暂停</button>
+          <button type="button" class="hud-mini-btn" id="universe-tour-next">下一站</button>
+          <a class="hud-mini-btn hud-mini-link" id="universe-tour-lesson" href="#" hidden>进入课页 →</a>
+        </div>
+      </div>
+
+      <div class="tour-menu-wrap">
+        <div class="universe-tour-menu" id="universe-tour-menu" role="menu" aria-label="选择 1 分钟漫游路线" hidden>
+          <div class="tour-menu-head">1 分钟星图漫游</div>
+          <div id="universe-tours"></div>
+        </div>
+        <button type="button" class="hud-pill-btn" id="universe-tour-menu-btn" aria-expanded="false" aria-controls="universe-tour-menu">漫游导览 ▾</button>
+      </div>
+    </div>
+
+    <!-- 3. Bottom-Right Slender Monochrome Utility Strip -->
+    <div class="universe-hud-br" role="region" aria-label="画布视角与工具">
+      <div class="hud-strip">
+        <button type="button" class="hud-strip-btn" id="universe-zoom-out" aria-label="缩小" title="缩小">−</button>
+        <button type="button" class="hud-strip-btn" id="universe-zoom-in" aria-label="放大" title="放大">+</button>
+        <span class="hud-divider" aria-hidden="true"></span>
+        <button type="button" class="hud-strip-btn" id="universe-fit" title="重置全景视角">复位</button>
+        <button type="button" class="hud-strip-btn" id="universe-legend-toggle" aria-expanded="false" aria-controls="universe-legend-pop">图例</button>
+        <button type="button" class="hud-strip-btn" id="universe-theme" aria-pressed="true" title="切换浅色棉纸 / 深空群青">浅色</button>
+        <button type="button" class="hud-strip-btn" id="universe-export-card" title="导出高清星图名片 PNG">导出</button>
+      </div>
+    </div>
+
+    <!-- Floating Unified Legend Popover -->
+    <div class="universe-legend-pop" id="universe-legend-pop" hidden>
+      <div class="legend-head">
+        <h3>图例</h3>
+        <button type="button" class="hud-mini-btn" id="universe-legend-close" aria-label="关闭图例">关闭</button>
+      </div>
+      <div class="legend-section">
+        <h4>颜色 · 学段与高亮</h4>
+        <ul class="legend-list" id="universe-stage-key"></ul>
+        <ul class="legend-list legend-roles">
+          <li><i class="swatch swatch-evo"></i>选中节点 / 进化星路</li>
+          <li><i class="swatch swatch-prereq"></i>学期前置衔接</li>
+        </ul>
+      </div>
+      <div class="legend-section">
+        <h4>形状 · 节点类型</h4>
+        <ul class="legend-list legend-shapes">
+          <li><i class="shape-icon shape-circle"></i>概念 / 示例</li>
+          <li><i class="shape-icon shape-diamond"></i>定理 / 思想</li>
+          <li><i class="shape-icon shape-square"></i>方法 / 公式</li>
+          <li><i class="shape-icon shape-ring"></i>研究 / 分支</li>
+        </ul>
+      </div>
+      <a class="universe-terms" href="LICENSE.txt">仅限非商业使用 · 许可条款</a>
+    </div>
+
+    <!-- Quiet Non-blocking Toast + Screen-Reader Hints -->
+    <div class="universe-toast" id="universe-toast" role="status" hidden></div>
+    <p id="universe-canvas-help" class="sr-only">左键拖拽旋转，右键拖拽平移，滚轮缩放，双击节点聚焦，按 0 复位视角。</p>
+    <p role="status" id="universe-status" class="sr-only"></p>
+    <noscript><p class="universe-noscript">此 3D 数学星图需要启用 JavaScript。你也可以浏览<a href="explore.html">知识探索与思想路径</a>。</p></noscript>
+  </main>
+</body>
+</html>

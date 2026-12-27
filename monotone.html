@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F1F7F0">
+  <title>单调有界定理 · 数学图志</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" href="assets/folio-seal.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="base.css?v=site-v3">
+  <link rel="stylesheet" href="site-shell.css?v=site-v3">
+  <link rel="stylesheet" href="lesson.css?v=cotton-gallery">
+  <link rel="stylesheet" href="theorems.css?v=cotton-gallery">
+  <link rel="stylesheet" href="course-menu.css?v=cotton-gallery">
+  <link rel="stylesheet" href="lesson-reader.css?v=cotton-gallery">
+  <script src="course-menu.js" defer></script>
+  <script src="lesson-reader.js" defer></script>
+  <script src="theorems.js?v=cotton-gallery" defer></script>
+  <link rel="stylesheet" href="site-math.css">
+  <script src="site-math.js" defer></script>
+  <script src="vendor/mathjax/tex-svg.js" defer></script>
+  <link rel="stylesheet" href="print.css">
+  <script src="site-shell.js?v=site-v3" defer></script>
+</head>
+<body class="lesson-page">
+  <a class="lesson-skip" href="#main">跳到正文</a>
+  <header class="site-header" data-site-header>
+    <div class="site-header-inner">
+      <a class="site-brand" href="index.html">
+        <span class="site-brand-mark" aria-hidden="true">数</span>
+        <span class="site-brand-text"><strong>数学图志</strong><small>Math Atlas</small></span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="courses.html" aria-current="location">课程</a>
+        <a href="universe.html">数学星图</a>
+        <a href="labs.html">实验室</a>
+        <a href="explore.html">探索</a>
+      </nav>
+      <div class="site-header-tools"></div>
+      <button type="button" class="site-menu-toggle" aria-label="打开菜单" aria-expanded="false" data-site-menu-toggle>☰</button>
+    </div>
+  </header>
+  <main id="main" class="shell lesson-main">
+    <div class="lesson-intro"><p class="lesson-crumb"><a href="index.html#levels">学段选择</a><span aria-hidden="true">/</span><a href="courses.html">本科课程</a><span aria-hidden="true">/</span>数学分析</p>
+      <h1>单调有界定理</h1><p class="lesson-lead">每一步都往右走，而且始终走不过 \(2\)。即使永远碰不到 \(2\)，这串数也会停靠在一个确定的极限。</p>
+    </div>
+    <nav class="step-tabs" aria-label="本课学习顺序"><ol>
+      <li><a href="#experiment"><span aria-hidden="true">1</span>交互实验</a></li>
+      <li><a href="#principle"><span aria-hidden="true">2</span>定理与解释</a></li>
+      <li><a href="#check"><span aria-hidden="true">3</span>检查理解</a></li>
+    </ol></nav>
+    <section id="experiment" class="lesson-lab" aria-labelledby="lab-title">
+      <div class="lab-head"><h2 id="lab-title">把剩下的距离走一半</h2></div>
+      <div class="lab-workspace theorem-workspace">
+        <div class="lab-plot"><svg id="figure" data-figure="monotone" viewBox="0 0 560 190" role="img" aria-label="把剩下的距离走一半"></svg><p class="plot-caption">实心点是当前项，浅色点是此前各项。右端刻线标出上界 \(2\)。</p></div>
+        <div class="lab-readout"><p>从 \(x_0=0\) 出发，每一步取当前位置与 \(2\) 的中点。</p><div class="theorem-controls"><label for="step">迭代次数 <output id="step-value" for="step">\(3\)</output></label><input id="step" type="range" min="0" max="8" value="3" step="1"></div><p class="theorem-result" id="result" role="status">第 \(3\) 步得到 \(\frac{7}{4}\)，到 \(2\) 还差 \(\frac{1}{4}\)。</p></div>
+      </div>
+      <noscript><p>启用 JavaScript 即可操作图形。</p></noscript>
+    </section>
+    <div class="reading-layout">
+      <article class="lesson-article">
+        <section id="principle"><h2>单调和有界各做了什么？</h2><p class="theorem">单调不减且有上界的实数列收敛到各项的上确界。单调不增且有下界的实数列收敛到各项的下确界。</p><p>在实验中，<span class="math">\(x_{n+1}=\frac{x_n+2}{2}\)</span>。只要 <span class="math">\(x_n\lt 2\)</span>，下一项就位于 <span class="math">\(x_n\)</span> 与 \(2\) 之间，因此数列递增，且 \(2\) 始终是上界。每一步将剩余距离减半，说明这里的极限恰好是 \(2\)。</p><p>\(3\) 也能作上界，但到不了极限的位置。定理把单调递增数列的极限定位在所有上界里最小的那个数。</p><details><summary>为什么单调性把后面的项都留在极限附近？</summary><p>设 <span class="math">\(s\)</span> 是全体数列项的上确界。给定 <span class="math">\(\varepsilon\gt 0\)</span>，总能找到一个项号 <span class="math">\(N\)</span>，使第 <span class="math">\(N\)</span> 项大于 <span class="math">\(s-\varepsilon\)</span>。此后每一项都不小于它，又都不超过 <span class="math">\(s\)</span>，于是 <span class="math">\(x_n\to s\)</span>。</p></details></section>
+        <section id="check"><h2>检查理解</h2><p>只知道数列有界，能断定它收敛吗？</p><details><summary>查看解释</summary><p>不能。数列 \(1,-1,1,-1,\ldots\) 始终在 \([-1,1]\) 中，却反复从一端跳到另一端。</p></details></section>
+        <a class="lesson-back" href="courses.html">← 返回本科课程目录</a>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="site-footer-bar">
+        <a class="site-footer-brand-inline" href="index.html">
+          <strong>数学图志</strong>
+          <span lang="en">Math Atlas</span>
+        </a>
+        <nav class="site-footer-links" aria-label="页脚导航">
+          <a href="courses.html">课程</a>
+          <a href="universe.html">数学星图</a>
+          <a href="labs.html">实验室</a>
+          <a href="explore.html">探索</a>
+        </nav>
+        <a class="site-footer-note" href="LICENSE.txt">仅限非商业使用 · 许可条款</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

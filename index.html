@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F1F7F0">
+  <meta name="description" content="数学图志（Math Atlas）：覆盖小学至大学本科的互动数学图册与三维知识星图，在图上动手理解公式背后的关系。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="数学图志 · Math Atlas">
+  <meta property="og:title" content="数学图志 · Math Atlas — 把数学画出来，探索其中的规律">
+  <meta property="og:description" content="覆盖小学至本科 26 册同步与拓展教材、5,544 节课页与 12,149 节点三维数学星图。">
+  <meta property="og:image" content="assets/folio-seal.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="数学图志 · Math Atlas">
+  <meta name="twitter:description" content="覆盖小学、初中、高中同步教材与大学核心课程的互动数学图册与三维知识星图。">
+  <title>数学图志 · Math Atlas</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" href="assets/folio-seal.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="base.css?v=site-v3">
+  <link rel="stylesheet" href="site-shell.css?v=site-v3">
+  <link rel="stylesheet" href="home.css?v=site-v3">
+  <link rel="stylesheet" href="site-math.css">
+  <link rel="stylesheet" href="print.css">
+  <script defer src="library/palette.js?v=cotton-gallery"></script>
+  <script defer src="atlas-art.js?v=cotton-gallery"></script>
+  <script defer src="site-shell.js?v=site-v3"></script>
+  <script defer src="home-sandbox.js?v=site-v3"></script>
+  <script type="module" src="home-atlas.js?v=site-v2"></script>
+  <script defer src="site-math.js"></script>
+</head>
+<body class="atlas-home">
+  <a class="skip" href="#main">跳到主要内容</a>
+
+  <!-- Minimalist Sticky Header -->
+  <header class="site-header" data-site-header>
+    <div class="site-header-inner">
+      <a class="site-brand" href="index.html">
+        <span class="site-brand-mark" aria-hidden="true">数</span>
+        <span class="site-brand-text"><strong>数学图志</strong><small>Math Atlas</small></span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="courses.html">课程</a>
+        <a href="universe.html">数学星图</a>
+        <a href="labs.html">实验室</a>
+        <a href="explore.html">探索</a>
+      </nav>
+      <div class="site-header-tools"></div>
+      <button type="button" class="site-menu-toggle" aria-label="打开菜单" aria-expanded="false" data-site-menu-toggle>☰</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Section 1: Minimalist Double-Column Hero -->
+    <section class="hero-section shell" aria-labelledby="home-title">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1 id="home-title">把数学画出来，探索其中的规律</h1>
+          <p class="hero-lead">覆盖小学、初中、高中同步教材与大学核心课程。在图上拖动参数，直观理解公式与定理之间的联系。</p>
+
+          <form class="home-search" role="search" action="explore.html" method="get">
+            <input id="home-search-query" name="q" type="search" required maxlength="100" aria-label="搜索知识点" placeholder="搜索知识点，如分数、勾股定理、圆锥曲线、柯西列">
+            <button type="submit">搜索</button>
+          </form>
+
+          <div class="hero-cta-row">
+            <a class="site-btn-primary site-btn-lg" href="universe.html">进入数学星图</a>
+            <a class="site-btn-secondary site-btn-lg" href="#levels">按学段选课</a>
+          </div>
+
+          <p class="hero-meta-line">小学至本科 · 26 册同步与拓展教材 · 5,544 节课页 · 12,149 星图节点</p>
+        </div>
+
+        <!-- De-shelled 4-Stage Interactive Workbench -->
+        <div class="hero-workbench" id="hero-workbench" aria-label="互动数学画板">
+          <div class="wb-tabs-bar">
+            <div class="wb-tabs" role="tablist" aria-label="切换实验学段">
+              <button type="button" class="wb-tab" role="tab" data-hero-stage="primary" aria-selected="false">小学</button>
+              <button type="button" class="wb-tab" role="tab" data-hero-stage="junior" aria-selected="true">初中</button>
+              <button type="button" class="wb-tab" role="tab" data-hero-stage="senior" aria-selected="false">高中</button>
+              <button type="button" class="wb-tab" role="tab" data-hero-stage="university" aria-selected="false">本科</button>
+            </div>
+            <a class="wb-link" id="sandbox-stage-link" href="courses.html?level=junior">初中课程 →</a>
+          </div>
+
+          <div class="wb-title-row">
+            <h2 id="sandbox-title">勾股定理：拖动顶角观察面积</h2>
+            <span class="wb-eq" id="sandbox-eq" aria-live="polite"></span>
+          </div>
+
+          <div class="wb-canvas-wrap">
+            <canvas id="sandbox-canvas" aria-label="实时交互数学实验画布"></canvas>
+          </div>
+
+          <div class="wb-footer">
+            <div class="wb-controls" id="sandbox-controls"></div>
+            <p class="wb-note" id="sandbox-note">拖动滑块或直接拖动画布图形</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Minimalist 4-Stage Entry -->
+    <section id="levels" class="home-section shell" aria-labelledby="levels-title">
+      <div class="section-bar">
+        <h2 id="levels-title">按学段进入</h2>
+        <a href="courses.html">全部课程目录 →</a>
+      </div>
+
+      <div class="stage-grid">
+        <a class="stage-card" href="courses.html?level=primary">
+          <div class="stage-art">
+            <canvas data-figure="primary" width="120" height="70" aria-hidden="true"></canvas>
+          </div>
+          <div class="stage-copy">
+            <h3>小学</h3>
+            <p>一年级至六年级 · 12 册同步 + 思维拓展（共 13 册）</p>
+          </div>
+        </a>
+
+        <a class="stage-card" href="courses.html?level=junior">
+          <div class="stage-art">
+            <canvas data-figure="middle" width="120" height="70" aria-hidden="true"></canvas>
+          </div>
+          <div class="stage-copy">
+            <h3>初中</h3>
+            <p>七年级至九年级 · 6 册同步 + 中考模型（共 7 册）</p>
+          </div>
+        </a>
+
+        <a class="stage-card" href="courses.html?level=senior">
+          <div class="stage-art">
+            <canvas data-figure="high" width="120" height="70" aria-hidden="true"></canvas>
+          </div>
+          <div class="stage-copy">
+            <h3>高中</h3>
+            <p>必修、选必 5 册 + 压轴与大学衔接（共 6 册）</p>
+          </div>
+        </a>
+
+        <a class="stage-card" href="courses.html">
+          <div class="stage-art">
+            <canvas data-figure="university" width="120" height="70" aria-hidden="true"></canvas>
+          </div>
+          <div class="stage-copy">
+            <h3>本科</h3>
+            <p>数学分析、代数与专题精讲</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Section 3: Pure Deep-Space 3D Math Star-Map Showcase -->
+    <section id="starmap-showcase" class="home-section shell" aria-labelledby="starmap-title">
+      <div class="starmap-banner">
+        <div class="starmap-grid">
+          <div class="starmap-copy">
+            <h2 id="starmap-title">三维数学星图</h2>
+            <p class="starmap-lead">将小学分数、初中几何到大学分析连成一张可探索的知识网络。</p>
+
+            <div class="starmap-chains" role="group" aria-label="选择知识进化路线">
+              <button type="button" class="chain-link" data-chain="fractions" aria-pressed="false">小学分数 → 代数数论</button>
+              <button type="button" class="chain-link" data-chain="pythagoras" aria-pressed="true">初中勾股 → 黎曼几何</button>
+              <button type="button" class="chain-link" data-chain="derivative" aria-pressed="false">高中导数 → 泛函分析</button>
+              <button type="button" class="chain-link" data-chain="completeness" aria-pressed="false">集合直觉 → 实数完备性</button>
+            </div>
+
+            <p class="starmap-summary" id="starmap-chain-summary"></p>
+
+            <div>
+              <a class="site-btn-accent site-btn-lg" id="starmap-open-link" href="universe.html">进入三维数学星图 →</a>
+            </div>
+          </div>
+
+          <div class="starmap-viewport">
+            <canvas id="home-starmap-canvas" aria-label="交互式三维数学星图预览"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimalist Single-Row Footer -->
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="site-footer-bar">
+        <a class="site-footer-brand-inline" href="index.html">
+          <strong>数学图志</strong>
+          <span lang="en">Math Atlas</span>
+        </a>
+        <nav class="site-footer-links" aria-label="页脚导航">
+          <a href="courses.html">课程</a>
+          <a href="universe.html">数学星图</a>
+          <a href="labs.html">实验室</a>
+          <a href="explore.html">探索</a>
+        </nav>
+        <a class="site-footer-note" href="LICENSE.txt">仅限非商业使用 · 许可条款</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

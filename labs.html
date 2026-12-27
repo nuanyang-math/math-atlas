@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#F1F7F0">
+  <meta name="description" content="37 个覆盖小学、初中、高中至大学本科的互动数学实验室与手写精讲课。">
+  <title>互动实验室与精讲 · 数学图志</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/folio-seal.png">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="base.css?v=cotton-gallery">
+  <link rel="stylesheet" href="site-shell.css">
+  <link rel="stylesheet" href="lesson.css?v=cotton-gallery">
+  <link rel="stylesheet" href="library/reader.css?v=theorem-drag">
+  <link rel="stylesheet" href="library/study.css?v=minimal">
+  <link rel="stylesheet" href="site-math.css">
+  <link rel="stylesheet" href="print.css" media="print">
+  <script src="site-shell.js" defer></script>
+  <script src="library/books.js" defer></script>
+  <script src="library/palette.js?v=cotton-gallery" defer></script>
+  <script src="library/graph-interaction.js" defer></script>
+  <script src="library/diagrams.js?v=quad-boundaries" defer></script>
+  <script src="library/study-data.js" defer></script>
+  <script src="library/labs-k9.js?v=theorem-drag" defer></script>
+  <script src="library/labs-senior.js?v=theorem-drag" defer></script>
+  <script src="library/study-state.js" defer></script>
+  <script src="library/study.js" defer></script>
+  <script src="library/labs.js?v=cotton-gallery" defer></script>
+  <script src="site-math.js?v=lazy-v1" defer></script>
+  <style>
+    .labs-page {
+      background: var(--bg-cotton, #F1F7F0);
+      color: var(--ink-deep, #101E3A);
+    }
+    .labs-shell {
+      width: min(1320px, calc(100% - clamp(28px, 5vw, 72px)));
+      margin-inline: auto;
+      padding-block: clamp(22px, 3vw, 38px) clamp(48px, 6vw, 84px);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+    }
+
+    /* Editorial minimalist header */
+    .labs-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px 28px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(26, 66, 154, 0.12);
+    }
+    .labs-head h1 {
+      margin: 0 0 8px;
+      font: 700 clamp(28px, 3.4vw, 42px)/1.16 var(--serif, "Noto Serif SC", Georgia, serif);
+      letter-spacing: -0.03em;
+      color: var(--ink-deep, #101E3A);
+    }
+    .labs-head p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--ink-muted, #4A5A78);
+      max-inline-size: 46em;
+    }
+    .labs-text-action {
+      padding: 4px 0;
+      border: 0;
+      background: transparent;
+      color: var(--brand-blue, #1A429A);
+      font: 500 13.5px/1.4 var(--sans, system-ui, sans-serif);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .labs-text-action:hover {
+      text-decoration: underline;
+    }
+
+    /* Underline filter tabs */
+    .labs-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 20px;
+      border-bottom: 1px solid rgba(26, 66, 154, 0.10);
+      margin-bottom: 18px;
+    }
+    .labs-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 22px;
+    }
+    .labs-tab {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 5px;
+      padding: 8px 2px 10px;
+      margin-bottom: -1px;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      color: var(--ink-muted, #4A5A78);
+      font: 500 14.5px/1.3 var(--sans, system-ui, sans-serif);
+      cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .labs-tab span {
+      font-size: 12px;
+      color: var(--ink-soft);
+      font-variant-numeric: tabular-nums;
+    }
+    .labs-tab:hover {
+      color: var(--brand-blue, #1A429A);
+    }
+    .labs-tab[aria-pressed="true"] {
+      color: var(--brand-blue, #1A429A);
+      border-bottom-color: var(--brand-blue, #1A429A);
+      font-weight: 650;
+    }
+    .labs-tab[aria-pressed="true"] span {
+      color: var(--brand-blue, #1A429A);
+    }
+    .labs-count-note {
+      margin: 0 0 8px;
+      font-size: 13px;
+      color: var(--ink-muted, #4A5A78);
+    }
+
+    /* Clean 17-card grid (Linear / Apple editorial style) */
+    .labs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .lab-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 20px 22px;
+      border-radius: 12px;
+      border: 1px solid rgba(26, 66, 154, 0.10);
+      background: var(--surface-card, #FAFDF9);
+      transition: border-color 0.15s ease;
+    }
+    .lab-card:hover {
+      border-color: rgba(26, 66, 154, 0.30);
+    }
+    .lab-card.is-active {
+      border-color: var(--brand-blue, #1A429A);
+    }
+    .lab-card[hidden] {
+      display: none !important;
+    }
+    .lab-stage {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted, #4A5A78);
+      letter-spacing: 0.01em;
+    }
+    .lab-card h3 {
+      margin: 0;
+      font: 650 17.5px/1.35 var(--serif, "Noto Serif SC", Georgia, serif);
+      color: var(--ink-deep, #101E3A);
+    }
+    .lab-card p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--ink-muted, #4A5A78);
+    }
+    .lab-open-link {
+      margin-top: auto;
+      padding-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      color: var(--brand-blue, #1A429A);
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .lab-open-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Calm interactive sandbox stage */
+    .lab-stage-section {
+      padding: clamp(20px, 2.6vw, 30px);
+      border-radius: 12px;
+      border: 1px solid rgba(26, 66, 154, 0.10);
+      background: var(--surface-card, #FAFDF9);
+      scroll-margin-top: 76px;
+    }
+    .lab-stage-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px 20px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid rgba(26, 66, 154, 0.08);
+    }
+    .lab-stage-head h2 {
+      margin: 0;
+      font: 650 clamp(20px, 2.1vw, 25px)/1.3 var(--serif, "Noto Serif SC", Georgia, serif);
+      color: var(--ink-deep, #101E3A);
+    }
+    .lab-stage-tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 16px;
+    }
+    .lab-stage-tools button {
+      padding: 2px 0;
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted, #4A5A78);
+      font: 500 13px/1.4 var(--sans, system-ui, sans-serif);
+      cursor: pointer;
+    }
+    .lab-stage-tools button:hover {
+      color: var(--brand-blue, #1A429A);
+      text-decoration: underline;
+    }
+    .lab-stage-tools button + button::before {
+      content: "·";
+      margin-right: 16px;
+      color: rgba(26, 66, 154, 0.28);
+    }
+
+    /* Clean sandbox switcher (#lab-choices populated by library/labs.js) */
+    #lab-choices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+    #lab-choices a.study-button {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      padding: 4px 11px;
+      border-radius: 8px;
+      border: 1px solid rgba(26, 66, 154, 0.14);
+      background: var(--bg-cotton, #F1F7F0);
+      color: var(--ink-deep, #101E3A);
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+    #lab-choices a.study-button:hover {
+      border-color: var(--brand-blue, #1A429A);
+      color: var(--brand-blue, #1A429A);
+    }
+    #lab-choices a.study-button[aria-current="page"] {
+      background: var(--brand-blue, #1A429A);
+      border-color: var(--brand-blue, #1A429A);
+      color: var(--surface-card);
+      font-weight: 600;
+    }
+
+    /* Strip legacy yellow banner on #lab-workspace .lab-heading */
+    #lab-workspace {
+      max-inline-size: none;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    #lab-workspace .lab-heading {
+      max-inline-size: none;
+      margin: 0 0 16px;
+      padding: 14px 18px;
+      border-radius: 10px;
+      border: 1px solid rgba(26, 66, 154, 0.10);
+      border-left: 2px solid var(--brand-blue, #1A429A);
+      background: var(--bg-cotton, #F1F7F0);
+      color: var(--ink-deep, #101E3A);
+    }
+    #lab-workspace .lab-heading h2 {
+      font-size: clamp(19px, 2vw, 24px);
+      color: var(--ink-deep, #101E3A);
+    }
+    #lab-workspace .lab-heading .study-prompt {
+      color: var(--ink-muted, #4A5A78);
+    }
+    #lab-workspace .study-feedback[data-outcome="pass"] {
+      border-inline-start-color: var(--semantic-ok, #15805B);
+      background: var(--semantic-ok-soft, rgba(21, 128, 91, 0.08));
+      color: #0E4D37;
+    }
+    #lab-workspace .study-feedback[data-outcome="fail"] {
+      border-inline-start-color: var(--semantic-warn, #C83E37);
+      background: var(--semantic-warn-soft, rgba(200, 62, 55, 0.08));
+      color: #7D231E;
+    }
+    :root[data-theme="dark"] #lab-workspace .study-feedback[data-outcome="pass"] {
+      color: var(--semantic-ok, #38D39F);
+    }
+    :root[data-theme="dark"] #lab-workspace .study-feedback[data-outcome="fail"] {
+      color: var(--semantic-warn, #FF7B74);
+    }
+
+    @media (max-width: 600px) {
+      .labs-shell {
+        width: calc(100% - 24px);
+      }
+      .lab-stage-section {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body class="labs-page">
+  <a href="#main" class="skip">跳至互动实验室</a>
+  <header class="site-header" data-site-header>
+    <div class="site-header-inner">
+      <a class="site-brand" href="index.html">
+        <span class="site-brand-mark" aria-hidden="true">数</span>
+        <span class="site-brand-text"><strong>数学图志</strong><small>Math Atlas</small></span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="courses.html">课程</a>
+        <a href="universe.html">数学星图</a>
+        <a href="labs.html" aria-current="page">实验室</a>
+        <a href="explore.html">探索</a>
+      </nav>
+      <div class="site-header-tools"></div>
+      <button type="button" class="site-menu-toggle" aria-label="打开菜单" aria-expanded="false" data-site-menu-toggle>☰</button>
+    </div>
+  </header>
+
+  <main class="labs-shell" id="main">
+    <header class="labs-head">
+      <div>
+        <h1>互动实验室与精讲</h1>
+        <p>27 套覆盖小学至本科的交互沙盒与 10 节实数完备性手写精讲，亲手改动条件与参数，直接验证结论与反例。</p>
+      </div>
+      <a class="labs-text-action" href="app.html#labs">已存实验</a>
+    </header>
+
+    <section aria-label="37 项互动实验室与精讲">
+      <div class="labs-filter-bar">
+        <div class="labs-tabs" role="group" aria-label="按学段筛选">
+          <button type="button" class="labs-tab" data-lab-filter="all" aria-pressed="true">全部 <span>37</span></button>
+          <button type="button" class="labs-tab" data-lab-filter="primary" aria-pressed="false">小学 <span>7</span></button>
+          <button type="button" class="labs-tab" data-lab-filter="junior" aria-pressed="false">初中 <span>9</span></button>
+          <button type="button" class="labs-tab" data-lab-filter="senior" aria-pressed="false">高中 <span>7</span></button>
+          <button type="button" class="labs-tab" data-lab-filter="university" aria-pressed="false">本科 <span>14</span></button>
+        </div>
+        <p class="labs-count-note" id="labs-filter-status">共 37 项（27 套交互沙盒 · 10 节手写精讲）</p>
+      </div>
+
+      <div class="labs-grid" id="labs-gallery">
+        <!-- Primary Interactive Labs (7) -->
+        <article class="lab-card" data-stage="primary" data-lab-key="fraction">
+          <span class="lab-stage">小学 · 五年级 · 交互沙盒</span>
+          <h3>单位一与分数单位</h3>
+          <p>拖动纸带端点并点击细分，对比不平均分反例，直观看懂通分与等值分数。</p>
+          <a class="lab-open-link" href="labs.html?lab=fraction#lab-stage">开始实验 →</a>
+        </article>
+
+        <article class="lab-card" data-stage="primary" data-lab-key="place-value">
+          <span class="lab-stage">小学 · 1–4 年级 · 交互沙盒</span>
+          <h3>位值积木与进制打包台</h3>
+          <p>十进制与二进制切换，直观演示满十打包进位、退一拆十与位值展开式。</p>
+          <a class="lab-open-link" href="labs.html?lab=place-value#lab-stage">开始实验 →</a>
+        </article>
+
+        <article class="lab-card" data-stage="primary" data-lab-key="area-shearing">
+          <span class="lab-stage">小学 · 五年级 · 交互沙盒</span>
+          <h3>图形割补与拉窗帘等积台</h3>
+          <p>拖动顶部顶点检验三角形与平行四边形等积变形，一键打破平行验证反例。</p>
+          <a class="lab-open-link" href="labs.html?lab=area-shearing#lab-stage">开始实验 →</a>
+        </article>
+
+        <article class="lab-card" data-stage="primary" data-lab-key="cube-nets">
+          <span class="lab-stage">小学 · 五年级 · 交互沙盒</span>
+          <h3>正方体 11 种展开图 3D 折叠器</h3>
+          <p>5×4 可点击网格配合 3D 立体平滑折叠，辨别四大有效家族与重叠反例。</p>
+          <a class="lab-open-link" href="labs.html?lab=cube-nets#lab-stage">开始实验 →</a>
+        </article>
+
+        <article class="lab-card" data-stage="primary" data-lab-key="pi-wheel">
+          <span class="lab-stage">小学 · 六年级 · 交互沙盒</span>
+          <h3>圆周率滚轮与化圆为方切片器</h3>
+          <p>滚轮实测周径比 \(\pi\)，并将圆切分为 4–128 个扇形交错拼成近似长方形。</p>
+          <a class="lab-open-link" href="labs.html?lab=pi-wheel#lab-stage">开始实验 →</a>
+        </article>
+
+        <article class="lab-card" data-stage="primary" data-lab-key="chicken-rabbit">
+          <span class="lab-stage">小学 · 思维拓展 · 交互沙盒</span>
+          <h3>鸡兔同笼抬脚替换天平</h3>
+          <p>联动鸡兔替换天平与“全员抬两脚”模型，含奇数脚与越界无解反例。</p>
+          <a class="lab-open-link" href="labs.html?lab=chicken-rabbit#lab-stage">开始实验 →</a>
+        </article>
+
+        <article class="lab-card" data-stage="primary" data-lab-key="figurate-numbers">
+          <span class="lab-stage">小学 · 思维拓展 · 交互沙盒</span>
+          <h3>数形结合：奇数平方与无穷割方台</h3>
+          <p>用 L 形奇数拐角拼出正方形，并以递归二分单位正方形直观看见极限和为 1。</p>
+          <a class="lab-open-link" href="labs.html?lab=figurate-numbers#lab-stage">开始实验 →</a>
+        </article>
+
+        <!-- Junior Interactive Labs (9) -->
+        <article class="lab-card" data-stage="junior" data-lab-key="abs-distance">
+          <span class="lab-stage">初中 · 七年级上册 · 交互沙盒</span>
+          <h3>绝对值距离与折线谷底实验室</h3>
+          <p>联动数轴与分段折线，切换奇偶个定点对比唯一中位数谷底与水平平底区间。</p>
+          <a class="lab-open-link" href="labs.html?lab=abs-distance#lab-stage">开始实验 →</a>
+        </article>
+
+        <article class="lab-card" data-stage="junior" data-lab-key="congruence-ssa">
+          <span class="lab-stage">初中 · 八年级上册 · 交互沙盒</span>
+          <h3>全等判定与 SSA 破局实验室</h3>
+          <p>覆盖六大三角形判定，用圆规双交点同屏叠画 SSA 锐角与钝角双解反例。</p>
+          <a class="lab-open-link" href="labs.html?lab=congruence-ssa#lab-stage">开始实验 →</a>
+        </article>
+
+        <article class="lab-card" data-stage="junior" data-lab-key="pythagoras">
+          <span class="lab-stage">初中 · 八年级下册 · 交互沙盒</span>
+          <h3>勾股定理</h3>
+          <p>解除直角约束拖动顶点，观察三块正方形的面积差与两种外框拼图证明。</p>
+          <a class="lab-open-link" href="labs.html?lab=pythagoras#lab-stage">开始实验 →</a>
+        </article>
+
+        <article class="lab-card" data-stage="junior" data-lab-key="quadratic-abc">
+          <span class="lab-stage">初中 · 九年级上册 · 交互沙盒</span>
+          <h3>二次函数 a,b,c 与根联动实验室</h3>
+          <p>拖动顶点与三系数联动对称轴“左同右异”、判别式、闭区间最值与退化反例。</p>
+          <a class="lab-open-link" href="labs.html?lab=quadratic-abc#lab-stage">开始实验 →</a>
+        </article>
+
+        <article class="lab-card" data-stage="junior" data-lab-key="prob-convergence">
+          <span class="lab-stage">初中 · 九年级上册 · 交互沙盒</span>
+          <h3>频率估计概率大数模拟台</h3>
+          <p>转盘、双骰子与蒲丰投针三场景联动频率收敛曲线，破除小样本赌徒谬误。</p>
+          <a class="lab-open-link" href="labs.html?lab=prob-convergence#lab-stage">开始实验 →</a>
+        </article>
+
+        <article class="lab-card" data-stage="junior" data-lab-key="inverse-area">
+          <span class="lab-stage">初中 · 九年级下册 · 交互沙盒</span>
+          <h3>反比例函数 k 面积不变性实验室</h3>
+          <p>沿双曲线拖动动点实时验证垂线矩形 \(|k|\) 与直角三角形面积守恒及退化。</p>
+          <a class="lab-open-link" href="labs.html?lab=inverse-area#lab-stage">开始实验 →</a>
+        </article>
+
+        <article class="lab-card" data-stage="junior" data-lab-key="horse-drinking">
+          <span class="lab-stage">初中 · 中考模型 · 交互沙盒</span>
+          <h3>将军饮马对称折线最值台</h3>
+          <p>支持单河岸反射、角内双反射与造桥选址平移，拖动动点比对绕行损耗。</p>
+          <a class="lab-open-link" href="labs.html?lab=horse-drinking#lab-stage">开始实验 →</a>
+        </article>
+
+        <article class="lab-card" data-stage="junior" data-lab-key="hand-in-hand">
+          <span class="lab-stage">初中 · 中考模型 · 交互沙盒</span>
+          <h3>手拉手与半角旋转实验室</h3>
+          <p>全周旋转共顶点等腰三角形观测全等与定交角，一键打破共顶点触发反例。</p>
+          <a class="lab-open-link" href="labs.html?lab=hand-in-hand#lab-stage">开始实验 →</a>
+        </article>
+
+        <article class="lab-card" data-stage="junior" data-lab-key="inscribed-circle">
+          <span class="lab-stage">初中 · 中考模型 · 交互沙盒</span>
+          <h3>圆周角与定弦定角隐圆画板</h3>
+          <p>拖动动点留下弧形点迹显形隐圆，联动圆心角与定点“一箭穿心”最值。</p>
+          <a class="lab-open-link" href="labs.html?lab=inscribed-circle#lab-stage">开始实验 →</a>
+        </article>
+
+        <!-- Senior Interactive Labs (7) -->
+        <article class="lab-card" data-stage="senior" data-lab-key="unit-circle-wave">
+          <span class="lab-stage">高中 · 必修第一册 · 交互沙盒</span>
+          <h3>单位圆与正余弦波形投影仪</h3>
+          <p>单位圆投影联动波形，双线同屏揭秘先平移再伸缩与先伸缩再平移的相位差。</p>
+          <a class="lab-open-link" href="labs.html?lab=unit-circle-wave#lab-stage">开始实验 →</a>
+        </article>
+
+        <article class="lab-card" data-stage="senior" data-lab-key="solid-cross-section">
+          <span class="lab-stage">高中 · 必修第二册 · 交互沙盒</span>
+          <h3>立体几何动态截面画板</h3>
+          <p>旋转 3D 正方体线框并拖动三棱动点，实时截出三角形、梯形、五边形与正六边形。</p>
+          <a class="lab-open-link" href="labs.html?lab=solid-cross-section#lab-stage">开始实验 →</a>
+        </article>
+
+        <article class="lab-card" data-stage="senior" data-lab-key="conic-eccentricity">
+          <span class="lab-stage">高中 · 选必一 · 交互沙盒</span>
+          <h3>圆锥曲线统一定义与离心率变形机</h3>
+          <p>单滑块连续驱动离心率 \(e\) 贯通圆、椭圆、抛物线与双曲线，实测焦准距比值。</p>
+          <a class="lab-open-link" href="labs.html?lab=conic-eccentricity#lab-stage">开始实验 →</a>
+        </article>
+
+        <article class="lab-card" data-stage="senior" data-lab-key="derivative">
+          <span class="lab-stage">高中 · 选必二 · 交互沙盒</span>
+          <h3>一点处的导数</h3>
+          <p>左右拖动动点逼近基点，对比平方与绝对值函数的割线斜率及尖点反例。</p>
+          <a class="lab-open-link" href="labs.html?lab=derivative#lab-stage">开始实验 →</a>
+        </article>
+
+        <article class="lab-card" data-stage="senior" data-lab-key="derivative-extrema">
+          <span class="lab-stage">高中 · 选必二 · 交互沙盒</span>
+          <h3>导数极值反例与切线放缩实验室</h3>
+          <p>对比驻点非极值与不可导极值反例，并交互验证指数与对数的经典切线放缩。</p>
+          <a class="lab-open-link" href="labs.html?lab=derivative-extrema#lab-stage">开始实验 →</a>
+        </article>
+
+        <article class="lab-card" data-stage="senior" data-lab-key="sequence-cobweb">
+          <span class="lab-stage">高中 · 选必二 · 交互沙盒</span>
+          <h3>数列递推蛛网图与不动点台</h3>
+          <p>蛛网折返与序列轨迹双联图直观展示吸引收敛、螺旋振荡、排斥发散与牛顿迭代。</p>
+          <a class="lab-open-link" href="labs.html?lab=sequence-cobweb#lab-stage">开始实验 →</a>
+        </article>
+
+        <article class="lab-card" data-stage="senior" data-lab-key="galton-normal">
+          <span class="lab-stage">高中 · 选必三 · 交互沙盒</span>
+          <h3>高尔顿板与二项逼近正态模拟台</h3>
+          <p>动画模拟小球逐层偏转落槽，直方图叠加二项标点与正态钟形曲线验证中心极限。</p>
+          <a class="lab-open-link" href="labs.html?lab=galton-normal#lab-stage">开始实验 →</a>
+        </article>
+
+        <!-- University Interactive Labs (4) -->
+        <article class="lab-card" data-stage="university" data-lab-key="limit">
+          <span class="lab-stage">本科 · 数学分析 · 交互沙盒</span>
+          <h3>函数在一点的极限</h3>
+          <p>调节 \(\varepsilon\) 误差带与 \(\delta\) 邻域，交换量词顺序并由解析算子报出精确反例点。</p>
+          <a class="lab-open-link" href="labs.html?lab=limit#lab-stage">开始实验 →</a>
+        </article>
+
+        <article class="lab-card" data-stage="university" data-lab-key="eigen">
+          <span class="lab-stage">本科 · 高等代数 · 交互沙盒</span>
+          <h3>矩阵的特征值与特征向量</h3>
+          <p>拖动向量并编辑矩阵四项，在旋转、剪切与投影变换中找出不变方向。</p>
+          <a class="lab-open-link" href="labs.html?lab=eigen#lab-stage">开始实验 →</a>
+        </article>
+
+        <article class="lab-card" data-stage="university" data-lab-key="relation">
+          <span class="lab-stage">本科 · 数理逻辑 · 交互沙盒</span>
+          <h3>等价关系</h3>
+          <p>点击关系矩阵同步改有向图，逐条检验自反、对称与传递性并补全最小闭包。</p>
+          <a class="lab-open-link" href="labs.html?lab=relation#lab-stage">开始实验 →</a>
+        </article>
+
+        <article class="lab-card" data-stage="university" data-lab-key="group">
+          <span class="lab-stage">本科 · 抽象代数 · 交互沙盒</span>
+          <h3>群</h3>
+          <p>交互编辑有限运算凯莱表，实时检出不结合三元组、缺逆元元素与非交换对。</p>
+          <a class="lab-open-link" href="labs.html?lab=group#lab-stage">开始实验 →</a>
+        </article>
+
+        <!-- 10 Unsealed Handcrafted Real-Completeness Lessons -->
+        <article class="lab-card" data-stage="university">
+          <span class="lab-stage">本科 · 实数完备性 · 精讲课</span>
+          <h3>最大元</h3>
+          <p>在动态数轴上对比闭区间与开区间端点，厘清最大元与上界的本质差异。</p>
+          <a class="lab-open-link" href="maximum.html">进入精讲 →</a>
+        </article>
+
+        <article class="lab-card" data-stage="university">
+          <span class="lab-stage">本科 · 实数完备性 · 精讲课</span>
+          <h3>上界</h3>
+          <p>拖动候选界值检验任意集合元素是否越界，通过反例构造判题强化全称量词。</p>
+          <a class="lab-open-link" href="upper-bound.html">进入精讲 →</a>
+        </article>
+
+        <article class="lab-card" data-stage="university">
+          <span class="lab-stage">本科 · 实数完备性 · 精讲课</span>
+          <h3>上确界</h3>
+          <p>向左微退任意 \(\varepsilon\) 捕获集合元素，交互验证最小上界的两条等价刻画。</p>
+          <a class="lab-open-link" href="supremum.html">进入精讲 →</a>
+        </article>
+
+        <article class="lab-card" data-stage="university">
+          <span class="lab-stage">本科 · 实数完备性 · 精讲课</span>
+          <h3>确界原理</h3>
+          <p>在数轴上寻找最左端上界，对比有理数集 \(\mathbb{Q}\) 缺失 \(\sqrt{2}\) 的经典反例。</p>
+          <a class="lab-open-link" href="lesson.html">进入精讲 →</a>
+        </article>
+
+        <article class="lab-card" data-stage="university">
+          <span class="lab-stage">本科 · 实数完备性 · 精讲课</span>
+          <h3>单调有界定理</h3>
+          <p>观察单调数列逼近上界的过程，并逐一撤去单调性或有界性条件检验失效。</p>
+          <a class="lab-open-link" href="monotone.html">进入精讲 →</a>
+        </article>
+
+        <article class="lab-card" data-stage="university">
+          <span class="lab-stage">本科 · 实数完备性 · 精讲课</span>
+          <h3>闭区间套定理</h3>
+          <p>逐步缩放二分法闭区间套锁定唯一公共点，并切换开区间套 \((0,1/n)\) 观察反例。</p>
+          <a class="lab-open-link" href="nested.html">进入精讲 →</a>
+        </article>
+
+        <article class="lab-card" data-stage="university">
+          <span class="lab-stage">本科 · 实数完备性 · 精讲课</span>
+          <h3>致密性定理</h3>
+          <p>从震荡有界数列中抽取收敛子列，动态直观理解博尔查诺–魏尔斯特拉斯定理。</p>
+          <a class="lab-open-link" href="subsequence.html">进入精讲 →</a>
+        </article>
+
+        <article class="lab-card" data-stage="university">
+          <span class="lab-stage">本科 · 实数完备性 · 精讲课</span>
+          <h3>柯西列</h3>
+          <p>输入任意起点 \(N\)，由反例判题器实时反算精确反例对 \((N,j)\)，配量词顺序卡。</p>
+          <a class="lab-open-link" href="cauchy-sequence.html">进入精讲 →</a>
+        </article>
+
+        <article class="lab-card" data-stage="university">
+          <span class="lab-stage">本科 · 实数完备性 · 精讲课</span>
+          <h3>柯西收敛准则</h3>
+          <p>无需预先知道极限值，仅凭尾部距离判定收敛，串联调和级数发散反例。</p>
+          <a class="lab-open-link" href="cauchy.html">进入精讲 →</a>
+        </article>
+
+        <article class="lab-card" data-stage="university">
+          <span class="lab-stage">本科 · 实数完备性 · 精讲课</span>
+          <h3>有限覆盖定理</h3>
+          <p>在闭区间 \([a,b]\) 上选取有限开子覆盖，验证撤掉闭性或有界性后的紧致性失效。</p>
+          <a class="lab-open-link" href="covering.html">进入精讲 →</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="lab-stage-section" id="lab-stage" aria-labelledby="lab-stage-title">
+      <div class="lab-stage-head">
+        <h2 id="lab-stage-title">在线交互沙盒</h2>
+      </div>
+      <nav id="lab-choices" aria-label="切换在线交互沙盒"></nav>
+      <section id="lab-workspace" aria-label="实验区"><p role="status">正在打开实验…</p></section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="site-footer-bar">
+        <a class="site-footer-brand-inline" href="index.html">
+          <strong>数学图志</strong>
+          <span lang="en">Math Atlas</span>
+        </a>
+        <nav class="site-footer-links" aria-label="页脚导航">
+          <a href="courses.html">课程</a>
+          <a href="universe.html">数学星图</a>
+          <a href="labs.html">实验室</a>
+          <a href="explore.html">探索</a>
+        </nav>
+        <a class="site-footer-note" href="LICENSE.txt">仅限非商业使用 · 许可条款</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const tabs = [...document.querySelectorAll("[data-lab-filter]")];
+      const cards = [...document.querySelectorAll("#labs-gallery .lab-card")];
+      const status = document.getElementById("labs-filter-status");
+      const activeLab = new URLSearchParams(location.search).get("lab") || "limit";
+
+      cards.forEach(card => {
+        if (card.dataset.labKey === activeLab) card.classList.add("is-active");
+      });
+
+      const labels = {
+        all: "共 37 项（27 套交互沙盒 · 10 节手写精讲）",
+        primary: "小学阶段共 7 项交互沙盒",
+        junior: "初中阶段共 9 项交互沙盒",
+        senior: "高中阶段共 7 项交互沙盒",
+        university: "本科阶段共 14 项（4 套交互沙盒 · 10 节手写精讲）"
+      };
+
+      tabs.forEach(tab => {
+        tab.addEventListener("click", () => {
+          const stage = tab.dataset.labFilter;
+          tabs.forEach(btn => btn.setAttribute("aria-pressed", String(btn === tab)));
+          cards.forEach(card => {
+            card.hidden = stage !== "all" && card.dataset.stage !== stage;
+          });
+          if (status) status.textContent = labels[stage] || "";
+        });
+      });
+    });
+  </script>
+</body>
+</html>

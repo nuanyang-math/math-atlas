@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F1F7F0">
+  <title>致密性定理 · 数学图志</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" href="assets/folio-seal.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="base.css?v=site-v3">
+  <link rel="stylesheet" href="site-shell.css?v=site-v3">
+  <link rel="stylesheet" href="lesson.css?v=cotton-gallery">
+  <link rel="stylesheet" href="theorems.css?v=cotton-gallery">
+  <link rel="stylesheet" href="course-menu.css?v=cotton-gallery">
+  <link rel="stylesheet" href="lesson-reader.css?v=cotton-gallery">
+  <script src="course-menu.js" defer></script>
+  <script src="lesson-reader.js" defer></script>
+  <script src="theorems.js?v=cotton-gallery" defer></script>
+  <link rel="stylesheet" href="site-math.css">
+  <script src="site-math.js" defer></script>
+  <script src="vendor/mathjax/tex-svg.js" defer></script>
+  <link rel="stylesheet" href="print.css">
+  <script src="site-shell.js?v=site-v3" defer></script>
+</head>
+<body class="lesson-page">
+  <a class="lesson-skip" href="#main">跳到正文</a>
+  <header class="site-header" data-site-header>
+    <div class="site-header-inner">
+      <a class="site-brand" href="index.html">
+        <span class="site-brand-mark" aria-hidden="true">数</span>
+        <span class="site-brand-text"><strong>数学图志</strong><small>Math Atlas</small></span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="courses.html" aria-current="location">课程</a>
+        <a href="universe.html">数学星图</a>
+        <a href="labs.html">实验室</a>
+        <a href="explore.html">探索</a>
+      </nav>
+      <div class="site-header-tools"></div>
+      <button type="button" class="site-menu-toggle" aria-label="打开菜单" aria-expanded="false" data-site-menu-toggle>☰</button>
+    </div>
+  </header>
+  <main id="main" class="shell lesson-main">
+    <div class="lesson-intro"><p class="lesson-crumb"><a href="index.html#levels">学段选择</a><span aria-hidden="true">/</span><a href="courses.html">本科课程</a><span aria-hidden="true">/</span>数学分析</p>
+      <h1>致密性定理</h1><p class="lesson-lead">一串数可以永远来回跳动。只要它始终有界，就能从中按原来的先后次序选出无穷多项，让选出的这一列收敛。</p>
+    </div>
+    <nav class="step-tabs" aria-label="本课学习顺序"><ol>
+      <li><a href="#experiment"><span aria-hidden="true">1</span>交互实验</a></li>
+      <li><a href="#principle"><span aria-hidden="true">2</span>定理与解释</a></li>
+      <li><a href="#check"><span aria-hidden="true">3</span>检查理解</a></li>
+    </ol></nav>
+    <section id="experiment" class="lesson-lab" aria-labelledby="lab-title">
+      <div class="lab-head"><h2 id="lab-title">从振荡数列中挑出一条子列</h2></div>
+      <div class="lab-workspace theorem-workspace">
+        <div class="lab-plot"><svg id="figure" data-figure="subsequence" viewBox="0 0 560 190" role="img" aria-label="从振荡数列中挑出一条子列"></svg><p class="plot-caption">横轴是原数列的项号。选中一种子列后，另一条支线会淡出。</p></div>
+        <div class="lab-readout"><p>观察 \(x_n=(-1)^n+\frac{1}{n}\)。切换保留的项，看看这两条点列各自靠近哪里。</p><div class="theorem-controls"><fieldset id="selection"><legend>保留哪些项？</legend><label><input type="radio" name="parity" value="all" checked><span>全部</span></label><label><input type="radio" name="parity" value="odd"><span>奇数项</span></label><label><input type="radio" name="parity" value="even"><span>偶数项</span></label></fieldset></div><p class="theorem-result" id="result" role="status">偶数项趋于 \(1\)，奇数项趋于 \(-1\)。</p></div>
+      </div>
+      <noscript><p>启用 JavaScript 即可操作图形。</p></noscript>
+    </section>
+    <div class="reading-layout">
+      <article class="lesson-article">
+        <section id="principle"><h2>有界数列中一定藏着什么？</h2><p class="theorem">每个有界实数列都有至少一个收敛子列。这个结论又称 Bolzano–Weierstrass 定理。</p><p>子列用严格递增的项号选取原来的项。取偶数项时，<span class="math">\(x_{2k}=1+\frac{1}{2k}\to 1\)</span>。取奇数项时，<span class="math">\(x_{2k-1}=-1+\frac{1}{2k-1}\to -1\)</span>。同一个数列可以有多个子列极限。</p><p>原数列在 \(1\) 和 \(-1\) 两处附近来回跳动，所以整体不收敛。仅凭观察图上的有限个点，也无法断定一般数列的无穷多个后续项会如何变化。本例可以借助通项式判断。</p><details><summary>怎样从有界性选出收敛子列？</summary><p>先取一个包含全部项的闭区间。把它平分，至少有一半含有无穷多项，保留这样的一半并重复。所得闭区间逐层嵌套，长度趋于零，因而夹住唯一一点。在每一层中挑一个项号比上次更大的项，选出的子列就趋于这个点。</p></details></section>
+        <section id="check"><h2>检查理解</h2><p>选出的子列极限一定等于原数列的某一项吗？</p><details><summary>查看解释</summary><p>未必。本例的偶数项都大于 \(1\)，却趋于 \(1\)。原数列甚至没有任何一项等于 \(1\)。</p></details></section>
+        <a class="lesson-back" href="courses.html">← 返回本科课程目录</a>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="site-footer-bar">
+        <a class="site-footer-brand-inline" href="index.html">
+          <strong>数学图志</strong>
+          <span lang="en">Math Atlas</span>
+        </a>
+        <nav class="site-footer-links" aria-label="页脚导航">
+          <a href="courses.html">课程</a>
+          <a href="universe.html">数学星图</a>
+          <a href="labs.html">实验室</a>
+          <a href="explore.html">探索</a>
+        </nav>
+        <a class="site-footer-note" href="LICENSE.txt">仅限非商业使用 · 许可条款</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

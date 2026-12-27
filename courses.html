@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F1F7F0">
+  <meta name="description" content="覆盖小学、初中、高中同步与拓展教材及大学数学核心课程，按章节学习、查看核心定理卡并探索互动实验。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="数学图志 · Math Atlas">
+  <meta property="og:title" content="同步课程 · 数学图志">
+  <meta property="og:description" content="覆盖小学至本科 26 册同步拓展教材与 21 门大学核心课，含每章核心结论与条件辨析卡片。">
+  <meta name="twitter:card" content="summary">
+  <title>同步课程 · 数学图志</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" href="assets/folio-seal.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="base.css?v=catalog-viewport">
+  <link rel="stylesheet" href="site-shell.css">
+  <link rel="stylesheet" href="library/reader.css?v=chapter-theorems">
+  <link rel="stylesheet" href="courses.css?v=chapter-theorems">
+  <link rel="stylesheet" href="site-math.css">
+  <link rel="stylesheet" href="print.css" media="print">
+  <script src="site-shell.js" defer></script>
+  <script src="library/study-state.js" defer></script>
+  <script src="library/books.js" defer></script>
+  <script src="library/editions.js" defer></script>
+  <script src="library/school-editions.js" defer></script>
+  <script src="library/course-branches.js" defer></script>
+  <script src="library/chapter-theorems.js" defer></script>
+  <script src="library/edition-navigation.js" defer></script>
+  <script src="library/lesson-supplements.js" defer></script>
+  <script src="library/export-notes.js" defer></script>
+  <script src="library/catalog.js?v=editions-v1" defer></script>
+  <script src="site-math.js?v=lazy-v1" defer></script>
+</head>
+<body class="catalog-page">
+  <a class="skip" href="#main">跳至课程目录</a>
+  <header class="site-header" data-site-header>
+    <div class="site-header-inner">
+      <a class="site-brand" href="index.html">
+        <span class="site-brand-mark" aria-hidden="true">数</span>
+        <span class="site-brand-text"><strong>数学图志</strong><small>Math Atlas</small></span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="courses.html" aria-current="page">课程</a>
+        <a href="universe.html">数学星图</a>
+        <a href="labs.html">实验室</a>
+        <a href="explore.html">探索</a>
+      </nav>
+      <div class="site-header-tools"></div>
+      <button type="button" class="site-menu-toggle" aria-label="打开菜单" aria-expanded="false" data-site-menu-toggle>☰</button>
+    </div>
+  </header>
+
+  <main id="main" class="shell catalog">
+    <div class="catalog-intro">
+      <div class="catalog-intro-top">
+        <div>
+          <nav class="catalog-path" aria-label="当前位置">
+            <a href="index.html">首页</a>
+            <span aria-hidden="true">/</span>
+            <a id="stage-nav" href="courses.html">本科课程</a>
+            <span aria-hidden="true">/</span>
+            <span id="catalog-level">本科</span>
+          </nav>
+          <h1>本科数学课程</h1>
+          <p id="catalog-summary">选择课程，按章节学习。也可以搜索定义、定理和方法。</p>
+        </div>
+        <a class="catalog-pin-link" href="app.html#recent">最近浏览</a>
+      </div>
+
+      <nav class="stage-tabs" aria-label="切换学段">
+        <a class="stage-tab" href="courses.html?level=primary" data-stage-pill="primary">小学 <small>1–6 年级 · 13 册</small></a>
+        <a class="stage-tab" href="courses.html?level=junior" data-stage-pill="junior">初中 <small>7–9 年级 · 7 册</small></a>
+        <a class="stage-tab" href="courses.html?level=senior" data-stage-pill="senior">高中 <small>必修 · 选必 · 压轴</small></a>
+        <a class="stage-tab" href="courses.html" data-stage-pill="university">本科 <small>21 门核心课</small></a>
+      </nav>
+    </div>
+
+    <aside class="catalog-index" aria-labelledby="course-index-title">
+      <h2 id="course-index-title">教材与课程</h2>
+      <nav id="book-choices" aria-label="选择课程"></nav>
+    </aside>
+
+    <section class="book-browser" aria-labelledby="browse-title">
+      <div class="catalog-controls">
+        <div class="book-section-head">
+          <h2 id="browse-title">章节目录</h2>
+          <a class="catalog-subtle-link" href="app.html#saved">我的收藏</a>
+        </div>
+        <div class="book-filters">
+          <label>搜索本课程<input id="topic-search" type="search" placeholder="输入名称、编号或章节"></label>
+          <label>学科方向<select id="field"><option value="">全部方向</option></select></label>
+          <label hidden>章节<select id="chapter"><option value="">全部章节</option></select></label>
+          <label>类型<select id="kind"><option value="">全部类型</option></select></label>
+          <label hidden>教材版本<select id="edition-select"></select></label>
+        </div>
+      </div>
+      <p id="matches" role="status">正在读取课程目录…</p>
+      <p id="book-error" role="alert"></p>
+      <div id="book-results"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="site-footer-bar">
+        <a class="site-footer-brand-inline" href="index.html">
+          <strong>数学图志</strong>
+          <span lang="en">Math Atlas</span>
+        </a>
+        <nav class="site-footer-links" aria-label="页脚导航">
+          <a href="courses.html">课程</a>
+          <a href="universe.html">数学星图</a>
+          <a href="labs.html">实验室</a>
+          <a href="explore.html">探索</a>
+        </nav>
+        <a class="site-footer-note" href="LICENSE.txt">仅限非商业使用 · 许可条款</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(location.search);
+      const bookChoices = document.getElementById("book-choices");
+      const activeLevel = bookChoices?.dataset.level || params.get("level") || "university";
+      document.querySelectorAll("[data-stage-pill]").forEach(pill => {
+        if (pill.dataset.stagePill === activeLevel) pill.setAttribute("aria-current", "page");
+        else pill.removeAttribute("aria-current");
+      });
+    });
+  </script>
+</body>
+</html>

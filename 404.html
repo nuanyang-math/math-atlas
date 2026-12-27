@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F1F7F0">
+  <meta name="description" content="未找到该页面，返回数学图志继续浏览同步课程、互动实验室或三维数学星图。">
+  <title>页面未找到 · 数学图志</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" href="assets/folio-seal.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="base.css?v=site-v3">
+  <link rel="stylesheet" href="site-shell.css?v=site-v3">
+  <link rel="stylesheet" href="print.css">
+  <script defer src="site-shell.js?v=site-v3"></script>
+  <style>
+    .notfound-wrap {
+      min-height: calc(100svh - 160px);
+      display: grid;
+      place-items: center;
+      padding-block: clamp(40px, 8vw, 96px);
+    }
+    .notfound-card {
+      width: min(560px, 100%);
+      padding: clamp(28px, 4vw, 44px);
+      border-radius: var(--radius-lg);
+      background: var(--surface-card);
+      border: 1px solid var(--border-hairline);
+      text-align: left;
+    }
+    .notfound-code {
+      display: inline-block;
+      margin: 0 0 10px;
+      font-family: var(--math);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--brand-blue);
+    }
+    .notfound-card h1 {
+      margin: 0 0 10px;
+      font-family: var(--serif);
+      font-size: clamp(26px, 3.2vw, 34px);
+      font-weight: 750;
+      line-height: 1.25;
+      color: var(--ink-deep);
+    }
+    .notfound-card p {
+      margin: 0 0 24px;
+      font-size: 15px;
+      line-height: 1.72;
+      color: var(--ink-muted);
+    }
+    .notfound-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .notfound-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 13.5px;
+    }
+    .notfound-links a {
+      color: var(--brand-blue);
+      text-decoration: none;
+      font-weight: 550;
+    }
+    .notfound-links a:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要内容</a>
+
+  <header class="site-header" data-site-header>
+    <div class="site-header-inner">
+      <a class="site-brand" href="index.html">
+        <span class="site-brand-mark" aria-hidden="true">数</span>
+        <span class="site-brand-text"><strong>数学图志</strong><small>Math Atlas</small></span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="courses.html">课程</a>
+        <a href="universe.html">数学星图</a>
+        <a href="labs.html">实验室</a>
+        <a href="explore.html">探索</a>
+      </nav>
+      <div class="site-header-tools"></div>
+      <button type="button" class="site-menu-toggle" aria-label="打开菜单" aria-expanded="false" data-site-menu-toggle>☰</button>
+    </div>
+  </header>
+
+  <main id="main" class="shell notfound-wrap">
+    <section class="notfound-card" aria-labelledby="notfound-title">
+      <p class="notfound-code">404 · NOT FOUND</p>
+      <h1 id="notfound-title">没有找到这页数学内容</h1>
+      <p>链接地址可能已变更或输入有误。你可以直接唤起全站瞬时搜索定位知识点，或返回首页、同步课程与三维数学星图继续探索。</p>
+
+      <div class="notfound-actions">
+        <button type="button" class="site-btn-primary site-btn-lg" data-cmd-trigger>搜索全站知识点 (⌘K)</button>
+        <a class="site-btn-secondary site-btn-lg" href="index.html">返回首页</a>
+      </div>
+
+      <nav class="notfound-links" aria-label="常用入口">
+        <a href="courses.html">同步课程目录 →</a>
+        <a href="universe.html">三维数学星图 →</a>
+        <a href="labs.html">互动实验室 →</a>
+        <a href="explore.html">知识探索 →</a>
+      </nav>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="site-footer-bar">
+        <a class="site-footer-brand-inline" href="index.html">
+          <strong>数学图志</strong>
+          <span lang="en">Math Atlas</span>
+        </a>
+        <nav class="site-footer-links" aria-label="页脚导航">
+          <a href="courses.html">课程</a>
+          <a href="universe.html">数学星图</a>
+          <a href="labs.html">实验室</a>
+          <a href="explore.html">探索</a>
+        </nav>
+        <a class="site-footer-note" href="LICENSE.txt">仅限非商业使用 · 许可条款</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

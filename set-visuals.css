@@ -1,0 +1,39 @@
+.set-visual {
+  --sv-paper: var(--surface);
+  --sv-ink: var(--ink);
+  --sv-mid: var(--plot-secondary);
+  --sv-axis: var(--plot-axis);
+  --sv-note: var(--muted);
+  --sv-alert: var(--plot-amber);
+  --sv-area: var(--wash);
+  --sv-warn-area: var(--pale);
+  min-width: 0;
+  max-width: 800px;
+  margin: 17px 0 20px;
+  padding: 8px 14px 10px;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 7px 7px 0;
+  background-color: var(--sv-paper);
+}
+.set-visual > svg {
+  display: block;
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  margin-inline: auto;
+  overflow: visible;
+}
+.set-visual > svg > text {
+  font: 14px Georgia, "Cambria Math", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+}
+.set-visual figcaption {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font: 14px/1.65 var(--sans);
+  text-wrap: pretty;
+}
+.lesson-intro .set-visual { margin-block: 12px; }
+@media (max-width: 560px) {
+  .set-visual { margin-block: 12px; padding: 7px 6px 8px; }
+  .set-visual figcaption { padding-inline: 3px; font-size: 13px; }
+}

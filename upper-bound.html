@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#F1F7F0">
+  <title>上界 · 数学图志</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" href="assets/folio-seal.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="base.css?v=site-v3">
+  <link rel="stylesheet" href="site-shell.css?v=site-v3">
+  <link rel="stylesheet" href="lesson.css?v=cotton-gallery">
+  <link rel="stylesheet" href="definitions.css?v=cotton-gallery">
+  <link rel="stylesheet" href="course-menu.css?v=cotton-gallery">
+  <link rel="stylesheet" href="lesson-reader.css?v=cotton-gallery">
+  <link rel="stylesheet" href="set-visuals.css?v=cotton-gallery">
+  <script src="course-menu.js" defer></script>
+  <script src="lesson-reader.js" defer></script>
+  <script src="library/palette.js?v=cotton-gallery" defer></script>
+  <script src="definitions.js?v=cotton-gallery" defer></script>
+  <script src="set-visuals.js" defer></script>
+  <link rel="stylesheet" href="site-math.css">
+  <script src="site-math.js" defer></script>
+  <script src="vendor/mathjax/tex-svg.js" defer></script>
+  <link rel="stylesheet" href="print.css">
+  <script src="site-shell.js?v=site-v3" defer></script>
+</head>
+<body class="lesson-page" data-concept="upper-bound">
+  <a class="lesson-skip" href="#main">跳到正文</a>
+  <header class="site-header" data-site-header>
+    <div class="site-header-inner">
+      <a class="site-brand" href="index.html">
+        <span class="site-brand-mark" aria-hidden="true">数</span>
+        <span class="site-brand-text"><strong>数学图志</strong><small>Math Atlas</small></span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="courses.html" aria-current="location">课程</a>
+        <a href="universe.html">数学星图</a>
+        <a href="labs.html">实验室</a>
+        <a href="explore.html">探索</a>
+      </nav>
+      <div class="site-header-tools"></div>
+      <button type="button" class="site-menu-toggle" aria-label="打开菜单" aria-expanded="false" data-site-menu-toggle>☰</button>
+    </div>
+  </header>
+  <main class="shell lesson-main" id="main">
+    <header class="reader-heading">
+      <p class="lesson-crumb"><a href="courses.html">本科课程</a><span aria-hidden="true">/</span>数学分析<span aria-hidden="true">/</span>概念定义</p>
+      <h1>上界</h1>
+    </header>
+    <nav class="step-tabs" aria-label="本课学习顺序"><ol>
+      <li><a href="#question"><span aria-hidden="true">1</span>问题引入</a></li>
+      <li><a href="#experiment"><span aria-hidden="true">2</span>猜想与实验</a></li>
+      <li><a href="#definition"><span aria-hidden="true">3</span>正式定义</a></li>
+      <li><a href="#reason"><span aria-hidden="true">4</span>示范推理</a></li>
+      <li><a href="#boundary"><span aria-hidden="true">5</span>反例辨析</a></li>
+      <li><a href="#transfer"><span aria-hidden="true">6</span>独立迁移</a></li>
+    </ol></nav>
+    <section class="reader-question" id="question">
+      <span class="step-label">第 1 步 · 问题引入</span>
+      <h2>怎样挡住所有读数？</h2>
+      <p class="lesson-lead">温度记录仪测得 \(-2\)、\(1\)、\(3 \,{}^{\circ}\mathrm{C}\)。只有读数<strong>超过</strong>阈值时才会亮灯。阈值设在哪里，才能让这三次读数都不触发提示？</p>
+      <p>把读数放到数轴上，把阈值画成一条竖线。试着说明什么时候所有点都没有越线，什么时候只用一个点就能推翻这个判断。</p>
+    </section>
+    <section class="lesson-lab" id="experiment" aria-labelledby="lab-title">
+      <div class="lab-head"><div><span class="step-label">第 2 步 · 猜想与实验</span><h2 id="lab-title">标记停在 \(3\) 和 \(3.5\)，结果会一样吗？</h2></div></div>
+      <form class="concept-check">
+        <fieldset>
+          <legend>先预测。把阈值 \(M\) 分别设为 \(3\) 和 \(3.5\)，哪个能让三个读数都不越线？</legend>
+          <label><input type="radio" name="prediction" data-feedback="\(3\) 和最右侧的读数重合，读数没有超过 \(3\)。再把阈值推到 \(3.5\)，三个点仍然都在竖线左边。"><span>只有 \(3.5\) 可以，\(3\) 与一个读数重合了。</span></label>
+          <label><input type="radio" name="prediction" data-correct data-feedback="两者都可以。标记放在 \(3\) 上时允许相等，移到 \(3.5\) 时三个点仍然没有越线。"><span>\(3\) 和 \(3.5\) 都可以。</span></label>
+          <label><input type="radio" name="prediction" data-feedback="阈值可以单独设定，它可以落在两个刻度之间。把滑块移到 \(3.5\)，逐一检查三个点的位置。"><span>只有 \(3\) 可以，\(3.5\) 没有出现在记录里。</span></label>
+        </fieldset>
+        <button type="submit">核对判断</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <div class="lab-workspace">
+        <div class="lab-plot">
+          <div class="lab-plot-head"><span class="set-formula" id="set-formula">\(A = \{-2, 1, 3\}\)</span></div>
+          <canvas class="definition-figure" role="img" aria-label="实心点表示集合中的数，竖线标出候选值 M。"></canvas>
+          <p class="plot-caption">先把竖线移到 \(3\)，再向右移动半格。接着试试 \(2.5\)，指出哪一个点越过了线。</p>
+        </div>
+        <div class="lab-readout">
+          <div class="adjust-box"><label class="slider-label" for="adjust"><span>候选值 \(M\)</span> <output id="current" for="adjust">\(2\)</output></label>
+            <input id="adjust" type="range" min="-3" max="5" step="0.5" value="2">
+            <div class="range-ends" aria-hidden="true"><span>\(-3\)</span><span>\(5\)</span></div></div>
+          <p class="lab-decision" id="feedback" role="status" aria-live="polite">\(2\) 不是上界，因为集合中的 \(3\) 大于 \(2\)。</p>
+        </div>
+      </div>
+    </section>
+    <div class="reading-layout">
+      <article class="lesson-article">
+        <section id="definition">
+          <span class="step-label">第 3 步 · 正式定义</span><h2>“都没有越线”怎样写？</h2>
+          <p class="theorem">设 <span class="math">\(A \subseteq \mathbb{R}\)，\(M \in \mathbb{R}\)</span>。若 <span class="math">\(\forall x \in A\)，\(x \leq M\)</span>，就称 <span class="math">\(M\)</span> 为集合 <span class="math">\(A\)</span> 的一个<strong>上界</strong>。</p>
+          <p>先固定一个实数 <span class="math">\(M\)</span>，再让 <span class="math">\(x\)</span> 遍历集合。符号 <span class="math">\(\forall\)</span> 要求每个元素都通过检查，<span class="math">\(\leq\)</span> 允许元素正好落在界线上。定义只要求 <span class="math">\(M \in \mathbb{R}\)</span>，所以候选值可以取自集合外。</p>
+          <p>反驳时只需给出一个见证，即找到 <span class="math">\(x \in A\)</span> 且 <span class="math">\(x &gt; M\)</span>。例如在实验里检验 <span class="math">\(M = 2.5\)</span>，取 <span class="math">\(x = 3\)</span> 就够了。</p>
+        </section>
+        <section id="reason">
+          <span class="step-label">第 4 步 · 示范推理</span><h2>无限多个数，怎样一次检查完？</h2>
+          <p>令 <span class="math">\(B = \{6 - (t - 2)^{2} \mid t \in \mathbb{R}\}\)</span>。每选一个实数 <span class="math">\(t\)</span>，就能算出一个集合里的数。试证 \(6\) 是 <span class="math">\(B\)</span> 的上界。</p>
+          <ol>
+            <li>任取 <span class="math">\(x \in B\)</span>。由集合的写法，存在实数 <span class="math">\(t\)</span>，使 <span class="math">\(x = 6 - (t - 2)^{2}\)</span>。</li>
+            <li>实数的平方总是非负的，故 <span class="math">\((t - 2)^{2} \geq 0\)</span>。从 \(6\) 中减去它，得到 <span class="math">\(x \leq 6\)</span>。</li>
+            <li>推导对任意选定的 <span class="math">\(x \in B\)</span> 都成立，因此 \(6\) 是上界。取 <span class="math">\(t = 2\)</span> 时恰有 <span class="math">\(x = 6\)</span>，也符合定义。</li>
+          </ol>
+        </section>
+        <section id="boundary">
+          <span class="step-label">第 5 步 · 反例辨析</span><h2>把减号改成加号，\(6\) 还守得住吗？</h2>
+          <p>只改刚才式子里的一个运算符，得到 <span class="math">\(C = \{6 + (t - 2)^{2} \mid t \in \mathbb{R}\}\)</span>。仍取 <span class="math">\(t = 2\)</span> 会得到 \(6\)。仅凭这个相等的例子，能认定 \(6\) 是上界吗？先试着构造一个越线的值。</p>
+          <details><summary>核对一个反例</summary><p>取 <span class="math">\(t = 3\)</span>，得到 <span class="math">\(x = 6 + 1^{2} = 7\)</span>。它属于 <span class="math">\(C\)</span>，却大于 \(6\)，所以 \(6\) 失去了上界资格。此前取到的 \(6\) 只说明一个元素通过了检查。</p></details>
+        </section>
+        <section id="transfer">
+          <span class="step-label">第 6 步 · 独立迁移</span><h2>能找齐这个集合的全部上界吗？</h2>
+          <p>取 <span class="math">\(D = \{\frac{n}{n+1} \mid n = 1, 2, 3, \ldots \}\)</span>。先改写分式，再思考一个小于 \(1\) 的候选值会不会被后面的项超过。</p>
+          <form class="concept-check">
+            <fieldset>
+              <legend>哪些实数恰好是 \(D\) 的全部上界？</legend>
+              <label><input type="radio" name="transfer" data-feedback="把 \(0.99\) 当候选值，取 \(n = 100\)，就有 \(\frac{100}{101} &gt; 0.99\)。前面若干项都较小，仍可能在后面发现越线的一项。"><span>所有大于或等于 \(0.99\) 的数。</span></label>
+              <label><input type="radio" name="transfer" data-feedback="逐项检查候选值 \(1\)。每个 \(\frac{n}{n+1}\) 都小于 \(1\)，因此 \(1\) 本身也应该算进去。"><span>所有严格大于 \(1\) 的数。</span></label>
+              <label><input type="radio" name="transfer" data-correct data-feedback="正确。每一项都小于 \(1\)，所以 \(1\) 和更大的数都可以。对于任何 \(M &lt; 1\)，只要让 \(\frac{1}{n+1}\) 小于 \(1 - M\)，就得到大于 \(M\) 的一项。"><span>所有大于或等于 \(1\) 的数。</span></label>
+            </fieldset>
+            <button type="submit">核对判断</button>
+            <p class="check-result" role="status"></p>
+          </form>
+          <details><summary>核对完整理由</summary><p>恒有 <span class="math">\(\frac{n}{n+1} = 1 - \frac{1}{n+1} &lt; 1\)</span>，因此任取 <span class="math">\(M \geq 1\)</span> 都是上界。反过来，若 <span class="math">\(M &lt; 1\)</span>，就可以选正整数 <span class="math">\(n\)</span> 使 <span class="math">\(n + 1 &gt; \frac{1}{1-M}\)</span>。这时 <span class="math">\(\frac{1}{n+1} &lt; 1 - M\)</span>，所以 <span class="math">\(\frac{n}{n+1} &gt; M\)</span>。两边合起来，上界恰好构成区间 <span class="math">\([1, +\infty)\)</span>。</p></details>
+        <nav class="definition-links" aria-label="相关学习页"><a href="supremum.html">后续定义 · 上确界</a><a href="maximum.html">后续定义 · 最大元</a></nav>
+        </section>
+
+        <a class="lesson-back" href="courses.html">← 返回本科课程</a>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="site-footer-bar">
+        <a class="site-footer-brand-inline" href="index.html">
+          <strong>数学图志</strong>
+          <span lang="en">Math Atlas</span>
+        </a>
+        <nav class="site-footer-links" aria-label="页脚导航">
+          <a href="courses.html">课程</a>
+          <a href="universe.html">数学星图</a>
+          <a href="labs.html">实验室</a>
+          <a href="explore.html">探索</a>
+        </nav>
+        <a class="site-footer-note" href="LICENSE.txt">仅限非商业使用 · 许可条款</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

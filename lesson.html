@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F1F7F0">
+  <meta name="description" content="在同一把数轴上观察集合与它的所有上界，移动候选值，理解确界原理保证了什么。">
+  <title>确界原理 · 数学图志</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" href="assets/folio-seal.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="base.css?v=site-v3">
+  <link rel="stylesheet" href="site-shell.css?v=site-v3">
+  <link rel="stylesheet" href="principle.css?v=cotton-gallery">
+  <link rel="stylesheet" href="course-menu.css?v=cotton-gallery">
+  <link rel="stylesheet" href="lesson-reader.css?v=cotton-gallery">
+  <script src="course-menu.js" defer></script>
+  <script src="lesson-reader.js" defer></script>
+  <script src="lesson.js" defer></script>
+  <link rel="stylesheet" href="site-math.css">
+  <script src="site-math.js" defer></script>
+  <script src="vendor/mathjax/tex-svg.js" defer></script>
+  <link rel="stylesheet" href="print.css">
+  <script src="site-shell.js?v=site-v3" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳至确界原理</a>
+  <header class="site-header" data-site-header>
+    <div class="site-header-inner">
+      <a class="site-brand" href="index.html">
+        <span class="site-brand-mark" aria-hidden="true">数</span>
+        <span class="site-brand-text"><strong>数学图志</strong><small>Math Atlas</small></span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="courses.html" aria-current="location">课程</a>
+        <a href="universe.html">数学星图</a>
+        <a href="labs.html">实验室</a>
+        <a href="explore.html">探索</a>
+      </nav>
+      <div class="site-header-tools"></div>
+      <button type="button" class="site-menu-toggle" aria-label="打开菜单" aria-expanded="false" data-site-menu-toggle>☰</button>
+    </div>
+  </header>
+  <main class="shell principle-page" id="main">
+    <nav class="trail" aria-label="面包屑"><a href="courses.html">本科课程</a><span>/</span>数学分析<span>/</span>实数系</nav>
+    <div class="principle-intro">
+      <div><h1>确界原理</h1><p class="opening">一群数有许多上界。把这些上界也画出来，它们一定有一个最左端的点吗？</p></div>
+      <blockquote><span>定理</span><p>每个<span class="condition">非空</span>且<span class="condition">有上界</span>的实数集，都有一个实数作为它的最小上界。</p></blockquote>
+    </div>
+    <nav class="step-tabs" aria-label="本课学习顺序"><ol>
+      <li><a href="#experiment"><span aria-hidden="true">1</span>数轴实验</a></li>
+      <li><a href="#meaning"><span aria-hidden="true">2</span>定理解释</a></li>
+      <li><a href="#domains"><span aria-hidden="true">3</span>检验条件</a></li>
+    </ol></nav>
+    <section class="instrument" id="experiment" aria-labelledby="experiment-title">
+      <div class="instrument-head">
+        <h2 id="experiment-title">找出最左边的上界</h2>
+        <fieldset class="switch"><legend class="sr">选择集合</legend>
+          <label><input type="radio" name="example" value="interval" checked><span>连续区间</span></label>
+          <label><input type="radio" name="example" value="sequence"><span>离散点集</span></label>
+        </fieldset>
+      </div>
+      <div class="experiment-grid">
+        <div class="graph-pane">
+          <div class="set-line"><strong id="set-expression">\(A=[0,1)\)</strong><span id="set-note">包含 \(0\)，右端点 \(1\) 不属于集合。</span></div>
+          <div class="diagram" id="diagram">
+            <div class="row-names" aria-hidden="true"><span>集合 \(A\)</span><span>所有上界</span></div>
+            <div class="drawing" id="drawing" aria-hidden="true" style="--boundary:66.6667%;--u:53.3333%">
+              <div class="lane elements"></div><div class="interval-ink" id="interval-ink"></div>
+              <div id="dots"></div><i class="origin" id="origin"></i><i class="open-end"></i>
+              <div class="lane bounds"></div><div class="bounds-ink"></div><i class="closed-end"></i>
+              <div class="scale-line"></div><div id="ticks"></div>
+              <div class="needle"><b id="needle-label">\(u=0.8\)</b></div>
+              <div class="witness" id="witness" style="left:60%"></div>
+            </div>
+          </div>
+          <p class="graph-hint" id="diagram-note">上下两行共用一把刻度。空心端点不取，实心端点取到。</p>
+          <div class="adjust"><label for="candidate">移动竖线 <i>\(u\)</i></label><input id="candidate" type="range" min="0" max="1.5" step="0.01" value="0.8" aria-valuetext="0.8"><output for="candidate" id="candidate-value">\(0.8\)</output></div>
+        </div>
+        <div class="observation">
+          <div class="live-observation" aria-live="polite" aria-atomic="true">
+            <span class="read-label">在这个位置</span>
+            <h3 id="verdict">还有元素越过竖线</h3>
+            <p id="evidence-math" class="evidence-math">\(0.8\lt 0.9\lt 1\)</p>
+            <p id="explanation">\(0.9\) 属于 \(A\)，却比 \(0.8\) 大。图中的菱形标出了这个反例。</p>
+          </div>
+          <div class="presets"><span>比较三个位置</span><div id="presets">
+            <button type="button" data-offset="-20">\(0.8\)</button><button type="button" data-offset="0">\(1\)</button><button type="button" data-offset="20">\(1.2\)</button>
+          </div></div>
+        </div>
+      </div>
+      <noscript><p class="fallback">启用 JavaScript 可拖动竖线。对 \([0,1)\)，\(0.8\) 会漏掉集合中的 \(0.9\)，\(1.2\) 左边还有上界 \(1.1\)。全部上界组成 \([1,+\infty)\)，其中最小的数是 \(1\)。</p></noscript>
+    </section>
+    <div class="lesson-reading">
+
+      <article>
+        <section class="prose" id="meaning" aria-labelledby="meaning-title"><h2 id="meaning-title">定理保证了什么？</h2>
+          <p>以 <i>\(A=[0,1)\)</i> 为例。上面一行在 \(1\) 处是空心的，下面一行却是实心的。因为 \(1\) 虽然不属于 <i>\(A\)</i>，却能挡住 <i>\(A\)</i> 里的每一个数。只要向左挪一点，就会有集合里的数超过它。</p>
+          <details><summary>“只要向左挪一点”怎样说得严格？</summary><p>任取 <i>\(t\lt 1\)</i>。如果 <i>\(t\lt 0\)</i>，集合中的 \(0\) 就超过了它；如果 <i>\(0\le t\lt 1\)</i>，取 <i>\(x=\frac{t+1}{2}\)</i>，便有 <i>\(t\lt x\lt 1\)</i>。因此，每个小于 \(1\) 的候选值都会漏掉至少一个元素。</p></details>
+          <p>这个例子的边界可以直接看出来。确界原理适用于<strong>任意非空、有上界的实数集</strong>。即使我们还算不出边界，只要验证这两个条件，就可以把它记作 <i>\(s=\sup A\)</i>，并把它当作一个确实存在的实数使用。</p>
+          <div class="application"><h3>换一个看不出边界的集合</h3>
+            <p>取 <span class="app-set">\(B=\{\,x\ge 0\mid x^{5}+x\lt 3\,\}\)</span>。不解方程，你能断定 <i>\(B\)</i> 有上确界吗？</p>
+            <details><summary>检查定理的两个条件</summary><p><strong>非空。</strong>代入 \(0\) 得到 \(0\lt 3\)，所以 <i>\(0\in B\)</i>。</p><p><strong>有上界。</strong>只要 <i>\(x\ge 2\)</i>，就有 <i>\(x^{5}+x\ge 34\)</i>，因此 \(2\) 是 <i>\(B\)</i> 的一个上界。</p><p>这就足以断定 <i>\(\sup B\)</i> 存在。我们用到的 \(2\) 只是一个方便验证的上界，定理允许我们暂时不知道最小上界的数值。</p></details>
+          </div>
+        <aside class="related"><h2>先修定义</h2><a href="upper-bound.html">上界</a><a href="supremum.html">上确界</a><a class="back-catalog" href="courses.html">课程目录</a></aside>
+        </section>
+        <section class="prose hypotheses" id="domains" aria-labelledby="conditions-title">
+          <h2 id="conditions-title">为什么要有这些条件？</h2>
+          <p>选一个条件拿掉，看看“最小上界一定存在”在哪一步失效。</p>
+          <fieldset class="condition-picks"><legend class="sr">选择要改变的条件</legend>
+            <label><input name="condition" type="radio" value="empty" checked><span>让集合为空</span></label>
+            <label><input name="condition" type="radio" value="unbounded"><span>让集合没有上界</span></label>
+            <label><input name="condition" type="radio" value="rational"><span>只在有理数中寻找</span></label>
+          </fieldset>
+          <div class="condition-result" aria-live="polite"><h3 id="condition-heading">空集的每个实数上界，都还能再小。</h3><p id="condition-detail">空集中没有元素能超过候选值，所以每个实数都是它的上界。无论选哪个实数 \(u\)，\(u-1\) 仍然是上界。全体实数没有最小的一个。</p></div>
+        </section>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="site-footer-bar">
+        <a class="site-footer-brand-inline" href="index.html">
+          <strong>数学图志</strong>
+          <span lang="en">Math Atlas</span>
+        </a>
+        <nav class="site-footer-links" aria-label="页脚导航">
+          <a href="courses.html">课程</a>
+          <a href="universe.html">数学星图</a>
+          <a href="labs.html">实验室</a>
+          <a href="explore.html">探索</a>
+        </nav>
+        <a class="site-footer-note" href="LICENSE.txt">仅限非商业使用 · 许可条款</a>
+      </div>
+    </div>
+  </footer>
+</body></html>

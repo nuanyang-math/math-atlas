@@ -1,0 +1,15 @@
+{
+  "name": "math-atlas-web",
+  "version": "1.0.0",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE.txt",
+  "description": "数学图志（Math Atlas）：覆盖小学至大学本科与研究前沿的互动数学图册与三维知识星图",
+  "scripts": {
+    "check": "node .atlas-book-check/audit.cjs && node .atlas-book-check/exploration.cjs && node .atlas-book-check/study-math.cjs && node .atlas-book-check/chapter-theorems.cjs && node .atlas-book-check/universe-model.cjs && node .atlas-book-check/remaining-batches.cjs",
+    "build:data": "node scripts/build-data.mjs",
+    "build:sky": "node .atlas-book-check/build-universe-sky.cjs",
+    "check:public": "node .atlas-book-check/public-site.cjs",
+    "build:seo": "node scripts/build-seo.mjs",
+    "build": "node scripts/build.mjs"
+  }
+}

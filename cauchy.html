@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F1F7F0">
+  <title>柯西收敛准则 · 数学图志</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" href="assets/folio-seal.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="base.css?v=site-v3">
+  <link rel="stylesheet" href="site-shell.css?v=site-v3">
+  <link rel="stylesheet" href="lesson.css?v=cotton-gallery">
+  <link rel="stylesheet" href="theorems.css?v=cotton-gallery">
+  <link rel="stylesheet" href="course-menu.css?v=cotton-gallery">
+  <link rel="stylesheet" href="lesson-reader.css?v=cotton-gallery">
+  <script src="course-menu.js" defer></script>
+  <script src="lesson-reader.js" defer></script>
+  <script src="theorems.js?v=cotton-gallery" defer></script>
+  <link rel="stylesheet" href="site-math.css">
+  <script src="site-math.js" defer></script>
+  <script src="vendor/mathjax/tex-svg.js" defer></script>
+  <link rel="stylesheet" href="print.css">
+  <script src="site-shell.js?v=site-v3" defer></script>
+</head>
+<body class="lesson-page">
+  <a class="lesson-skip" href="#main">跳到正文</a>
+  <header class="site-header" data-site-header>
+    <div class="site-header-inner">
+      <a class="site-brand" href="index.html">
+        <span class="site-brand-mark" aria-hidden="true">数</span>
+        <span class="site-brand-text"><strong>数学图志</strong><small>Math Atlas</small></span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="courses.html" aria-current="location">课程</a>
+        <a href="universe.html">数学星图</a>
+        <a href="labs.html">实验室</a>
+        <a href="explore.html">探索</a>
+      </nav>
+      <div class="site-header-tools"></div>
+      <button type="button" class="site-menu-toggle" aria-label="打开菜单" aria-expanded="false" data-site-menu-toggle>☰</button>
+    </div>
+  </header>
+  <main id="main" class="shell lesson-main">
+    <div class="lesson-intro"><p class="lesson-crumb"><a href="index.html#levels">学段选择</a><span aria-hidden="true">/</span><a href="courses.html">本科课程</a><span aria-hidden="true">/</span>数学分析</p>
+      <h1>柯西收敛准则</h1><p class="lesson-lead">能让后面的项彼此任意靠近，是否就一定有一个数在等着它们？在实数中，答案是肯定的。</p>
+      <p class="theorem-prerequisite">先修概念　<a href="cauchy-sequence.html">柯西列</a></p>
+    </div>
+    <nav class="step-tabs" aria-label="本课学习顺序"><ol>
+      <li><a href="#experiment"><span aria-hidden="true">1</span>交互实验</a></li>
+      <li><a href="#principle"><span aria-hidden="true">2</span>定理与解释</a></li>
+      <li><a href="#check"><span aria-hidden="true">3</span>检查理解</a></li>
+    </ol></nav>
+    <section id="experiment" class="lesson-lab" aria-labelledby="lab-title">
+      <div class="lab-head"><h2 id="lab-title">把尾部的距离压到要求以内</h2></div>
+      <div class="lab-workspace theorem-workspace">
+        <div class="lab-plot"><svg id="figure" data-figure="cauchy" viewBox="0 0 560 190" role="img" aria-label="把尾部的距离压到要求以内"></svg><p class="plot-caption">横轴是项号 \(n\)。深色点是从 \(N\) 开始的项，浅紫带标出这些项的取值范围。</p></div>
+        <div class="lab-readout"><p>观察 \(x_n=3+\frac{(-1)^n}{n}\)。选一个误差 \(\varepsilon\)，找出从哪一项起，后面任意两项都相距小于 \(\varepsilon\)。</p><div class="theorem-controls"><label for="epsilon">允许的距离 \(\varepsilon\)</label><select id="epsilon"><option value="1">\(1\)</option><option value="0.5" selected>\(\frac{1}{2}\)</option><option value="0.25">\(\frac{1}{4}\)</option><option value="0.125">\(\frac{1}{8}\)</option></select></div><p class="theorem-result" id="result" role="status">取 \(\varepsilon=\frac{1}{2}\)，从第 \(5\) 项起，任意两项间距都不超过 \(\frac{2}{5}\)。</p></div>
+      </div>
+      <noscript><p>启用 JavaScript 即可操作图形。</p></noscript>
+    </section>
+    <div class="reading-layout">
+      <article class="lesson-article">
+        <section id="principle"><h2>怎样在不知道极限时判定收敛？</h2><p class="theorem">一个实数列收敛，当且仅当它是柯西列。</p><p>使用准则时，可以先直接估计两项之差。实验中的常数 \(3\) 会在相减时抵消，所以只要 <span class="math">\(m,n\ge N\)</span>，就有 <span class="math">\(\lvert x_m-x_n\rvert\le\frac{1}{m}+\frac{1}{n}\le\frac{2}{N}\)</span>。选取 <span class="math">\(N\gt\frac{2}{\varepsilon}\)</span> 即可，这个选择足够有效，也允许比实际需要更保守。</p><p>由准则可知这个数列一定有实数极限。再回到原式，<span class="math">\(\frac{(-1)^n}{n}\to 0\)</span>，因此极限是 \(3\)。</p><details><summary>如果已知收敛，怎样得到两项间的估计？</summary><p>设极限为 <span class="math">\(L\)</span>。当两项都与 <span class="math">\(L\)</span> 相距小于 <span class="math">\(\frac{\varepsilon}{2}\)</span> 时，三角不等式给出 <span class="math">\(\lvert x_m-x_n\rvert\)<wbr>\({}\le\lvert x_m-L\rvert+\lvert x_n-L\rvert\)<wbr>\({}\lt\varepsilon\)</span>。准则的反向保证了每个实数柯西列都有实数极限。</p></details></section>
+        <section id="check"><h2>检查理解</h2><p>只检查相邻两项的距离趋于零，足够吗？</p><details><summary>查看解释</summary><p>还不够。例如 \(x_n=\sqrt{n}\) 的相邻项差等于 \(\frac{1}{\sqrt{n+1}+\sqrt{n}}\)，趋于零，但数列无界。取 \(m=4n\) 时，两项相距 \(\sqrt{n}\)。</p></details></section>
+        <a class="lesson-back" href="courses.html">← 返回本科课程目录</a>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="site-footer-bar">
+        <a class="site-footer-brand-inline" href="index.html">
+          <strong>数学图志</strong>
+          <span lang="en">Math Atlas</span>
+        </a>
+        <nav class="site-footer-links" aria-label="页脚导航">
+          <a href="courses.html">课程</a>
+          <a href="universe.html">数学星图</a>
+          <a href="labs.html">实验室</a>
+          <a href="explore.html">探索</a>
+        </nav>
+        <a class="site-footer-note" href="LICENSE.txt">仅限非商业使用 · 许可条款</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

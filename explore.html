@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#F1F7F0">
+  <meta name="description" content="跨小学、初中、高中与本科全站检索 5,544 条数学知识点，沿 21 条数学思想主线追踪概念演化脉络。">
+  <title>知识探索 · 数学图志</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/folio-seal.png">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="base.css?v=cotton-gallery">
+  <link rel="stylesheet" href="site-shell.css">
+  <link rel="stylesheet" href="library/study.css?v=minimal">
+  <link rel="stylesheet" href="site-math.css">
+  <link rel="stylesheet" href="print.css" media="print">
+  <script src="site-shell.js" defer></script>
+  <script src="library/study-state.js" defer></script>
+  <script src="library/books.js" defer></script>
+  <script src="library/editions.js" defer></script>
+  <script src="library/school-editions.js" defer></script>
+  <script src="library/course-branches.js" defer></script>
+  <script src="library/study-data.js" defer></script>
+  <script src="library/study-network.js" defer></script>
+  <script src="library/discovery.js?v=cotton-gallery" defer></script>
+  <script src="library/counterexamples.js" defer></script>
+  <script src="site-math.js?v=lazy-v1" defer></script>
+  <style>
+    .explore-views {
+      display: flex; gap: 16px; flex-basis: 100%; flex-wrap: wrap;
+    }
+    .explore-views a {
+      padding: 6px 0; border-bottom: 2px solid transparent; text-decoration: none; color: var(--ink-muted);
+    }
+    .explore-views a[aria-current="page"] { color: var(--brand-blue); border-color: currentColor; }
+    .discovery-index[hidden], #counterexamples[hidden], #network[hidden] { display: none !important; }
+    .shows-counterexamples .discovery-content { grid-column: 1 / -1; min-width: 0; }
+    .counterexample-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .counterexample-tags button {
+      padding: 4px 10px; font: inherit; font-size: .9rem; cursor: pointer;
+      background: var(--surface-card); color: var(--ink-muted);
+      border: 1px solid var(--border-medium); border-radius: var(--radius-pill);
+    }
+    .counterexample-tags button[aria-pressed="true"] { color: var(--brand-blue); border-color: currentColor; }
+    .counterexample-list { list-style: none; padding: 0; }
+    .counterexample-list li { padding: 12px 0; border-top: 1px solid var(--border-hairline); overflow-wrap: anywhere; }
+    .counterexample-list a { font-weight: 600; }
+    .counterexample-list small { display: block; margin: 4px 0; color: var(--ink-muted); }
+    .counterexample-list p { margin: 4px 0; }
+    .explore-page {
+      background: var(--bg-cotton, #F1F7F0);
+      color: var(--ink-deep, #101E3A);
+    }
+    .explore-page .discovery {
+      width: min(1320px, calc(100% - clamp(28px, 5vw, 72px)));
+      margin-inline: auto;
+      display: grid;
+      grid-template-columns: 252px minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      grid-template-areas:
+        "title title"
+        "index content";
+      column-gap: 24px;
+      row-gap: 22px;
+      padding-block: clamp(20px, 2.8vw, 34px) clamp(44px, 6vw, 80px);
+    }
+
+    /* Clean minimalist page header */
+    .explore-page .discovery-head {
+      grid-area: title;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px 24px;
+      min-block-size: 0;
+      padding: 0 0 18px;
+      border-bottom: 1px solid rgba(26, 66, 154, 0.12);
+      background: transparent;
+    }
+    .explore-page .discovery-head::after {
+      display: none !important;
+      content: none !important;
+    }
+    .explore-page .discovery-head h1 {
+      margin: 0 0 6px;
+      font: 700 clamp(28px, 3.4vw, 42px)/1.16 var(--serif, "Noto Serif SC", Georgia, serif);
+      letter-spacing: -0.03em;
+      color: var(--ink-deep, #101E3A);
+    }
+    .explore-page .discovery-head p {
+      margin: 0;
+      color: var(--ink-muted, #4A5A78);
+      font-size: 15px;
+      line-height: 1.65;
+      max-inline-size: 44em;
+    }
+    .explore-text-link {
+      padding: 4px 0;
+      border: 0;
+      background: transparent;
+      color: var(--brand-blue, #1A429A);
+      font: 500 13.5px/1.4 var(--sans, system-ui, sans-serif);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .explore-text-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Hairline sidebar for 15 thought trails */
+    .explore-page .discovery-index {
+      grid-area: index;
+      position: sticky;
+      top: 72px;
+      min-block-size: 0;
+      max-block-size: calc(100dvh - 92px);
+      margin-inline-start: 0;
+      padding: 16px 12px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(26, 66, 154, 0.10);
+      background: var(--surface-card, #FAFDF9);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .explore-page .discovery-index > h2 {
+      margin: 0 0 10px;
+      padding: 0 8px 10px;
+      border-bottom: 1px solid rgba(26, 66, 154, 0.08);
+      background: transparent;
+      color: var(--ink-deep, #101E3A);
+      font: 650 15px/1.3 var(--serif, "Noto Serif SC", Georgia, serif);
+    }
+    .explore-page #thought-trails {
+      display: grid;
+      gap: 2px;
+      min-block-size: 0;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(26, 66, 154, 0.2) transparent;
+    }
+    .explore-page .discovery-index .study-button {
+      border-radius: 8px;
+      border: 0;
+      min-block-size: 36px;
+      padding: 6px 10px;
+      background: transparent;
+      color: var(--ink-deep, #101E3A);
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+    .explore-page .discovery-index .study-button:hover {
+      background: rgba(26, 66, 154, 0.05);
+      color: var(--brand-blue, #1A429A);
+      box-shadow: none;
+    }
+    .explore-page .discovery-index .study-button[aria-pressed="true"] {
+      background: rgba(26, 66, 154, 0.07);
+      color: var(--brand-blue, #1A429A);
+      box-shadow: inset 2px 0 0 var(--brand-blue, #1A429A);
+      font-weight: 650;
+    }
+
+    /* Main content flat hairline cards */
+    .explore-page .discovery-content {
+      grid-area: content;
+      display: grid;
+      gap: 18px;
+      min-inline-size: 0;
+    }
+    .explore-page .discovery-section {
+      padding: clamp(18px, 2.4vw, 26px);
+      border-radius: 12px;
+      border: 1px solid rgba(26, 66, 154, 0.10);
+      background: var(--surface-card, #FAFDF9);
+    }
+    .explore-page .discovery-section > h2 {
+      font-size: clamp(20px, 2.1vw, 24px);
+      color: var(--ink-deep, #101E3A);
+      margin-bottom: 14px;
+    }
+    .explore-page .discovery-search label {
+      color: var(--ink-muted, #4A5A78);
+      font-weight: 500;
+      font-size: 13px;
+    }
+    .explore-page .discovery :is(input[type="search"], select) {
+      border-radius: 8px;
+      border: 1px solid rgba(26, 66, 154, 0.16);
+      background: var(--bg-cotton, #F1F7F0);
+      color: var(--ink-deep, #101E3A);
+      padding: 7px 11px;
+    }
+    .explore-page .discovery :is(input[type="search"], select):focus {
+      outline: 2px solid var(--brand-blue, #1A429A);
+      outline-offset: 1px;
+      background: #FFFFFF;
+    }
+    .explore-page .discovery-search button[type="submit"] {
+      border-radius: 8px;
+      background: var(--brand-blue, #1A429A);
+      border-color: var(--brand-blue, #1A429A);
+      color: #FFFFFF;
+      padding: 7px 18px;
+      font-weight: 600;
+    }
+    .explore-page .discovery-search button[type="submit"]:hover {
+      background: var(--brand-blue-deep, #0E2356);
+      border-color: var(--brand-blue-deep, #0E2356);
+      color: #FFFFFF;
+    }
+
+    /* Network header */
+    .explore-network-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px 18px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(26, 66, 154, 0.08);
+    }
+    .explore-network-top h2 {
+      margin: 0 !important;
+    }
+    .explore-network-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 16px;
+    }
+    .explore-network-actions .study-step-link {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-muted, #4A5A78);
+      text-decoration: none;
+    }
+    .explore-network-actions .study-step-link:hover {
+      color: var(--brand-blue, #1A429A);
+      text-decoration: underline;
+    }
+    .explore-page .discovery-local {
+      border-left: 1px solid rgba(26, 66, 154, 0.12);
+      padding-inline-start: 20px;
+    }
+    .explore-page .discovery-trail .study-button,
+    .explore-page .discovery-relations .study-button {
+      border-radius: 8px;
+      border-color: rgba(26, 66, 154, 0.14);
+      background: var(--bg-cotton, #F1F7F0);
+      color: var(--ink-deep, #101E3A);
+    }
+    .explore-page .discovery-trail .study-button[aria-pressed="true"] {
+      background: var(--brand-blue, #1A429A);
+      border-color: var(--brand-blue, #1A429A);
+      color: #FFFFFF;
+    }
+
+    @media (max-width: 960px) {
+      .explore-page .discovery {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+          "title"
+          "index"
+          "content";
+      }
+      .explore-page .discovery-index {
+        position: static;
+        max-block-size: none;
+      }
+      .explore-page #thought-trails {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 6px;
+        padding-bottom: 4px;
+      }
+      .explore-page .discovery-index .study-button {
+        white-space: nowrap;
+        border: 1px solid rgba(26, 66, 154, 0.12);
+      }
+      .explore-page .discovery-local {
+        border-left: 0;
+        border-top: 1px solid rgba(26, 66, 154, 0.10);
+        padding-inline-start: 0;
+        padding-top: 16px;
+      }
+    }
+    @media (max-width: 640px) {
+      .explore-page .discovery {
+        width: calc(100% - 24px);
+      }
+    }
+  </style>
+</head>
+<body class="explore-page">
+  <a href="#main" class="skip">跳至内容</a>
+  <header class="site-header" data-site-header>
+    <div class="site-header-inner">
+      <a class="site-brand" href="index.html">
+        <span class="site-brand-mark" aria-hidden="true">数</span>
+        <span class="site-brand-text"><strong>数学图志</strong><small>Math Atlas</small></span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="courses.html">课程</a>
+        <a href="universe.html">数学星图</a>
+        <a href="labs.html">实验室</a>
+        <a href="explore.html" aria-current="page">探索</a>
+      </nav>
+      <div class="site-header-tools"></div>
+      <button type="button" class="site-menu-toggle" aria-label="打开菜单" aria-expanded="false" data-site-menu-toggle>☰</button>
+    </div>
+  </header>
+
+  <main id="main" class="shell discovery">
+    <header class="discovery-head">
+      <div>
+        <h1>知识探索</h1>
+        <p>跨四个学段检索 5,544 条知识点，或沿 21 条数学思想主线追踪概念之间的联系。</p>
+      </div>
+      <a class="explore-text-link" href="app.html#paths">收藏的路线</a>
+      <nav class="explore-views" aria-label="探索内容">
+        <a href="#network" aria-current="page">数学思想主线（21 条）</a>
+        <a href="#counterexamples">全站反例库<span data-counterexample-count></span></a>
+      </nav>
+    </header>
+
+    <aside class="discovery-index" aria-labelledby="trail-index-title">
+      <h2 id="trail-index-title">数学思想主线</h2>
+      <div id="thought-trails" aria-labelledby="trail-index-title" role="group"></div>
+    </aside>
+
+    <div class="discovery-content">
+      <section class="discovery-section" aria-labelledby="search-title">
+        <h2 id="search-title">搜索知识</h2>
+        <form class="discovery-search" id="global-search" method="get">
+          <label>知识点、章节或定义<input name="q" type="search" maxlength="100" placeholder="例如 分数、勾股定理、函数极限"></label>
+          <label>学段<select name="level"><option value="">全部学段</option></select></label>
+          <label>分支<select name="branch"><option value="">全部分支</option></select></label>
+          <button class="study-button" type="submit">搜索</button>
+        </form>
+        <p id="search-status" role="status" hidden></p>
+        <ul id="search-results" class="discovery-results" hidden></ul>
+        <button class="study-button" type="button" id="search-more" hidden>更多结果</button>
+      </section>
+
+      <section class="discovery-section" id="network" aria-labelledby="network-title">
+        <div class="explore-network-top">
+          <h2 id="network-title">数学思想网络</h2>
+          <div class="explore-network-actions">
+            <button type="button" class="explore-text-link" id="save-trail">收藏主线</button>
+            <a class="study-step-link" href="universe.html" id="discovery-universe-link">在数学星图中查看 →</a>
+          </div>
+        </div>
+        <div class="discovery-split">
+          <section>
+            <h3>沿思想主线学习</h3>
+            <p id="trail-summary"></p>
+            <ol id="trail-route" class="discovery-trail"></ol>
+          </section>
+          <section class="discovery-local">
+            <h3>查看知识点的局部关系</h3>
+            <form id="network-filters" class="discovery-search">
+              <label>查找网络节点<input type="search" name="node-search" placeholder="例如 等价关系"></label>
+              <label>学段<select name="node-level"><option value="">全部学段</option></select></label>
+              <label>分支<select name="node-branch"><option value="">全部分支</option></select></label>
+              <label>关系<select name="relation"><option value="">全部关系</option></select></label>
+            </form>
+            <div class="discovery-options" id="network-matches" hidden></div>
+            <div id="network-local"></div>
+          </section>
+        </div>
+      </section>
+      <section class="discovery-section" id="counterexamples" aria-labelledby="counterexamples-title" hidden>
+        <h2 id="counterexamples-title">全站反例库</h2>
+        <div class="discovery-search">
+          <label>反例关键词<input type="search" maxlength="100" placeholder="例如 等号、连续不可导"></label>
+          <label>学段<select><option value="">全部学段</option></select></label>
+        </div>
+        <div class="counterexample-tags" role="group" aria-label="易错条件"></div>
+        <p role="status"></p>
+        <ol class="counterexample-list"></ol>
+        <button type="button" class="study-button" hidden>显示更多</button>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="site-footer-bar">
+        <a class="site-footer-brand-inline" href="index.html">
+          <strong>数学图志</strong>
+          <span lang="en">Math Atlas</span>
+        </a>
+        <nav class="site-footer-links" aria-label="页脚导航">
+          <a href="courses.html">课程</a>
+          <a href="universe.html">数学星图</a>
+          <a href="labs.html">实验室</a>
+          <a href="explore.html">探索</a>
+        </nav>
+        <a class="site-footer-note" href="LICENSE.txt">仅限非商业使用 · 许可条款</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

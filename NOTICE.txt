@@ -1,0 +1,5 @@
+数学图志（Math Atlas）第三方声明
+
+本项目使用 MathJax 的 tex-svg.js 渲染数学公式。该组件按 Apache License 2.0 提供，原始许可保留在 vendor/mathjax/LICENSE。项目地址为 https://github.com/mathjax/MathJax 。
+
+课程目录中的教材名称、章节定位和版本信息用于指明学习范围与对应关系。课程中注明来源的题目、文献、引用和链接材料，其权利归相应权利人所有。站外链接指向的原始资料不随本站分发。本项目的非商业共享许可不对第三方材料另行授权。

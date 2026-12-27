@@ -1,0 +1,205 @@
+/* ==========================================================================
+   Math Atlas · Editorial Print & PDF Handout Stylesheet
+   Produces crisp black-on-white academic handouts for lessons & theorems.
+   ========================================================================== */
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 16mm 15mm 18mm;
+  }
+
+  *,
+  *::before,
+  *::after {
+    background-image: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  html,
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt !important;
+    line-height: 1.65 !important;
+  }
+
+  body::before {
+    display: none !important;
+  }
+
+  /* Hide interactive chrome, navbars, sidebars, modals, and buttons */
+  .site-header,
+  .site-footer,
+  .site-header,
+  .site-footer,
+  .skip,
+  .skip-link,
+  .lesson-skip,
+  .course-menu,
+  .catalog-index,
+  .reading-aside,
+  .study-context,
+  .topic-site-wrap,
+  .step-tabs,
+  .step-pager,
+  .study-toolbar,
+  .catalog-controls,
+  .stage-tabs,
+  .lab-actions,
+  .view-switch,
+  .adjust,
+  .adjust-box,
+  .presets,
+  .switch,
+  .graph-controls,
+  .graph-action-guide,
+  .graph-tools,
+  .graph-actions,
+  .experiment-views,
+  .practice-chooser,
+  .advance-exercise,
+  .concept-check button,
+  .site-btn-primary,
+  .site-btn-secondary,
+  .site-btn-ghost,
+  .site-btn-accent,
+  .site-reading-theme,
+  .site-cmd-btn,
+  .atlas-cmd-backdrop,
+  .site-toast-region,
+  .notes-export,
+  .notes-export-options,
+  .chapter-result-actions,
+  .chapter-result-save,
+  .reader-result-more,
+  .catalog-pin-link,
+  .catalog-subtle-link,
+  .explore-text-link,
+  .explore-views,
+  .counterexample-tags,
+  .labs-filter-bar,
+  .labs-text-action,
+  .drill-tabs,
+  .drill-pack form,
+  .drill-result,
+  .drill-complete,
+  .formula-parameter-form,
+  .home-search {
+    display: none !important;
+  }
+
+  /* Full-width linear reading flow */
+  .shell,
+  .course-layout,
+  .course-layout > main.shell,
+  .reading-layout,
+  .lesson-reading,
+  .lesson-article,
+  .catalog,
+  .experiment-grid,
+  .lab-workspace {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Reveal collapsed panels and details cleanly when printing */
+  .reader-stage {
+    block-size: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    border: 0 !important;
+  }
+
+  .reader-ready .reader-panel[hidden] {
+    display: block !important;
+  }
+
+  .reader-heading,
+  .reader-question,
+  .reader-panel,
+  .lesson-lab,
+  .instrument,
+  .concept-check,
+  .chapter-result-box,
+  .chapter-result-cards article,
+  .textbook-figure,
+  .cv-figure,
+  .proof-skeleton,
+  .lesson-dependencies,
+  .theorem,
+  .formal-statement {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    border-color: #BFBFBF !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .reader-heading {
+    border: 0 !important;
+    border-bottom: 1.5pt solid #000000 !important;
+    border-radius: 0 !important;
+    padding: 0 0 8pt !important;
+    margin: 0 0 12pt !important;
+  }
+
+  .lab-head,
+  .instrument-head {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    border-bottom: 1pt solid #000000 !important;
+    padding: 6pt 0 !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: #000000 !important;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  p,
+  li,
+  dd,
+  dt,
+  figcaption {
+    color: #111111 !important;
+    orphans: 3;
+    widows: 3;
+  }
+
+  .theorem,
+  .formal-statement,
+  .principle-intro blockquote {
+    border-left: 2.5pt solid #000000 !important;
+    padding: 6pt 10pt !important;
+    margin: 8pt 0 !important;
+  }
+
+  /* Crisp MathJax SVG & inline SVG diagrams */
+  mjx-container[jax="SVG"],
+  mjx-container[jax="SVG"] > svg,
+  svg {
+    max-width: 100% !important;
+    overflow: visible !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  a {
+    color: #000000 !important;
+    text-decoration: none !important;
+  }
+
+  .lesson-main,
+  .principle-page {
+    padding-bottom: 0 !important;
+  }
+}
